@@ -19,10 +19,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from aggregate_genescreen_ytd import (  # noqa: E402
     apoe4_carrier,
-    ethnicity_bucket,
     is_complete,
     latest_genescreen_csv,
 )
+from genescreen_redcap_utils import ethnicity_bucket  # noqa: E402
 from aggregate_rppr_data_package import (  # noqa: E402
     PKG,
     REFERSC_LABELS,
@@ -292,7 +292,7 @@ def summarize_genescreen(
             cohort.append(row)
 
     sex_counter = Counter(genescreen_sex(r) for r in cohort)
-    eth = Counter(ethnicity_bucket(r.get("Ethnicity/Race", "")) for r in consented)
+    eth = Counter(ethnicity_bucket(r) for r in consented)
     sex_consent = Counter(genescreen_sex(r) for r in consented)
     carriers = sum(1 for r in consented if apoe4_carrier(r.get("Genotype", "")))
     missing_gt = sum(1 for r in consented if not (r.get("Genotype") or "").strip())

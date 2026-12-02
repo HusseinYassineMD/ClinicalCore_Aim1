@@ -9,6 +9,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from genescreen_redcap_utils import ethnicity_bucket, export_pull_label
 from redcap_csv_utils import parse_timestamp
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,23 +43,6 @@ def is_complete(row: dict[str, str]) -> bool:
     return (row.get("Complete?") or "").strip() == "Complete"
 
 
-def ethnicity_bucket(label: str) -> str:
-    text = (label or "").strip().lower()
-    if not text:
-        return "Unknown"
-    if "hispanic" in text or "latino" in text:
-        return "Hispanic"
-    if "black" in text or "african american" in text:
-        return "Black"
-    if "asian" in text and "white" not in text and "hispanic" not in text:
-        return "Asian"
-    if text == "white" or (text.startswith("white") and "," not in text):
-        return "White"
-    if "white" in text and "hispanic" not in text and "black" not in text and "asian" not in text:
-        return "White"
-    return "Other"
-
-
 def apoe4_carrier(genotype: str) -> bool:
     g = (genotype or "").lower()
     return "ε4" in g or "e4" in g or "/4" in g or "4/" in g
@@ -85,12 +69,12 @@ def main() -> None:
         if in_window(parse_timestamp(r.get("Membership Timestamp")), start, end)
     ]
 
-    eth = Counter(ethnicity_bucket(r.get("Ethnicity/Race", "")) for r in consent_ytd)
+    eth = Counter(ethnicity_bucket(r) for r in consent_ytd)
     sex = Counter((r.get("Sex ") or r.get("Sex") or "").strip() or "Unknown" for r in consent_ytd)
     carriers = sum(1 for r in consent_ytd if apoe4_carrier(r.get("Genotype", "")))
     non_carriers = len(consent_ytd) - carriers
 
-    eth_all = Counter(ethnicity_bucket(r.get("Ethnicity/Race", "")) for r in rows)
+    eth_all = Counter(ethnicity_bucket(r) for r in rows)
     sex_all = Counter(
         (r.get("Sex ") or r.get("Sex") or "").strip() or "Unknown" for r in rows
     )
@@ -103,6 +87,7 @@ def main() -> None:
         "startDate": start.date().isoformat(),
         "endDate": end.date().isoformat(),
         "sourceFile": source.name,
+        "exportPullDate": export_pull_label(source.name),
         "newMembersByConsentDate": len(consent_ytd),
         "onlineEnrollmentsByMembershipTimestamp": len(membership_ytd),
         "ethnicity": chart_rows(eth, eth_order),

@@ -1,6 +1,11 @@
 import type { Aim1DashboardData } from "@/types/aim1";
 import redcapSpecimenSharing from "@/data/redcapSpecimenSharing.json";
 import geneScreenYtd from "@/data/geneScreenYtd.json";
+import {
+  geneScreenChartCaption,
+  geneScreenNewMembersPeriodNote,
+  geneScreenRegistryHeaderNote,
+} from "@/data/geneScreenProvenance";
 import rpprMetrics from "@/data/rpprMetrics.json";
 import table1Demographics from "@/data/table1Demographics.json";
 import oreCommunityOutreachActivities from "@/data/oreCommunityOutreachActivities2025.json";
@@ -444,10 +449,9 @@ export const aim1MockData: Aim1DashboardData = {
         ],
         totalsProvenance: "span",
         chartsProvenance: "span",
-        headerNote:
-          "Source: REDCap · USCGeneScreenRegistr-USCGeneScreenRegistr_DATA_LABELS_2026-10-07_0842.csv. Through: October 7, 2026. Pink · 739 Complete? records. That file stops October 7, before October 16. The old RPPR number was 668.",
+        headerNote: geneScreenRegistryHeaderNote(),
         periodTarget: BUDGET_TARGETS.geneScreenRecruitmentReportingPeriod,
-        periodTargetNote: `Source: REDCap · ${geneScreenYtd.sourceFile}. Through: October 7, 2026. Pink · that file stops October 7, so this is not a count through October 16.`,
+        periodTargetNote: geneScreenNewMembersPeriodNote(),
         chartSlots: [
           {
             title: "Ethnicity",
@@ -456,8 +460,7 @@ export const aim1MockData: Aim1DashboardData = {
             nProvenance: "span",
             chartProvenance: "span",
             n: geneScreenYtd.newMembersByConsentDate,
-            nCaption:
-              "Source: REDCap · USCGeneScreenRegistr-USCGeneScreenRegistr_DATA_LABELS_2026-10-07_0842.csv. Through: October 7, 2026. Pink · that file stops before October 16.",
+            nCaption: geneScreenChartCaption(geneScreenYtd.newMembersByConsentDate),
             items: geneScreenYtd.ethnicity.map((row) => ({
               ...row,
               provenance: "span" as const,
@@ -470,8 +473,7 @@ export const aim1MockData: Aim1DashboardData = {
             nProvenance: "span",
             chartProvenance: "span",
             n: geneScreenYtd.newMembersByConsentDate,
-            nCaption:
-              "Source: REDCap · USCGeneScreenRegistr-USCGeneScreenRegistr_DATA_LABELS_2026-10-07_0842.csv. Through: October 7, 2026. Pink · that file stops before October 16.",
+            nCaption: geneScreenChartCaption(geneScreenYtd.newMembersByConsentDate),
             items: geneScreenYtd.apoe4.map((row) => ({
               ...row,
               provenance: "span" as const,
@@ -484,8 +486,7 @@ export const aim1MockData: Aim1DashboardData = {
             nProvenance: "span",
             chartProvenance: "span",
             n: geneScreenYtd.newMembersByConsentDate,
-            nCaption:
-              "Source: REDCap · USCGeneScreenRegistr-USCGeneScreenRegistr_DATA_LABELS_2026-10-07_0842.csv. Through: October 7, 2026. Pink · that file stops before October 16.",
+            nCaption: geneScreenChartCaption(geneScreenYtd.newMembersByConsentDate),
             items: geneScreenYtd.gender.map((row) => ({
               ...row,
               provenance: "span" as const,

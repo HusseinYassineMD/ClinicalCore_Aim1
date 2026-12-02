@@ -1,3 +1,5 @@
+import geneScreenYtd from "@/data/geneScreenYtd.json";
+import { geneScreenProvenanceLine } from "@/data/geneScreenProvenance";
 import { siteReportingWindow } from "@/data/siteReporting";
 import {
   DATA_OWNERS_DISPLAY,
@@ -139,31 +141,31 @@ export const DASHBOARD_METRIC_AUDIT: MetricAuditRow[] = [
   {
     section: "Recruitment · GeneScreen",
     metric: "Total members · M / F · APOE4",
-    value: "739 · 220 M / 519 F · 229 APOE4",
+    value: `${geneScreenYtd.registrySnapshot.membersComplete} · ${geneScreenYtd.registrySnapshot.males} M / ${geneScreenYtd.registrySnapshot.females} F · ${geneScreenYtd.registrySnapshot.apoe4Carriers} APOE4`,
     tier: "verified",
-    source: "USCGeneScreenRegistr-USCGeneScreenRegistr_DATA_LABELS_2026-10-07_0842.csv · Complete? records",
-    notes: "Pink. The file stops October 7, 2026. The old RPPR number was 668.",
+    source: `${geneScreenYtd.sourceFile} · Complete? records`,
+    notes: `Pink. ${geneScreenProvenanceLine()}. Old RPPR number was 668.`,
   },
   {
     section: "Recruitment · GeneScreen",
     metric: "New members · year to date",
-    value: "55 (consent date)",
+    value: `${geneScreenYtd.newMembersByConsentDate} (consent date)`,
     tier: "verified",
     source: "USC GeneScreen REDCap · geneScreenYtd.json",
-    notes: `${siteReportingWindow.label} · pink. The REDCap file stops October 7, before October 16.`,
+    notes: `${siteReportingWindow.label} · pink. ${geneScreenProvenanceLine()}`,
   },
   {
     section: "Recruitment · GeneScreen",
     metric: "Online enrollments · year to date",
-    value: "88 (membership timestamp)",
+    value: `${geneScreenYtd.onlineEnrollmentsByMembershipTimestamp} (membership timestamp)`,
     tier: "verified",
     source: "USC GeneScreen REDCap · geneScreenYtd.json",
-    notes: "Pink. Membership timestamp in the window. The file stops October 7.",
+    notes: `Pink. Membership timestamp in the reporting window. ${geneScreenProvenanceLine()}`,
   },
   {
     section: "Recruitment · GeneScreen",
     metric: "Charts · cohort toggle (ethnicity, APOE, gender)",
-    value: "n=55 new members · n=739 all Complete",
+    value: `n=${geneScreenYtd.newMembersByConsentDate} new members · n=${geneScreenYtd.registrySnapshot.membersComplete} all Complete`,
     tier: "verified",
     source: "geneScreenYtd.json",
     notes:
@@ -411,11 +413,11 @@ export const DASHBOARD_METRIC_AUDIT: MetricAuditRow[] = [
   {
     section: "Demographics · Registry Inclusion Enrollment",
     metric: "GeneScreen YTD new consents (ethnicity-first)",
-    value: "55 (pink)",
+    value: `${geneScreenYtd.newMembersByConsentDate} (pink)`,
     tier: "verified",
     source:
       "USCGeneScreenRegistr REDCap · Consent Date in 1/1/2026–10/16/2026 · Ethnicity/Race + Sex",
-    notes: "Export stops October 7, 2026. No cumulative Complete? table on the page.",
+    notes: geneScreenProvenanceLine(),
   },
   {
     section: "Demographics · Registry Inclusion Enrollment",

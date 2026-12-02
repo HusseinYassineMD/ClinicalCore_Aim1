@@ -64,7 +64,7 @@ export const SECTION_REPORTING_SCOPES: SectionReportingScope[] = [
     ]),
     bullets: [
       `Table 1 and the charts under it are black: Xinhui Wang, active ADRC participants (UDS) N=${table1HarmonizedActiveSnapshot.meta.participantCount} · as of ${formatScopeDate(table1HarmonizedActiveSnapshot.meta.asOfDate)}. Received November 13, 2026. Hispanic 180, White 217, Black 58, Asian 93, Other/unknown 37.`,
-      `Inclusion Enrollment (ethnicity first) for ${ytdLabel} only — three tables: UDS participants with a visit N=310 (black) · GeneScreen new consents N=55 (pink; REDCap stops October 7) · BRS autopsy enrollment N=225 (black, as of October 16).`,
+      `Inclusion Enrollment (ethnicity first) for ${ytdLabel} only — three tables: UDS participants with a visit N=310 (black) · GeneScreen new consents N=${geneScreenYtd.newMembersByConsentDate} (pink; ${geneScreenYtd.sourceFile}) · BRS autopsy enrollment N=225 (black, as of October 16).`,
       `Recruitment UDS counts are black through ${formatScopeDate(cov.udsLatestVisitDate)}, the last visit in James’s file. Autopsy enrollment is 225, black, from Xinhui Wang as of October 16, 2026.`,
       `Old RPPR Table 1 workbook period, if cited: ${rpprTable1Period}. Those old RPPR numbers stay green.`,
     ],
@@ -82,7 +82,7 @@ export const SECTION_REPORTING_SCOPES: SectionReportingScope[] = [
       `UDS visit counts are black from James’s harmonized export. Last visit_date in that file: ${formatScopeDate(cov.udsLatestVisitDate)}. The reporting window is still ${ytdLabel}.`,
       `USC ADRC cumulative is all participants in James Wang's UDS file, pink, through the last visit. Active with UDS is 585, black: Xinhui Wang, active ADRC participants (UDS data) as of October 16, 2026. A UDS visit since 7/1/2025 in James's file is a different count.`,
       `Autopsy enrollment is 225, black. Source is Xinhui Wang, BRS table as of October 16, 2026, received November 13, 2026. Code book: race/ethnicity Hispanic 46, non-Hispanic White 143, African American 10, Asian 16, Others 10. sex Male 82, Female 143. APOE4 Yes 71, No 139, no genotype 15. James MAP Active 231 is a different count.`,
-      `GeneScreen is pink: REDCap ${geneScreenYtd.sourceFile} · export ${formatScopeDate(geneScreenYtd.lastUpdated)}. That file stops October 7, 2026.`,
+      `GeneScreen is pink: reporting period ${geneScreenYtd.reportingPeriodLabel} · REDCap export ${geneScreenYtd.sourceFile} · synced ${formatScopeDate(geneScreenYtd.lastUpdated)}.`,
       `Green numbers are the old RPPR only (${rpprPeriod}).`,
     ],
   },

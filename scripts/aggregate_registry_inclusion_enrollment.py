@@ -199,7 +199,9 @@ def is_hispanic_token(token: str) -> bool:
 
 
 def classify_genescreen(row: dict[str, str]) -> tuple[str, str, str]:
-    raw = (row.get("Ethnicity/Race") or "").strip()
+    from genescreen_redcap_utils import ethnicity_race_text
+
+    raw = ethnicity_race_text(row).strip() or (row.get("Ethnicity/Race") or "").strip()
     tokens = [part.strip() for part in raw.split(",") if part.strip()]
     if not tokens:
         ethnicity = "Unknown/Not Reported Ethnicity"
@@ -366,7 +368,7 @@ def main() -> None:
     brs_table = build_cells(brs_rows)
 
     assert uds_table["total"] == len(uds_rows) == 310
-    assert gs_table["total"] == len(gs_ytd) == 55
+    assert gs_table["total"] == len(gs_ytd)
     assert brs_table["total"] == len(brs_rows) == 225
     assert uds_missing == 0
     assert brs_missing == 0
@@ -409,7 +411,7 @@ def main() -> None:
             "source": f"USC GeneScreen REDCap · {gs_path.name} · Consent Date",
             "definition": (
                 f"Complete? members with Consent Date in {label}. "
-                "Export stops October 7, 2026."
+                f"REDCap export {gs_path.name}."
             ),
             "ethnicityTotals": ethnicity_totals(gs_table["cells"]),
             **gs_table,

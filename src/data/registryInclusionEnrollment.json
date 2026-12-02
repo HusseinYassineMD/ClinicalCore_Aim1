@@ -5,7 +5,7 @@
     "reportingPeriodLabel": "1/1/2026 \u2013 10/16/2026",
     "startDate": "2026-01-01",
     "endDate": "2026-10-16",
-    "lastUpdated": "2026-11-18",
+    "lastUpdated": "2026-12-02",
     "raceCategories": [
       "American Indian/Alaska Native",
       "Asian",
@@ -166,14 +166,14 @@
     "program": "GeneScreen registry",
     "asOfDate": "2026-10-16",
     "provenance": "span",
-    "source": "USC GeneScreen REDCap \u00b7 USCGeneScreenRegistr-USCGeneScreenRegistr_DATA_LABELS_2026-10-07_0842.csv \u00b7 Consent Date",
-    "definition": "Complete? members with Consent Date in 1/1/2026 \u2013 10/16/2026. Export stops October 7, 2026.",
+    "source": "USC GeneScreen REDCap \u00b7 USCGeneScreenRegistr-USCGeneScreenRegistr_DATA_LABELS_2026-12-01_1804.csv \u00b7 Consent Date",
+    "definition": "Complete? members with Consent Date in 1/1/2026 \u2013 10/16/2026. REDCap export USCGeneScreenRegistr-USCGeneScreenRegistr_DATA_LABELS_2026-12-01_1804.csv.",
     "ethnicityTotals": {
-      "Not Hispanic or Latino": 41,
-      "Hispanic or Latino": 14,
-      "Unknown/Not Reported Ethnicity": 0
+      "Not Hispanic or Latino": 51,
+      "Hispanic or Latino": 20,
+      "Unknown/Not Reported Ethnicity": 1
     },
-    "total": 55,
+    "total": 72,
     "cells": {
       "American Indian/Alaska Native": {
         "Not Hispanic or Latino": {
@@ -228,7 +228,7 @@
       },
       "Black or African American": {
         "Not Hispanic or Latino": {
-          "Female": 2,
+          "Female": 3,
           "Male": 3,
           "Unknown/Not Reported": 0
         },
@@ -245,12 +245,12 @@
       },
       "White": {
         "Not Hispanic or Latino": {
-          "Female": 24,
-          "Male": 9,
+          "Female": 30,
+          "Male": 12,
           "Unknown/Not Reported": 0
         },
         "Hispanic or Latino": {
-          "Female": 1,
+          "Female": 2,
           "Male": 0,
           "Unknown/Not Reported": 0
         },
@@ -284,13 +284,13 @@
           "Unknown/Not Reported": 0
         },
         "Hispanic or Latino": {
-          "Female": 8,
-          "Male": 5,
+          "Female": 12,
+          "Male": 6,
           "Unknown/Not Reported": 0
         },
         "Unknown/Not Reported Ethnicity": {
           "Female": 0,
-          "Male": 0,
+          "Male": 1,
           "Unknown/Not Reported": 0
         }
       }
