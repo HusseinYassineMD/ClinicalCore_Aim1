@@ -7,7 +7,7 @@
       "trainingPrograms": "data/reference/rec/training-programs.csv",
       "meetingAttendance": "data/reference/rec/meeting-attendance.csv"
     },
-    "syncedAt": "2026-11-23T18:04:23Z",
+    "syncedAt": "2026-12-02T21:09:59Z",
     "maintenance": "Edit CSV files under data/reference/rec/ then run: npm run sync:rec"
   },
   "scholarsTrainees": {
