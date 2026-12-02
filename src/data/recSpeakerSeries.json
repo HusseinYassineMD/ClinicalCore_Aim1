@@ -1,7 +1,7 @@
 {
   "source": "REC_Database/REC_SpeakerSeries/data/speakers.json",
-  "syncedAt": "2026-12-02T21:09:58.940351+00:00",
-  "lastUpdated": "2026-11-23T10:10:02-08:00",
+  "syncedAt": "2026-11-23T18:04:23.255786+00:00",
+  "lastUpdated": "2026-10-13T23:01:00-07:00",
   "years": {
     "2025-2026": {
       "label": "ADRC REC 2025-2026",
@@ -1952,11 +1952,7 @@
           "status": "Booked",
           "semester": "Fall 2026",
           "affiliation": "UCLA",
-          "speakerType": "External",
-          "attendance": 35,
-          "meetingLink": "https://usc.zoom.us/j/91005586739",
-          "zoomPasscode": "615802",
-          "meetingTime": "1:00 P.M. \u2013 2:00 P.M. PST"
+          "speakerType": "External"
         },
         {
           "id": "2026-2027-8",
@@ -1968,11 +1964,7 @@
           "status": "Booked",
           "semester": "Fall 2026",
           "affiliation": "Brown University",
-          "speakerType": "External",
-          "attendance": 33,
-          "meetingLink": "https://usc.zoom.us/j/91005586739",
-          "zoomPasscode": "615802",
-          "meetingTime": "1:00 P.M. \u2013 2:00 P.M. PST"
+          "speakerType": "External"
         },
         {
           "id": "2026-2027-9",
@@ -1984,11 +1976,7 @@
           "status": "Booked",
           "semester": "Fall 2026",
           "affiliation": "UC Santa Barbara",
-          "speakerType": "External",
-          "attendance": 32,
-          "meetingLink": "https://usc.zoom.us/j/91005586739",
-          "zoomPasscode": "615802",
-          "meetingTime": "1:00 P.M. \u2013 2:00 P.M. PST"
+          "speakerType": "External"
         },
         {
           "id": "2026-2027-10",
