@@ -1,0 +1,35 @@
+name: Sync ADRC publications & grants
+
+on:
+  schedule:
+    # 08:00 UTC on the 1st of each month (~midnight Pacific during PST)
+    - cron: "0 8 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch PubMed + NIH RePORTER
+        env:
+          NCBI_EMAIL: ${{ secrets.NCBI_EMAIL }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+        run: python3 scripts/fetch_adrc_publications_grants.py
+
+      - name: Commit dashboard JSON if changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/adrcPublicationsGrants.json data/reference/adrc/.sync-state.json
+          if git diff --staged --quiet; then
+            echo "No publication/grant updates to commit."
+            exit 0
+          fi
+          git commit -m "Monthly ADRC publications & grants sync ($(date -u +%Y-%m))."
+          git push

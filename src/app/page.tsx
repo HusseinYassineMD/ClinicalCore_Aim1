@@ -11,6 +11,7 @@ import AdminTableA7Biomarkers from "@/components/AdminTableA7Biomarkers";
 import BiomarkersSection from "@/components/BiomarkersSection";
 import ImagingSection from "@/components/ImagingSection";
 import RecSection from "@/components/RecSection";
+import AdrcPublicationsGrantsBlock from "@/components/AdrcPublicationsGrantsBlock";
 import NeuropathAdditionalMetrics from "@/components/NeuropathAdditionalMetrics";
 import SpecimenSharingSection from "@/components/SpecimenSharingSection";
 import DemographicsTableStickyNote from "@/components/DemographicsTableStickyNote";
@@ -242,7 +243,12 @@ export default function DashboardPage() {
         </SectionWithNotes>
         </div>
 
-        {/* 6. Imaging */}
+        {/* 6. ADRC publications & grants */}
+        <div id="adrc-impact" className="scroll-mt-32">
+          <AdrcPublicationsGrantsBlock />
+        </div>
+
+        {/* 7. Imaging */}
         <div id="imaging" className="scroll-mt-32">
         <ImagingSection
           claritiScans={data.claritiScans}
