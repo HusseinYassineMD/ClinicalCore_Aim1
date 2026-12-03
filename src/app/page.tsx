@@ -227,6 +227,11 @@ export default function DashboardPage() {
           <AdminTableA7Biomarkers />
         </section>
 
+        {/* Pubs & grants — after Biomarkers for visibility */}
+        <div id="adrc-impact" className="scroll-mt-32">
+          <AdrcPublicationsGrantsBlock />
+        </div>
+
         {/* 5. REC */}
         <div id="rec" className="scroll-mt-32">
         <SectionWithNotes
@@ -243,12 +248,7 @@ export default function DashboardPage() {
         </SectionWithNotes>
         </div>
 
-        {/* 6. ADRC publications & grants */}
-        <div id="adrc-impact" className="scroll-mt-32">
-          <AdrcPublicationsGrantsBlock />
-        </div>
-
-        {/* 7. Imaging */}
+        {/* 6. Imaging */}
         <div id="imaging" className="scroll-mt-32">
         <ImagingSection
           claritiScans={data.claritiScans}

@@ -114,21 +114,6 @@ export const SECTION_REPORTING_SCOPES: SectionReportingScope[] = [
     ],
   },
   {
-    id: "rec",
-    navLabel: "REC",
-    bracket: bracket([
-      "calendar YTD",
-      `from ${formatScopeDate(siteReportingWindow.startDate)}`,
-      `sync ${formatScopeDate(recRoster.meta.syncedAt.slice(0, 10))}`,
-      `attendance through ${formatScopeDate(recMeetingAttendance.sessions.at(-1)?.sessionDate ?? siteReportingWindow.endDate)}`,
-    ]),
-    bullets: [
-      `Scholars / faculty / programs: data/reference/rec CSVs · last sync ${recRoster.meta.syncedAt.replace("T", " ").replace("Z", " UTC")}.`,
-      `Speaker series completed/scheduled: recSpeakerSeries.json · calendar YTD from ${formatScopeDate(siteReportingWindow.startDate)} (spring 2025–2026 + fall 2026–2027) through the latest Zoom attendance date ${formatScopeDate(recMeetingAttendance.sessions.at(-1)?.sessionDate ?? siteReportingWindow.endDate)}.`,
-      `Zoom attendance is pink: meeting-attendance.csv from Sahar Nikkhah Bahrami’s Zoom report through ${formatScopeDate(recMeetingAttendance.sessions.at(-1)?.sessionDate ?? siteReportingWindow.endDate)} · ${recMeetingAttendance.summary.sessionCount} sessions · avg ${recMeetingAttendance.summary.avgAttendees} · total ${recMeetingAttendance.summary.totalAttendees}. Spring headcounts are not in that file yet; those rows show — in the table. The October 16 session is not in that report.`,
-    ],
-  },
-  {
     id: "adrc-impact",
     navLabel: "Pubs & grants",
     bracket: bracket([
@@ -142,6 +127,21 @@ export const SECTION_REPORTING_SCOPES: SectionReportingScope[] = [
       "Monthly sync on the 1st via GitHub Actions · npm run sync:adrc-pubs-grants locally.",
       "Publications: author + USC affiliation search, then RPPR keyword filter on title/journal.",
       "Grants: NIH RePORTER PI name at USC · new = project start in prior calendar month (or first seen on dashboard).",
+    ],
+  },
+  {
+    id: "rec",
+    navLabel: "REC",
+    bracket: bracket([
+      "calendar YTD",
+      `from ${formatScopeDate(siteReportingWindow.startDate)}`,
+      `sync ${formatScopeDate(recRoster.meta.syncedAt.slice(0, 10))}`,
+      `attendance through ${formatScopeDate(recMeetingAttendance.sessions.at(-1)?.sessionDate ?? siteReportingWindow.endDate)}`,
+    ]),
+    bullets: [
+      `Scholars / faculty / programs: data/reference/rec CSVs · last sync ${recRoster.meta.syncedAt.replace("T", " ").replace("Z", " UTC")}.`,
+      `Speaker series completed/scheduled: recSpeakerSeries.json · calendar YTD from ${formatScopeDate(siteReportingWindow.startDate)} (spring 2025–2026 + fall 2026–2027) through the latest Zoom attendance date ${formatScopeDate(recMeetingAttendance.sessions.at(-1)?.sessionDate ?? siteReportingWindow.endDate)}.`,
+      `Zoom attendance is pink: meeting-attendance.csv from Sahar Nikkhah Bahrami’s Zoom report through ${formatScopeDate(recMeetingAttendance.sessions.at(-1)?.sessionDate ?? siteReportingWindow.endDate)} · ${recMeetingAttendance.summary.sessionCount} sessions · avg ${recMeetingAttendance.summary.avgAttendees} · total ${recMeetingAttendance.summary.totalAttendees}. Spring headcounts are not in that file yet; those rows show — in the table. The October 16 session is not in that report.`,
     ],
   },
   {
