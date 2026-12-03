@@ -31,7 +31,7 @@ export function buildRecruitmentSectionNotes(): Pick<
         title: "GeneScreen (black YTD · green cumulative headline)",
         lines: [
           "668 members · 201 M · 467 F · 188 APOE4 · rpprMetrics.json (green total).",
-          "YTD new members & period charts: geneScreenYtd.json · USC GeneScreen REDCap export · Consent Date in window.",
+          "YTD new members & period charts: geneScreenYtd.json · Membership Timestamp in window (see genescreen data dictionary).",
         ],
       },
       {

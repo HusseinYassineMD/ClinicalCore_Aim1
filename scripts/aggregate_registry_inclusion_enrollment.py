@@ -341,14 +341,13 @@ def main() -> None:
         uds_rows.append(classify_james(subject))
     uds_table = build_cells(uds_rows)
 
-    # 2) GeneScreen — Consent Date in the YTD window
+    # 2) GeneScreen — Membership Timestamp (membership date) in the YTD window
     gs_path = latest_genescreen_csv()
     gs_all = read_csv(gs_path)
     gs_ytd = [
         row
         for row in gs_all
-        if (row.get("Complete?") or "").strip() == "Complete"
-        and (ts := parse_timestamp(row.get("Consent Date"))) is not None
+        if (ts := parse_timestamp(row.get("Membership Timestamp"))) is not None
         and start <= ts.date() <= end
     ]
     gs_table = build_cells([classify_genescreen(row) for row in gs_ytd])
@@ -404,14 +403,14 @@ def main() -> None:
             **uds_table,
         },
         "geneScreenYtd": {
-            "label": "GeneScreen · new consents",
+            "label": "GeneScreen · new members",
             "program": "GeneScreen registry",
             "asOfDate": end.isoformat(),
             "provenance": "span",
-            "source": f"USC GeneScreen REDCap · {gs_path.name} · Consent Date",
+            "source": f"USC GeneScreen REDCap · {gs_path.name} · Membership Timestamp",
             "definition": (
-                f"Complete? members with Consent Date in {label}. "
-                f"REDCap export {gs_path.name}."
+                f"Members with Membership Timestamp (calendar date) in {label}. "
+                f"See data/reference/genescreen/USC_ADRC_GeneScreen_Metrics_Data_Dictionary.md."
             ),
             "ethnicityTotals": ethnicity_totals(gs_table["cells"]),
             **gs_table,

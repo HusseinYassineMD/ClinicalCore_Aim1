@@ -9,7 +9,7 @@ type ChartItem = { label: string; count: number; provenance: DataProvenance };
 
 const snap = geneScreenYtd.registrySnapshot;
 
-export const geneScreenNewMembersN = geneScreenYtd.newMembersByConsentDate;
+export const geneScreenNewMembersN = geneScreenYtd.newMembersInReportingPeriod;
 export const geneScreenAllCompleteN = snap.membersComplete;
 
 export const geneScreenNewMembersCaption = newMembersCaption;

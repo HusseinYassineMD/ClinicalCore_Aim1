@@ -1513,7 +1513,7 @@ function GeneScreenCohortToggle({
   return (
     <div className="mb-1">
       <p className="mb-1.5 text-center text-[11px] leading-snug text-cpbh-navy/65">
-        n={geneScreenNewMembersN} is a new member by Consent Date this year.
+        n={geneScreenNewMembersN} is a new member by Membership Timestamp this year.
         n={geneScreenAllCompleteN} is every Complete? record in the GeneScreen
         REDCap export. Choose one cohort.
       </p>

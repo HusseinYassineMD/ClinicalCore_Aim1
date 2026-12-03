@@ -15,7 +15,7 @@ Source files for the Aim 1 metrics dashboard and sync scripts. Generated JSON co
 | `reference/rppr/` | RPPR PDF and RPPR table workbooks. |
 | `reference/grants/` | Renewal application and grant reference PDFs. |
 | `reference/finance/` | Budget / spendable balance snapshots. |
-| `reference/genescreen/` | GeneScreen ops PDFs (not used for black YTD headline). |
+| `reference/genescreen/` | GeneScreen metrics data dictionary + ops PDFs · `USC_ADRC_GeneScreen_Metrics_Data_Dictionary.md`. |
 | `reference/nih/` | NIH workflow reference PDFs. |
 | `reference/james-supplements/` | Supplemental harmonized drops and dictionaries. |
 | `reference/brs-rppr-data-core/` | BRS Data Core table JSON for neuropath section. |

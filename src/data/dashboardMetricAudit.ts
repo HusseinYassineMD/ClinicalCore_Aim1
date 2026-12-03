@@ -149,7 +149,7 @@ export const DASHBOARD_METRIC_AUDIT: MetricAuditRow[] = [
   {
     section: "Recruitment · GeneScreen",
     metric: "New members · year to date",
-    value: `${geneScreenYtd.newMembersByConsentDate} (consent date)`,
+    value: `${geneScreenYtd.newMembersInReportingPeriod} (membership date)`,
     tier: "verified",
     source: "USC GeneScreen REDCap · geneScreenYtd.json",
     notes: `${siteReportingWindow.label} · pink. ${geneScreenProvenanceLine()}`,
@@ -157,7 +157,7 @@ export const DASHBOARD_METRIC_AUDIT: MetricAuditRow[] = [
   {
     section: "Recruitment · GeneScreen",
     metric: "Online enrollments · year to date",
-    value: `${geneScreenYtd.onlineEnrollmentsByMembershipTimestamp} (membership timestamp)`,
+    value: `${geneScreenYtd.consentsInReportingPeriod} (consent date · reference)`,
     tier: "verified",
     source: "USC GeneScreen REDCap · geneScreenYtd.json",
     notes: `Pink. Membership timestamp in the reporting window. ${geneScreenProvenanceLine()}`,
@@ -165,7 +165,7 @@ export const DASHBOARD_METRIC_AUDIT: MetricAuditRow[] = [
   {
     section: "Recruitment · GeneScreen",
     metric: "Charts · cohort toggle (ethnicity, APOE, gender)",
-    value: `n=${geneScreenYtd.newMembersByConsentDate} new members · n=${geneScreenYtd.registrySnapshot.membersComplete} all Complete`,
+    value: `n=${geneScreenYtd.newMembersInReportingPeriod} new members · n=${geneScreenYtd.registrySnapshot.membersComplete} all Complete`,
     tier: "verified",
     source: "geneScreenYtd.json",
     notes:
@@ -413,7 +413,7 @@ export const DASHBOARD_METRIC_AUDIT: MetricAuditRow[] = [
   {
     section: "Demographics · Registry Inclusion Enrollment",
     metric: "GeneScreen YTD new consents (ethnicity-first)",
-    value: `${geneScreenYtd.newMembersByConsentDate} (pink)`,
+    value: `${geneScreenYtd.newMembersInReportingPeriod} (pink)`,
     tier: "verified",
     source:
       "USCGeneScreenRegistr REDCap · Consent Date in 1/1/2026–10/16/2026 · Ethnicity/Race + Sex",

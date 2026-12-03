@@ -167,7 +167,7 @@ export const aim1MockData: Aim1DashboardData = {
     genescreenRegistry: {
       status: "ytd",
       source: `USC GeneScreen REDCap · ${geneScreenYtd.sourceFile} · ${geneScreenYtd.reportingPeriodLabel}`,
-      realFrom: `geneScreenYtd.json · ${geneScreenYtd.newMembersByConsentDate} new by consent date · ${geneScreenYtd.onlineEnrollmentsByMembershipTimestamp} online by membership timestamp`,
+      realFrom: `geneScreenYtd.json · ${geneScreenYtd.newMembersInReportingPeriod} new members (Membership Timestamp) · ${geneScreenYtd.consentsInReportingPeriod} consents (reference)`,
       mockFrom:
         "Weekly ops PDF (kits/genotypes) · data/reference/genescreen · see /data-sources — not used for black headline",
     },
@@ -433,18 +433,18 @@ export const aim1MockData: Aim1DashboardData = {
         id: "genescreen",
         title: "Total Members · GeneScreen Registry",
         total: geneScreenYtd.registrySnapshot.membersComplete,
-        newThisPeriod: geneScreenYtd.newMembersByConsentDate,
+        newThisPeriod: geneScreenYtd.newMembersInReportingPeriod,
         periodActivities: [
           {
-            label: "Online enrollments",
-            count: geneScreenYtd.onlineEnrollmentsByMembershipTimestamp,
-            provenance: "span",
-          },
-          {
             label: "New members",
-            count: geneScreenYtd.newMembersByConsentDate,
+            count: geneScreenYtd.newMembersInReportingPeriod,
             provenance: "span",
             periodTarget: BUDGET_TARGETS.geneScreenRecruitmentReportingPeriod,
+          },
+          {
+            label: "Consents (reference)",
+            count: geneScreenYtd.consentsInReportingPeriod,
+            provenance: "span",
           },
         ],
         totalsProvenance: "span",
@@ -459,8 +459,8 @@ export const aim1MockData: Aim1DashboardData = {
             provenance: "span",
             nProvenance: "span",
             chartProvenance: "span",
-            n: geneScreenYtd.newMembersByConsentDate,
-            nCaption: geneScreenChartCaption(geneScreenYtd.newMembersByConsentDate),
+            n: geneScreenYtd.newMembersInReportingPeriod,
+            nCaption: geneScreenChartCaption(geneScreenYtd.newMembersInReportingPeriod),
             items: geneScreenYtd.ethnicity.map((row) => ({
               ...row,
               provenance: "span" as const,
@@ -472,8 +472,8 @@ export const aim1MockData: Aim1DashboardData = {
             provenance: "span",
             nProvenance: "span",
             chartProvenance: "span",
-            n: geneScreenYtd.newMembersByConsentDate,
-            nCaption: geneScreenChartCaption(geneScreenYtd.newMembersByConsentDate),
+            n: geneScreenYtd.newMembersInReportingPeriod,
+            nCaption: geneScreenChartCaption(geneScreenYtd.newMembersInReportingPeriod),
             items: geneScreenYtd.apoe4.map((row) => ({
               ...row,
               provenance: "span" as const,
@@ -485,8 +485,8 @@ export const aim1MockData: Aim1DashboardData = {
             provenance: "span",
             nProvenance: "span",
             chartProvenance: "span",
-            n: geneScreenYtd.newMembersByConsentDate,
-            nCaption: geneScreenChartCaption(geneScreenYtd.newMembersByConsentDate),
+            n: geneScreenYtd.newMembersInReportingPeriod,
+            nCaption: geneScreenChartCaption(geneScreenYtd.newMembersInReportingPeriod),
             items: geneScreenYtd.gender.map((row) => ({
               ...row,
               provenance: "span" as const,

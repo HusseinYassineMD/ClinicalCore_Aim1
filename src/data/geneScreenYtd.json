@@ -1,28 +1,37 @@
 {
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "reportingPeriodLabel": "1/1/2026 \u2013 10/16/2026",
   "startDate": "2026-01-01",
   "endDate": "2026-10-16",
   "sourceFile": "USCGeneScreenRegistr-USCGeneScreenRegistr_DATA_LABELS_2026-12-01_1804.csv",
   "exportPullDate": "2026-12-01",
-  "newMembersByConsentDate": 72,
-  "onlineEnrollmentsByMembershipTimestamp": 90,
+  "definitions": {
+    "newMembersInReportingPeriod": "Calendar Membership Timestamp in reporting window. Member = on registry once APOE genotype is recorded (may still be Incomplete? in REDCap).",
+    "consentsInReportingPeriod": "Calendar Consent Date in reporting window (all export rows, including not Complete?).",
+    "registrySnapshotMembersComplete": "All Complete? records in the export (cumulative registry snapshot)."
+  },
+  "newMembersInReportingPeriod": 92,
+  "consentsInReportingPeriod": 74,
+  "membershipDateField": "Membership Timestamp",
+  "consentDateField": "Consent Date",
+  "newMembersByConsentDate": 74,
+  "onlineEnrollmentsByMembershipTimestamp": 92,
   "ethnicity": [
     {
       "label": "Hispanic",
-      "count": 20
+      "count": 18
     },
     {
       "label": "White",
-      "count": 42
+      "count": 60
     },
     {
       "label": "Black",
-      "count": 6
+      "count": 8
     },
     {
       "label": "Asian",
-      "count": 2
+      "count": 3
     },
     {
       "label": "Other",
@@ -30,27 +39,27 @@
     },
     {
       "label": "Unknown",
-      "count": 1
+      "count": 2
     }
   ],
   "gender": [
     {
       "label": "Male",
-      "count": 22
+      "count": 30
     },
     {
       "label": "Female",
-      "count": 50
+      "count": 62
     }
   ],
   "apoe4": [
     {
       "label": "APOE4 carrier",
-      "count": 43
+      "count": 50
     },
     {
       "label": "Non-carrier",
-      "count": 29
+      "count": 42
     }
   ],
   "registrySnapshot": {

@@ -13,6 +13,9 @@ export const geneScreenExportPullLabel = formatScopeDate(geneScreenExportPullIso
 
 export const geneScreenReportingPeriodLabel = geneScreenYtd.reportingPeriodLabel;
 
+const newMembers = geneScreenYtd.newMembersInReportingPeriod;
+const consents = geneScreenYtd.consentsInReportingPeriod;
+
 /** Shared pink GeneScreen provenance line (reporting window vs export pull). */
 export function geneScreenProvenanceLine(): string {
   return `Pink · reporting period ${geneScreenReportingPeriodLabel} · REDCap export pulled ${geneScreenExportPullLabel} · ${geneScreenYtd.sourceFile}`;
@@ -20,17 +23,17 @@ export function geneScreenProvenanceLine(): string {
 
 export function geneScreenRegistryHeaderNote(): string {
   const snap = geneScreenYtd.registrySnapshot;
-  return `${geneScreenProvenanceLine()}. ${snap.membersComplete} Complete? records (${snap.males} M · ${snap.females} F). New members by Consent Date in the window: ${geneScreenYtd.newMembersByConsentDate} (not the same as the cumulative total). Old RPPR cited 668.`;
+  return `${geneScreenProvenanceLine()}. ${snap.membersComplete} Complete? records (${snap.males} M · ${snap.females} F). New members by Membership Timestamp in the window: ${newMembers} · consents in period (reference): ${consents}. Old RPPR cited 668.`;
 }
 
 export function geneScreenNewMembersPeriodNote(): string {
-  return `${geneScreenProvenanceLine()}. New members by Consent Date n=${geneScreenYtd.newMembersByConsentDate} · online enrollments n=${geneScreenYtd.onlineEnrollmentsByMembershipTimestamp}.`;
+  return `${geneScreenProvenanceLine()}. New members (Membership Timestamp) n=${newMembers} · consents (Consent Date, reference) n=${consents}. Data dictionary: data/reference/genescreen/USC_ADRC_GeneScreen_Metrics_Data_Dictionary.md`;
 }
 
 export function geneScreenChartCaption(n: number): string {
-  return `${geneScreenProvenanceLine()}. Chart n=${n} (Consent Date in reporting window).`;
+  return `${geneScreenProvenanceLine()}. Chart n=${n} (Membership Timestamp in reporting window).`;
 }
 
-export const geneScreenNewMembersCaption = `${geneScreenProvenanceLine()}. New members by Consent Date n=${geneScreenYtd.newMembersByConsentDate}. Not the ${geneScreenYtd.registrySnapshot.membersComplete} cumulative Complete? total.`;
+export const geneScreenNewMembersCaption = `${geneScreenProvenanceLine()}. New members by Membership Timestamp n=${newMembers}. Not the ${geneScreenYtd.registrySnapshot.membersComplete} cumulative Complete? total. Consents in period: ${consents}.`;
 
-export const geneScreenAllCompleteCaption = `${geneScreenProvenanceLine()}. Every Complete? record in this export n=${geneScreenYtd.registrySnapshot.membersComplete}. Not the ${geneScreenYtd.newMembersByConsentDate} new members by Consent Date in the reporting window.`;
+export const geneScreenAllCompleteCaption = `${geneScreenProvenanceLine()}. Every Complete? record in this export n=${geneScreenYtd.registrySnapshot.membersComplete}. Not the ${newMembers} new members by membership date in the reporting window.`;

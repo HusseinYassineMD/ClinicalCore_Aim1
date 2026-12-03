@@ -64,7 +64,7 @@ export const SECTION_REPORTING_SCOPES: SectionReportingScope[] = [
     ]),
     bullets: [
       `Table 1 and the charts under it are black: Xinhui Wang, active ADRC participants (UDS) N=${table1HarmonizedActiveSnapshot.meta.participantCount} · as of ${formatScopeDate(table1HarmonizedActiveSnapshot.meta.asOfDate)}. Received November 13, 2026. Hispanic 180, White 217, Black 58, Asian 93, Other/unknown 37.`,
-      `Inclusion Enrollment (ethnicity first) for ${ytdLabel} only — three tables: UDS participants with a visit N=310 (black) · GeneScreen new consents N=${geneScreenYtd.newMembersByConsentDate} (pink; ${geneScreenYtd.sourceFile}) · BRS autopsy enrollment N=225 (black, as of October 16).`,
+      `Inclusion Enrollment (ethnicity first) for ${ytdLabel} only — three tables: UDS participants with a visit N=310 (black) · GeneScreen new members N=${geneScreenYtd.newMembersInReportingPeriod} (pink; membership date; ${geneScreenYtd.sourceFile}) · BRS autopsy enrollment N=225 (black, as of October 16).`,
       `Recruitment UDS counts are black through ${formatScopeDate(cov.udsLatestVisitDate)}, the last visit in James’s file. Autopsy enrollment is 225, black, from Xinhui Wang as of October 16, 2026.`,
       `Old RPPR Table 1 workbook period, if cited: ${rpprTable1Period}. Those old RPPR numbers stay green.`,
     ],

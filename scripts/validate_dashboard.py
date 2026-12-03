@@ -45,7 +45,7 @@ PLACEHOLDER_UI = [
     "ADRC Spanish primary toggle → adrcYtdSpanishUds.json · in-person 35 / remote 3 / initial 3 (der_latest_primary_language = Spanish).",
     "BRS enrollment tiles → 225 active+min.cont; excluding minimal contact 115 (110 minimal) from person list ∩ der_status_adrc.",
     "Neuropath rates excluding minimal → 115/585 (19.7%) and 115/1125 (10.2%).",
-    "GeneScreen registry → geneScreenYtd.json (pink) · reporting window 1/1/2026–10/16/2026 · counts from latest USCGeneScreenRegistr REDCap CSV in data/redcap/. Chart toggle: new members by consent vs all Complete. Old RPPR 668 is a different count.",
+    "GeneScreen registry → geneScreenYtd.json (pink) · new members = Membership Timestamp in 1/1/2026–10/16/2026 · data dictionary in data/reference/genescreen/. Old RPPR 668 is a different count.",
     "Dashboard Table 1 → table1HarmonizedActiveSnapshot.json, black, N=585 as of October 16, 2026. table1Demographics.json N=573 is the old RPPR table.",
     "Registry Inclusion Enrollment → registryInclusionEnrollment.json YTD 1/1/2026–10/16/2026 only: UDS visits 310 black · GeneScreen consents (matches geneScreenYtd) pink · BRS autopsy 225 black.",
     "Registry Inclusion Enrollment arithmetic → three tables only; BRS Hispanic 46 matches Xinhui codebook.",
@@ -316,7 +316,7 @@ def expected_from_json(
     return {
         "reportingPeriod": ytd["label"],
         "topRegistry.genescreen.total": gene_ytd["registrySnapshot"]["membersComplete"],
-        "topRegistry.genescreen.newThisPeriod": gene_ytd["newMembersByConsentDate"],
+        "topRegistry.genescreen.newThisPeriod": gene_ytd["newMembersInReportingPeriod"],
         "topRegistry.adrc.total": ytd_participants,
         "topRegistry.adrc.inPerson": uds["followUpInPerson"],
         "topRegistry.adrc.remote": uds["followUpRemote"],
@@ -625,7 +625,7 @@ def batch_cross_file(rppr: dict, t1: dict, pkg: dict) -> BatchResult:
         )
     else:
         b.ok("Registry inclusion has exactly three cohorts")
-    gene_ytd_n = load_json("src/data/geneScreenYtd.json")["newMembersByConsentDate"]
+    gene_ytd_n = load_json("src/data/geneScreenYtd.json")["newMembersInReportingPeriod"]
     expected_incl = {
         "udsYtd": 310,
         "geneScreenYtd": gene_ytd_n,
