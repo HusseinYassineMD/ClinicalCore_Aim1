@@ -8,6 +8,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  LabelList,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -59,56 +60,61 @@ function NewBadge({ show }: { show: boolean }) {
   );
 }
 
-function SummaryCard({
+function FeedCountCard({
   label,
-  value,
-  active,
-  onClick,
-  disabled,
-  hint,
+  total,
+  newThisMonth,
+  totalCaption,
+  newCaption,
+  onToggleNewFilter,
+  newFilterActive,
+  newFilterDisabled,
 }: {
   label: string;
-  value: number;
-  active?: boolean;
-  onClick?: () => void;
-  disabled?: boolean;
-  hint?: string;
+  total: number;
+  newThisMonth: number;
+  totalCaption: string;
+  newCaption: string;
+  onToggleNewFilter?: () => void;
+  newFilterActive?: boolean;
+  newFilterDisabled?: boolean;
 }) {
-  const interactive = Boolean(onClick) && !disabled;
-  const className = [
-    "dashboard-card px-4 py-2 text-left transition-colors",
-    interactive ? "cursor-pointer hover:border-cpbh-purple/40" : "",
-    active
-      ? "ring-2 ring-cpbh-purple/35 border-cpbh-purple/30 bg-cpbh-mist/40"
-      : "",
-    disabled ? "opacity-70" : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
-
-  const body = (
-    <>
-      <span className="text-cpbh-navy/55">{label}</span>
-      <p
-        className={`text-xl font-semibold tabular-nums ${
-          active ? "text-cpbh-purple" : "metric-value-ytd"
-        }`}
-      >
-        {value}
-      </p>
-      {hint ? (
-        <p className="text-[10px] text-cpbh-navy/45 mt-1 leading-snug">{hint}</p>
-      ) : null}
-    </>
-  );
-
-  if (!interactive) {
-    return <div className={className}>{body}</div>;
-  }
   return (
-    <button type="button" onClick={onClick} className={className}>
-      {body}
-    </button>
+    <div className="dashboard-card px-4 py-3 text-left min-w-[10.5rem]">
+      <p className="text-xs font-medium uppercase tracking-wide text-cpbh-navy/55">
+        {label}
+      </p>
+      <p className="mt-1 text-3xl font-semibold tabular-nums text-cpbh-navy leading-none">
+        {total}
+      </p>
+      <p className="text-[11px] text-cpbh-navy/50 mt-1">{totalCaption}</p>
+      {onToggleNewFilter ? (
+        <button
+          type="button"
+          disabled={newFilterDisabled}
+          onClick={onToggleNewFilter}
+          className={`mt-3 w-full rounded-lg border px-2.5 py-2 text-left transition-colors ${
+            newFilterDisabled ? "opacity-60 cursor-not-allowed border-cpbh-mist" : ""
+          } ${
+            newFilterActive
+              ? "border-cpbh-purple bg-cpbh-mist/50 ring-1 ring-cpbh-purple/30"
+              : "border-cpbh-mist hover:border-cpbh-purple/35 bg-white"
+          }`}
+        >
+          <span className="text-[10px] uppercase tracking-wide text-cpbh-navy/55">
+            {newCaption}
+          </span>
+          <span className="mt-0.5 block text-xl font-semibold tabular-nums text-cpbh-purple">
+            {newThisMonth}
+          </span>
+          <span className="text-[10px] text-cpbh-navy/45 mt-0.5 block">
+            {newFilterActive
+              ? "List filtered · tap to show all"
+              : "Tap to filter side-by-side lists"}
+          </span>
+        </button>
+      ) : null}
+    </div>
   );
 }
 
@@ -148,66 +154,57 @@ export default function AdrcPublicationsGrantsBlock() {
           </strong>
           . Last sync {formatScopeDate(meta.lastSync.slice(0, 10))}.
         </p>
-        <div className="mt-4 flex flex-wrap justify-center gap-3 text-sm">
-          <SummaryCard
-            label="New publications · month"
-            value={meta.newPublicationsThisMonth}
-            active={pubListMode === "newMonth"}
-            onClick={() =>
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <FeedCountCard
+            label="Publications"
+            total={meta.totalPublicationsInFeed}
+            newThisMonth={meta.newPublicationsThisMonth}
+            totalCaption="In keyword-filtered feed"
+            newCaption={`New · ${meta.reportingMonthLabel}`}
+            newFilterActive={pubListMode === "newMonth"}
+            newFilterDisabled={meta.newPublicationsThisMonth === 0}
+            onToggleNewFilter={() =>
               setPubListMode((mode) =>
                 mode === "newMonth" ? "all" : "newMonth",
               )
             }
-            disabled={meta.newPublicationsThisMonth === 0}
-            hint={
-              pubListMode === "newMonth"
-                ? "Showing new only (left) · click again for all"
-                : "Click to list new only on the left"
-            }
           />
-          <SummaryCard
-            label="New grants · month"
-            value={meta.newGrantsThisMonth}
-            active={grantListMode === "newMonth"}
-            onClick={() =>
+          <FeedCountCard
+            label="NIH grants"
+            total={meta.totalGrantsInFeed}
+            newThisMonth={meta.newGrantsThisMonth}
+            totalCaption="USC-affiliated PI matches"
+            newCaption={`New · ${meta.reportingMonthLabel}`}
+            newFilterActive={grantListMode === "newMonth"}
+            newFilterDisabled={meta.newGrantsThisMonth === 0}
+            onToggleNewFilter={() =>
               setGrantListMode((mode) =>
                 mode === "newMonth" ? "all" : "newMonth",
               )
             }
-            disabled={meta.newGrantsThisMonth === 0}
-            hint={
-              grantListMode === "newMonth"
-                ? "Showing new only (right) · click again for all"
-                : meta.newGrantsThisMonth > 0
-                  ? "Click to list new only on the right"
-                  : undefined
-            }
           />
-          <SummaryCard
-            label="Roster"
-            value={meta.rosterCount}
-          />
+          <div className="dashboard-card px-4 py-3 text-left min-w-[8rem]">
+            <p className="text-xs font-medium uppercase tracking-wide text-cpbh-navy/55">
+              Roster
+            </p>
+            <p className="mt-1 text-3xl font-semibold tabular-nums text-cpbh-navy leading-none">
+              {meta.rosterCount}
+            </p>
+            <p className="text-[11px] text-cpbh-navy/50 mt-1">ADRC personnel</p>
+          </div>
         </div>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-2">
-        <div className="space-y-6">
-          <PublicationKeywordHistogram
-            data={keywordHistogram}
-            publicationCount={pubRows.length}
-            filtered={pubListMode === "newMonth"}
-            reportingMonthLabel={meta.reportingMonthLabel}
-          />
-          <ArticlesTable
-            title="Publications (keyword-filtered)"
-            mode={pubListMode}
-            reportingMonthLabel={meta.reportingMonthLabel}
-            allCount={publications.length}
-            newCount={pubsThisMonth.length}
-            onShowAll={() => setPubListMode("all")}
-            rows={pubRows}
-          />
-        </div>
+        <ArticlesTable
+          title="Publications (keyword-filtered)"
+          mode={pubListMode}
+          reportingMonthLabel={meta.reportingMonthLabel}
+          allCount={publications.length}
+          newCount={pubsThisMonth.length}
+          onShowAll={() => setPubListMode("all")}
+          rows={pubRows}
+        />
         <GrantsTable
           title="NIH grants (USC-affiliated PI search)"
           mode={grantListMode}
@@ -218,6 +215,13 @@ export default function AdrcPublicationsGrantsBlock() {
           rows={grantRows}
         />
       </div>
+
+      <PublicationKeywordHistogram
+        data={keywordHistogram}
+        publicationCount={pubRows.length}
+        filtered={pubListMode === "newMonth"}
+        reportingMonthLabel={meta.reportingMonthLabel}
+      />
     </section>
   );
 }
@@ -248,7 +252,15 @@ function ArticlesTable({
     <div className="dashboard-card overflow-hidden !p-0">
       <div className="border-b border-cpbh-mist px-4 py-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <TableTitle title={title} />
+          <div>
+            <TableTitle title={title} />
+            <p className="mt-1 text-2xl font-semibold tabular-nums text-cpbh-navy leading-none">
+              {rows.length}
+              <span className="text-sm font-normal text-cpbh-navy/45 ml-1">
+                {filtered ? "new listed" : `of ${allCount}`}
+              </span>
+            </p>
+          </div>
           {filtered ? (
             <button
               type="button"
@@ -324,7 +336,15 @@ function GrantsTable({
     <div className="dashboard-card overflow-hidden !p-0">
       <div className="border-b border-cpbh-mist px-4 py-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <TableTitle title={title} />
+          <div>
+            <TableTitle title={title} />
+            <p className="mt-1 text-2xl font-semibold tabular-nums text-cpbh-navy leading-none">
+              {rows.length}
+              <span className="text-sm font-normal text-cpbh-navy/45 ml-1">
+                {filtered ? "new listed" : `of ${allCount}`}
+              </span>
+            </p>
+          </div>
           {filtered ? (
             <button
               type="button"
@@ -460,11 +480,39 @@ function PublicationKeywordHistogram({
                 fill="#6b5b95"
                 radius={[0, 4, 4, 0]}
                 maxBarSize={18}
-              />
+              >
+                <LabelList
+                  dataKey="count"
+                  position="right"
+                  className="fill-cpbh-navy text-[10px] font-semibold"
+                />
+              </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
       )}
+      {data.length > 0 ? (
+        <div className="border-t border-cpbh-mist px-4 py-3">
+          <p className="text-[11px] font-medium uppercase tracking-wide text-cpbh-navy/55 mb-2">
+            Keyword counts (top {TOP_KEYWORD_N})
+          </p>
+          <ul className="grid gap-1 sm:grid-cols-2 lg:grid-cols-5 text-sm">
+            {data.map((row, index) => (
+              <li
+                key={row.keyword}
+                className="flex items-baseline justify-between gap-2 rounded-md bg-cpbh-mist/25 px-2 py-1"
+              >
+                <span className="text-cpbh-navy/80 text-xs truncate" title={row.label}>
+                  {index + 1}. {row.label}
+                </span>
+                <span className="shrink-0 text-base font-semibold tabular-nums text-cpbh-purple">
+                  {row.count}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </div>
   );
 }
