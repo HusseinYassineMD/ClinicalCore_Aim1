@@ -1812,6 +1812,8 @@ function RegistryYtdBlock({
         <ReportingPeriodPanel
           items={column.periodActivities.map((item) => ({
             ...item,
+            periodTarget:
+              column.id === "genescreen" ? undefined : item.periodTarget,
             provenance: countProvenanceForColumn(
               column.id,
               item.provenance ?? "ytd",
@@ -1837,7 +1839,7 @@ function RegistryYtdBlock({
               : undefined
           }
         />
-      ) : column.periodTarget != null ? (
+      ) : column.periodTarget != null && column.id !== "genescreen" ? (
         <PeriodGoalProgress
           current={column.newThisPeriod}
           target={column.periodTarget}

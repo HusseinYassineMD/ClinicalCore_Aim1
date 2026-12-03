@@ -52,6 +52,11 @@ scripts/*.code-workspace
 /_rec_dashboard_packet_*/
 /exports/
 
+# local RPPR / progress report binaries (not dashboard build inputs)
+/reports/*.docx
+/reports/*.pdf
+/reports/*.png
+
 # generated registry CSV (from m1.xlsx)
 # (m1.csv line already above)
 

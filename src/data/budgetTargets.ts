@@ -10,6 +10,7 @@ export const BUDGET_TARGETS = {
   /** GeneScreen recruitment and genotyping */
   geneScreenRecruitmentPerYear: 300,
   /** Legacy half-year GeneScreen goal (superseded by YTD narrative on dashboard) */
+  /** Budget reference only — GeneScreen UI shows new-member count (e.g. 92) without a /target. */
   geneScreenRecruitmentReportingPeriod: 60,
   /** Community Advisory Board meetings (Table E2 / ORE) */
   communityAdvisoryBoardMeetingsPerYear: 3,
