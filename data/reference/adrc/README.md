@@ -19,3 +19,5 @@ Optional env (recommended for NCBI rate limits):
 - `NCBI_API_KEY` — optional [NCBI API key](https://www.ncbi.nlm.nih.gov/account/settings/)
 
 Monthly automation: `.github/workflows/adrc-pubs-grants-monthly.yml` (1st of each month UTC).
+
+Dashboard JSON includes `keywordScholarIndex` (top topics × unique roster scholars vs unique papers) and `rosterMatches` per publication when multiple roster members match the same PMID.

@@ -216,6 +216,50 @@ def iso_or_empty(value: str) -> date | None:
         return None
 
 
+def roster_match_ids(publication: dict) -> list[str]:
+    matches = publication.get("rosterMatches") or []
+    if matches:
+        return [m["personId"] for m in matches if m.get("personId")]
+    pid = publication.get("personId")
+    return [pid] if pid else []
+
+
+def count_unique_scholars_in_publications(publications: list[dict]) -> int:
+    ids: set[str] = set()
+    for pub in publications:
+        ids.update(roster_match_ids(pub))
+    return len(ids)
+
+
+def build_keyword_scholar_index(publications: list[dict], *, limit: int = 10) -> list[dict]:
+    pub_hits: dict[str, set[str]] = {}
+    scholar_ids: dict[str, set[str]] = {}
+    for pub in publications:
+        pmid = pub.get("pmid") or ""
+        people = roster_match_ids(pub)
+        for kw in pub.get("matchedKeywords") or []:
+            key = kw.strip().lower()
+            if not key:
+                continue
+            pub_hits.setdefault(key, set()).add(pmid)
+            scholar_ids.setdefault(key, set()).update(people)
+    ranked = sorted(
+        scholar_ids.keys(),
+        key=lambda k: (-len(scholar_ids[k]), -len(pub_hits.get(k, set())), k),
+    )
+    rows: list[dict] = []
+    for key in ranked[:limit]:
+        rows.append(
+            {
+                "keyword": key,
+                "uniqueScholars": len(scholar_ids[key]),
+                "publicationCount": len(pub_hits.get(key, set())),
+                "scholarPersonIds": sorted(scholar_ids[key]),
+            }
+        )
+    return rows
+
+
 def in_window(d: date | None, start: date, end: date) -> bool:
     if d is None:
         return False
@@ -237,8 +281,46 @@ def main() -> None:
     seen_pmids = set(existing_state.get("seenPmids", []))
     seen_appl = set(existing_state.get("seenApplIds", []))
 
-    publications: list[dict] = []
-    grants: list[dict] = []
+    publications_by_pmid: dict[str, dict] = {}
+    grants_by_appl: dict[str, dict] = {}
+
+    def merge_publication_match(
+        pmid: str,
+        row: dict,
+        person: dict,
+        matched_kw: list[str],
+        *,
+        is_new_month: bool,
+        is_new_to_dashboard: bool,
+    ) -> None:
+        pid = person["id"]
+        match = {
+            "personId": pid,
+            "personName": person["displayName"],
+            "adrcCores": person.get("cores", []),
+        }
+        if pmid not in publications_by_pmid:
+            publications_by_pmid[pmid] = {
+                **row,
+                "matchedKeywords": matched_kw[:8],
+                "pubmedUrl": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+                "isNewThisMonth": is_new_month,
+                "firstSeenOnDashboard": is_new_to_dashboard,
+                "rosterMatches": [match],
+                "personId": pid,
+                "personName": person["displayName"],
+                "adrcCores": person.get("cores", []),
+            }
+            return
+        existing = publications_by_pmid[pmid]
+        if not any(m["personId"] == pid for m in existing["rosterMatches"]):
+            existing["rosterMatches"].append(match)
+        merged_kw = sorted(
+            {k.lower() for k in existing["matchedKeywords"]}
+            | {k.lower() for k in matched_kw}
+        )
+        existing["matchedKeywords"] = merged_kw[:12]
+        existing["isNewThisMonth"] = existing["isNewThisMonth"] or is_new_month
 
     for person in roster["people"]:
         pid = person["id"]
@@ -255,22 +337,14 @@ def main() -> None:
                 continue
             pub_d = parse_pubmed_date(row["pubDate"])
             is_new_month = in_window(pub_d, window_start, window_end)
-            is_new_to_dashboard = pmid not in seen_pmids
-            if not is_new_month and not is_new_to_dashboard:
-                continue
-            publications.append(
-                {
-                    **row,
-                    "personId": pid,
-                    "personName": person["displayName"],
-                    "adrcCores": person.get("cores", []),
-                    "matchedKeywords": matched_kw[:8],
-                    "pubmedUrl": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
-                    "isNewThisMonth": is_new_month,
-                    "firstSeenOnDashboard": is_new_to_dashboard,
-                }
+            merge_publication_match(
+                pmid,
+                row,
+                person,
+                matched_kw,
+                is_new_month=is_new_month,
+                is_new_to_dashboard=pmid not in seen_pmids,
             )
-            seen_pmids.add(pmid)
 
         for grant in reporter_grants_for_pi(last, fore):
             appl_id = str(grant.get("applId") or "")
@@ -282,24 +356,42 @@ def main() -> None:
                 continue
             start_d = iso_or_empty(grant.get("projectStartDate") or "")
             is_new_month = in_window(start_d, month_start, month_end)
-            is_new_to_dashboard = appl_id and appl_id not in seen_appl
-            if not is_new_month and not is_new_to_dashboard:
-                continue
-            grants.append(
-                {
+            key = appl_id or f"{grant.get('projectNum')}-{pid}"
+            match = {
+                "personId": pid,
+                "personName": person["displayName"],
+                "adrcCores": person.get("cores", []),
+            }
+            if key not in grants_by_appl:
+                grants_by_appl[key] = {
                     **grant,
                     "personId": pid,
                     "personName": person["displayName"],
                     "adrcCores": person.get("cores", []),
+                    "rosterMatches": [match],
                     "isNewThisMonth": is_new_month,
-                    "firstSeenOnDashboard": bool(is_new_to_dashboard),
+                    "firstSeenOnDashboard": bool(appl_id and appl_id not in seen_appl),
                 }
-            )
-            if appl_id:
-                seen_appl.add(appl_id)
+            else:
+                existing_g = grants_by_appl[key]
+                if not any(m["personId"] == pid for m in existing_g.get("rosterMatches", [])):
+                    existing_g.setdefault("rosterMatches", []).append(match)
+                existing_g["isNewThisMonth"] = existing_g["isNewThisMonth"] or is_new_month
 
+    publications = list(publications_by_pmid.values())
+    for pub in publications:
+        pmid = pub.get("pmid")
+        if pmid:
+            seen_pmids.add(pmid)
     publications.sort(key=lambda r: (r.get("pubDate") or "", r["title"]), reverse=True)
+    grants = list(grants_by_appl.values())
+    for grant in grants:
+        appl_id = str(grant.get("applId") or "")
+        if appl_id:
+            seen_appl.add(appl_id)
     grants.sort(key=lambda r: r.get("projectStartDate") or "", reverse=True)
+
+    keyword_scholar_index = build_keyword_scholar_index(publications, limit=10)
 
     payload = {
         "meta": {
@@ -316,9 +408,13 @@ def main() -> None:
             "newGrantsThisMonth": sum(1 for g in grants if g.get("isNewThisMonth")),
             "totalPublicationsInFeed": len(publications),
             "totalGrantsInFeed": len(grants),
+            "uniqueScholarsInPublicationFeed": count_unique_scholars_in_publications(
+                publications
+            ),
         },
         "publications": publications,
         "grants": grants,
+        "keywordScholarIndex": keyword_scholar_index,
     }
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)

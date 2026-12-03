@@ -9,6 +9,7 @@ import {
   BarChart,
   CartesianGrid,
   LabelList,
+  Legend,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -29,26 +30,77 @@ function formatKeywordLabel(keyword: string): string {
     .join(" ");
 }
 
-export function topPublicationKeywords(
+type RosterMatch = {
+  personId: string;
+  personName: string;
+  adrcCores?: string[];
+};
+
+export type KeywordIndexRow = {
+  keyword: string;
+  label: string;
+  publicationCount: number;
+  uniqueScholars: number;
+};
+
+function rosterPersonIds(row: Publication): string[] {
+  const matches = (row as Publication & { rosterMatches?: RosterMatch[] })
+    .rosterMatches;
+  if (matches?.length) {
+    return matches.map((m) => m.personId).filter(Boolean);
+  }
+  return row.personId ? [row.personId] : [];
+}
+
+function rosterPersonLabel(row: Publication): string {
+  const matches = (row as Publication & { rosterMatches?: RosterMatch[] })
+    .rosterMatches;
+  if (matches && matches.length > 1) {
+    return `${matches.length} ADRC roster matches · ${matches
+      .map((m) => m.personName.split(",")[0])
+      .join("; ")}`;
+  }
+  if (matches?.length === 1) {
+    return matches[0].personName;
+  }
+  return row.personName;
+}
+
+/** Keyword index: unique roster scholars vs unique PMIDs per topic (top N by scholars). */
+export function topPublicationKeywordsIndexed(
   rows: Publication[],
   limit = TOP_KEYWORD_N,
-): { keyword: string; label: string; count: number }[] {
-  const counts = new Map<string, number>();
+): KeywordIndexRow[] {
+  const pmidsByKw = new Map<string, Set<string>>();
+  const scholarsByKw = new Map<string, Set<string>>();
   for (const row of rows) {
+    const pmid = row.pmid;
+    const people = rosterPersonIds(row);
     for (const kw of row.matchedKeywords ?? []) {
       const key = kw.trim().toLowerCase();
       if (!key) continue;
-      counts.set(key, (counts.get(key) ?? 0) + 1);
+      if (!pmidsByKw.has(key)) pmidsByKw.set(key, new Set());
+      if (!scholarsByKw.has(key)) scholarsByKw.set(key, new Set());
+      if (pmid) pmidsByKw.get(key)!.add(pmid);
+      for (const pid of people) {
+        scholarsByKw.get(key)!.add(pid);
+      }
     }
   }
-  return Array.from(counts.entries())
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, limit)
-    .map(([keyword, count]) => ({
+  return Array.from(scholarsByKw.entries())
+    .map(([keyword, scholars]) => ({
       keyword,
       label: formatKeywordLabel(keyword),
-      count,
-    }));
+      publicationCount: pmidsByKw.get(keyword)?.size ?? 0,
+      uniqueScholars: scholars.size,
+    }))
+    .sort(
+      (a, b) =>
+        b.uniqueScholars - a.uniqueScholars ||
+        b.publicationCount - a.publicationCount ||
+        a.keyword.localeCompare(b.keyword),
+    )
+    .slice(0, limit);
 }
 
 function NewBadge({ show }: { show: boolean }) {
@@ -131,10 +183,20 @@ export default function AdrcPublicationsGrantsBlock() {
   const grantRows =
     grantListMode === "newMonth" ? grantsThisMonth : grants;
 
-  const keywordHistogram = useMemo(
-    () => topPublicationKeywords(pubRows, TOP_KEYWORD_N),
+  const keywordIndex = useMemo(
+    () => topPublicationKeywordsIndexed(pubRows, TOP_KEYWORD_N),
     [pubRows],
   );
+
+  const scholarsInFeed = useMemo(() => {
+    const ids = new Set<string>();
+    for (const row of pubRows) {
+      for (const pid of rosterPersonIds(row)) {
+        ids.add(pid);
+      }
+    }
+    return ids.size;
+  }, [pubRows]);
 
   return (
     <section className="space-y-8">
@@ -185,12 +247,17 @@ export default function AdrcPublicationsGrantsBlock() {
           />
           <div className="dashboard-card px-4 py-3 text-left min-w-[8rem]">
             <p className="text-xs font-medium uppercase tracking-wide text-cpbh-navy/55">
-              Roster
+              Roster in feed
             </p>
             <p className="mt-1 text-3xl font-semibold tabular-nums text-cpbh-navy leading-none">
-              {meta.rosterCount}
+              {scholarsInFeed}
+              <span className="text-lg font-normal text-cpbh-navy/40">
+                /{meta.rosterCount}
+              </span>
             </p>
-            <p className="text-[11px] text-cpbh-navy/50 mt-1">ADRC personnel</p>
+            <p className="text-[11px] text-cpbh-navy/50 mt-1">
+              ADRC scholars with ≥1 publication
+            </p>
           </div>
         </div>
       </div>
@@ -217,7 +284,8 @@ export default function AdrcPublicationsGrantsBlock() {
       </div>
 
       <PublicationKeywordHistogram
-        data={keywordHistogram}
+        data={keywordIndex}
+        rosterCount={meta.rosterCount}
         publicationCount={pubRows.length}
         filtered={pubListMode === "newMonth"}
         reportingMonthLabel={meta.reportingMonthLabel}
@@ -294,7 +362,7 @@ function ArticlesTable({
                 </a>
                 <NewBadge show={Boolean(row.isNewThisMonth)} />
                 <p className="text-xs text-cpbh-navy/55 mt-1">
-                  {row.journal} · {row.pubDate} · {row.personName}
+                  {row.journal} · {row.pubDate} · {rosterPersonLabel(row)}
                 </p>
                 {row.matchedKeywords?.length ? (
                   <p className="text-[10px] text-cpbh-navy/45 mt-1 line-clamp-2">
@@ -405,16 +473,18 @@ function TableTitle({ title }: { title: string }) {
 
 function PublicationKeywordHistogram({
   data,
+  rosterCount,
   publicationCount,
   filtered,
   reportingMonthLabel,
 }: {
-  data: { keyword: string; label: string; count: number }[];
+  data: KeywordIndexRow[];
+  rosterCount: number;
   publicationCount: number;
   filtered: boolean;
   reportingMonthLabel: string;
 }) {
-  const chartHeight = Math.max(220, data.length * 26 + 48);
+  const chartHeight = Math.max(260, data.length * 32 + 64);
   const yAxisWidth = Math.min(
     168,
     Math.max(88, ...data.map((d) => d.label.length * 5.2)),
@@ -424,14 +494,15 @@ function PublicationKeywordHistogram({
     <div className="dashboard-card overflow-hidden !p-0">
       <div className="border-b border-cpbh-mist px-4 py-3">
         <h3 className="font-display text-lg font-semibold text-cpbh-navy">
-          Top {TOP_KEYWORD_N} publication keywords
+          Keywords indexed to ADRC roster ({rosterCount} scholars)
         </h3>
         <p className="text-xs text-cpbh-navy/55 mt-0.5 leading-relaxed">
-          Counts from matched RPPR themes in{" "}
+          For each RPPR theme: how many <strong>different roster scholars</strong> have
+          publications vs how many unique papers mention the topic — from{" "}
           {filtered
             ? `new publications (${reportingMonthLabel})`
-            : `the publication feed (n=${publicationCount})`}
-          . One paper can match multiple keywords.
+            : `the current feed (n=${publicationCount} rows)`}
+          .
         </p>
       </div>
       {data.length === 0 ? (
@@ -444,7 +515,7 @@ function PublicationKeywordHistogram({
             <BarChart
               data={data}
               layout="vertical"
-              margin={{ top: 4, right: 12, left: 4, bottom: 4 }}
+              margin={{ top: 8, right: 28, left: 4, bottom: 4 }}
             >
               <CartesianGrid
                 strokeDasharray="3 3"
@@ -467,7 +538,12 @@ function PublicationKeywordHistogram({
                 tickLine={false}
               />
               <Tooltip
-                formatter={(value: number) => [`${value} publications`, "Count"]}
+                formatter={(value: number, name: string) => {
+                  if (name === "uniqueScholars") {
+                    return [`${value} of ${rosterCount} scholars`, "Roster scholars"];
+                  }
+                  return [`${value} publications`, "Unique papers"];
+                }}
                 labelFormatter={(label) => String(label)}
                 contentStyle={{
                   borderRadius: "8px",
@@ -475,14 +551,36 @@ function PublicationKeywordHistogram({
                   fontSize: "11px",
                 }}
               />
+              <Legend
+                wrapperStyle={{ fontSize: "11px" }}
+                formatter={(value) =>
+                  value === "uniqueScholars"
+                    ? "ADRC scholars"
+                    : "Publications"
+                }
+              />
               <Bar
-                dataKey="count"
-                fill="#6b5b95"
+                dataKey="uniqueScholars"
+                name="uniqueScholars"
+                fill="#2a9d8f"
                 radius={[0, 4, 4, 0]}
-                maxBarSize={18}
+                maxBarSize={14}
               >
                 <LabelList
-                  dataKey="count"
+                  dataKey="uniqueScholars"
+                  position="right"
+                  className="fill-cpbh-navy text-[10px] font-semibold"
+                />
+              </Bar>
+              <Bar
+                dataKey="publicationCount"
+                name="publicationCount"
+                fill="#6b5b95"
+                radius={[0, 4, 4, 0]}
+                maxBarSize={14}
+              >
+                <LabelList
+                  dataKey="publicationCount"
                   position="right"
                   className="fill-cpbh-navy text-[10px] font-semibold"
                 />
@@ -494,20 +592,32 @@ function PublicationKeywordHistogram({
       {data.length > 0 ? (
         <div className="border-t border-cpbh-mist px-4 py-3">
           <p className="text-[11px] font-medium uppercase tracking-wide text-cpbh-navy/55 mb-2">
-            Keyword counts (top {TOP_KEYWORD_N})
+            Top {TOP_KEYWORD_N} topics · scholars &amp; papers
           </p>
-          <ul className="grid gap-1 sm:grid-cols-2 lg:grid-cols-5 text-sm">
+          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5 text-sm">
             {data.map((row, index) => (
               <li
                 key={row.keyword}
-                className="flex items-baseline justify-between gap-2 rounded-md bg-cpbh-mist/25 px-2 py-1"
+                className="rounded-md bg-cpbh-mist/25 px-2.5 py-2"
               >
-                <span className="text-cpbh-navy/80 text-xs truncate" title={row.label}>
+                <span
+                  className="text-cpbh-navy/80 text-xs font-medium line-clamp-2"
+                  title={row.label}
+                >
                   {index + 1}. {row.label}
                 </span>
-                <span className="shrink-0 text-base font-semibold tabular-nums text-cpbh-purple">
-                  {row.count}
-                </span>
+                <p className="mt-1.5 text-lg font-semibold tabular-nums text-cpbh-teal leading-none">
+                  {row.uniqueScholars}
+                  <span className="text-xs font-normal text-cpbh-navy/45">
+                    /{rosterCount} scholars
+                  </span>
+                </p>
+                <p className="text-sm font-semibold tabular-nums text-cpbh-purple mt-0.5">
+                  {row.publicationCount}{" "}
+                  <span className="text-xs font-normal text-cpbh-navy/45">
+                    papers
+                  </span>
+                </p>
               </li>
             ))}
           </ul>
