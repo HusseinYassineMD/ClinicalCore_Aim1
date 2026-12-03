@@ -46,6 +46,12 @@ next-env.d.ts
 __pycache__/
 *.pyc
 
+# local notes and IDE workspace copies (not site data)
+/notes/
+scripts/*.code-workspace
+/_rec_dashboard_packet_*/
+/exports/
+
 # generated registry CSV (from m1.xlsx)
 # (m1.csv line already above)
 

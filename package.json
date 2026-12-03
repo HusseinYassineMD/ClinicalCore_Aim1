@@ -25,6 +25,7 @@
     "sync:rppr": ".venv-pdf/bin/python scripts/parse_rppr_metrics.py",
     "sync:all": "npm run sync:redcap && npm run sync:table1 && npm run sync:package && npm run sync:rppr",
     "validate:dashboard": "python3 scripts/validate_dashboard.py",
+    "validate:genescreen": "python3 scripts/verify_genescreen_counts.py",
     "validate:all": "python3 scripts/validate_dashboard.py && python3 scripts/validate_data_package_coverage.py",
     "generate:briefing-pdf": ".venv-pdf/bin/python scripts/generate_metrics_data_package_briefing_pdf.py",
     "generate:comparison-pdf": ".venv-pdf/bin/python scripts/generate_metrics_data_package_comparison_pdf.py",
