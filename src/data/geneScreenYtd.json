@@ -7,15 +7,10 @@
   "exportPullDate": "2026-12-02",
   "definitions": {
     "newMembersInReportingPeriod": "Calendar Membership Timestamp in reporting window. Member = on registry once APOE genotype is recorded (may still be Incomplete? in REDCap).",
-    "consentsInReportingPeriod": "Calendar Consent Date in reporting window (all export rows, including not Complete?).",
     "registrySnapshotMembersComplete": "All Complete? records in the export (cumulative registry snapshot)."
   },
   "newMembersInReportingPeriod": 92,
-  "consentsInReportingPeriod": 74,
   "membershipDateField": "Membership Timestamp",
-  "consentDateField": "Consent Date",
-  "newMembersByConsentDate": 74,
-  "onlineEnrollmentsByMembershipTimestamp": 92,
   "ethnicity": [
     {
       "label": "Hispanic",

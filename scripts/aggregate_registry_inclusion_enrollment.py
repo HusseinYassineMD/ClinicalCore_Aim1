@@ -377,7 +377,7 @@ def main() -> None:
             "title": "Registry Inclusion Enrollment (ethnicity first)",
             "layoutNote": (
                 "NIH-style ethnicity-first layout for the dashboard reporting window only: "
-                "UDS visits, GeneScreen consents, and BRS autopsy enrollment."
+                "UDS visits, GeneScreen new members (membership date), and BRS autopsy enrollment."
             ),
             "reportingPeriodLabel": label,
             "startDate": start.isoformat(),

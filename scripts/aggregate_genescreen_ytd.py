@@ -82,10 +82,6 @@ def main() -> None:
     members_in_period = [
         r for r in all_rows if in_calendar_window(membership_date(r), start, end)
     ]
-    consents_in_period = [
-        r for r in all_rows if in_calendar_window(consent_date(r), start, end)
-    ]
-
     # Primary RPPR cohort: fully enrolled members (membership date in window; genotype present).
     members_chart_cohort = [r for r in members_in_period if has_genotype(r)]
 
@@ -105,7 +101,6 @@ def main() -> None:
     eth_order = ["Hispanic", "White", "Black", "Asian", "Other", "Unknown"]
 
     new_members = len(members_in_period)
-    consents = len(consents_in_period)
 
     payload = {
         "lastUpdated": datetime.now().strftime("%Y-%m-%d"),
@@ -119,20 +114,12 @@ def main() -> None:
                 "Calendar Membership Timestamp in reporting window. "
                 "Member = on registry once APOE genotype is recorded (may still be Incomplete? in REDCap)."
             ),
-            "consentsInReportingPeriod": (
-                "Calendar Consent Date in reporting window (all export rows, including not Complete?)."
-            ),
             "registrySnapshotMembersComplete": (
                 "All Complete? records in the export (cumulative registry snapshot)."
             ),
         },
         "newMembersInReportingPeriod": new_members,
-        "consentsInReportingPeriod": consents,
         "membershipDateField": "Membership Timestamp",
-        "consentDateField": "Consent Date",
-        # Deprecated aliases (do not use for reporting):
-        "newMembersByConsentDate": consents,
-        "onlineEnrollmentsByMembershipTimestamp": new_members,
         "ethnicity": chart_rows(eth, eth_order),
         "gender": chart_rows(sex, ["Male", "Female"]),
         "apoe4": [
@@ -159,8 +146,7 @@ def main() -> None:
     print(f"Wrote {OUTPUT.relative_to(ROOT)}")
     print(
         f"  Registry complete n={len(complete_rows)} · "
-        f"new members (membership date) n={new_members} · "
-        f"consents n={consents} · {source.name}",
+        f"new members (membership date) n={new_members} · {source.name}",
     )
 
 

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Registry Inclusion Enrollment (ethnicity first)",
-    "layoutNote": "NIH-style ethnicity-first layout for the dashboard reporting window only: UDS visits, GeneScreen consents, and BRS autopsy enrollment.",
+    "layoutNote": "NIH-style ethnicity-first layout for the dashboard reporting window only: UDS visits, GeneScreen new members (membership date), and BRS autopsy enrollment.",
     "reportingPeriodLabel": "1/1/2026 \u2013 10/16/2026",
     "startDate": "2026-01-01",
     "endDate": "2026-10-16",
