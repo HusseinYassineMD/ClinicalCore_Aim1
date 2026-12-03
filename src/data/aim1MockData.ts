@@ -439,13 +439,11 @@ export const aim1MockData: Aim1DashboardData = {
             label: "New members",
             count: geneScreenYtd.newMembersInReportingPeriod,
             provenance: "span",
-            periodTarget: BUDGET_TARGETS.geneScreenRecruitmentReportingPeriod,
           },
         ],
         totalsProvenance: "span",
         chartsProvenance: "span",
         headerNote: geneScreenRegistryHeaderNote(),
-        periodTarget: BUDGET_TARGETS.geneScreenRecruitmentReportingPeriod,
         periodTargetNote: geneScreenNewMembersPeriodNote(),
         chartSlots: [
           {
