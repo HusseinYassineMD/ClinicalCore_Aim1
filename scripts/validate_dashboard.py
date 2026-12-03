@@ -47,7 +47,7 @@ PLACEHOLDER_UI = [
     "Neuropath rates excluding minimal → 115/585 (19.7%) and 115/1125 (10.2%).",
     "GeneScreen registry → geneScreenYtd.json (pink) · new members = Membership Timestamp in 1/1/2026–10/16/2026 · data dictionary in data/reference/genescreen/. Old RPPR 668 is a different count.",
     "Dashboard Table 1 → table1HarmonizedActiveSnapshot.json, black, N=585 as of October 16, 2026. table1Demographics.json N=573 is the old RPPR table.",
-    "Registry Inclusion Enrollment → registryInclusionEnrollment.json YTD 1/1/2026–10/16/2026 only: UDS visits 310 black · GeneScreen consents (matches geneScreenYtd) pink · BRS autopsy 225 black.",
+    "Registry Inclusion Enrollment → registryInclusionEnrollment.json YTD 1/1/2026–10/16/2026 only: UDS visits 310 black · GeneScreen new members (membership date, matches geneScreenYtd) pink · BRS autopsy 225 black.",
     "Registry Inclusion Enrollment arithmetic → three tables only; BRS Hispanic 46 matches Xinhui codebook.",
     "Biofluid Collection black totals → Abhay Sagare workbook, January through September 2026. October stays pink.",
     "REC completed/scheduled → red, counted through November 6, 2026 (same through-date as Zoom attendance). Attendance → pink through November 6, 2026 (Sahar Zoom report). The October 16 session has no attendance row.",

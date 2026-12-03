@@ -156,11 +156,11 @@ export const DASHBOARD_METRIC_AUDIT: MetricAuditRow[] = [
   },
   {
     section: "Recruitment · GeneScreen",
-    metric: "Online enrollments · year to date",
-    value: `${geneScreenYtd.consentsInReportingPeriod} (consent date · reference)`,
+    metric: "Consents · reporting period (reference)",
+    value: `${geneScreenYtd.consentsInReportingPeriod} (consent date)`,
     tier: "verified",
     source: "USC GeneScreen REDCap · geneScreenYtd.json",
-    notes: `Pink. Membership timestamp in the reporting window. ${geneScreenProvenanceLine()}`,
+    notes: `Pink. Consent Date in the reporting window (not the member count). ${geneScreenProvenanceLine()}`,
   },
   {
     section: "Recruitment · GeneScreen",
@@ -168,8 +168,7 @@ export const DASHBOARD_METRIC_AUDIT: MetricAuditRow[] = [
     value: `n=${geneScreenYtd.newMembersInReportingPeriod} new members · n=${geneScreenYtd.registrySnapshot.membersComplete} all Complete`,
     tier: "verified",
     source: "geneScreenYtd.json",
-    notes:
-      "Pink. Toggle above the charts. New members: ethnicity 14+33+5+2+1=55. All Complete: ethnicity 324+285+39+56+17+18 Unknown=739. Old RPPR 668 is a different count.",
+    notes: `Pink. Toggle above the charts · new members cohort uses Membership Timestamp. ${geneScreenProvenanceLine()}`,
   },
   {
     section: "Recruitment · GeneScreen",
@@ -412,11 +411,11 @@ export const DASHBOARD_METRIC_AUDIT: MetricAuditRow[] = [
   },
   {
     section: "Demographics · Registry Inclusion Enrollment",
-    metric: "GeneScreen YTD new consents (ethnicity-first)",
+    metric: "GeneScreen YTD new members (ethnicity-first)",
     value: `${geneScreenYtd.newMembersInReportingPeriod} (pink)`,
     tier: "verified",
     source:
-      "USCGeneScreenRegistr REDCap · Consent Date in 1/1/2026–10/16/2026 · Ethnicity/Race + Sex",
+      "USCGeneScreenRegistr REDCap · Membership Timestamp in 1/1/2026–10/16/2026 · Ethnicity/Race + Sex",
     notes: geneScreenProvenanceLine(),
   },
   {
