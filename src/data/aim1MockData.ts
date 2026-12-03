@@ -167,7 +167,7 @@ export const aim1MockData: Aim1DashboardData = {
     genescreenRegistry: {
       status: "ytd",
       source: `USC GeneScreen REDCap · ${geneScreenYtd.sourceFile} · ${geneScreenYtd.reportingPeriodLabel}`,
-      realFrom: `geneScreenYtd.json · ${geneScreenYtd.newMembersInReportingPeriod} new members (Membership Timestamp) · ${geneScreenYtd.consentsInReportingPeriod} consents (reference)`,
+      realFrom: `geneScreenYtd.json · ${geneScreenYtd.newMembersInReportingPeriod} new members (Membership Timestamp in reporting window)`,
       mockFrom:
         "Weekly ops PDF (kits/genotypes) · data/reference/genescreen · see /data-sources — not used for black headline",
     },
@@ -440,11 +440,6 @@ export const aim1MockData: Aim1DashboardData = {
             count: geneScreenYtd.newMembersInReportingPeriod,
             provenance: "span",
             periodTarget: BUDGET_TARGETS.geneScreenRecruitmentReportingPeriod,
-          },
-          {
-            label: "Consents (reference)",
-            count: geneScreenYtd.consentsInReportingPeriod,
-            provenance: "span",
           },
         ],
         totalsProvenance: "span",

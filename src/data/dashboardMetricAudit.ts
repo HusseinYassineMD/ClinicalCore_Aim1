@@ -156,14 +156,6 @@ export const DASHBOARD_METRIC_AUDIT: MetricAuditRow[] = [
   },
   {
     section: "Recruitment · GeneScreen",
-    metric: "Consents · reporting period (reference)",
-    value: `${geneScreenYtd.consentsInReportingPeriod} (consent date)`,
-    tier: "verified",
-    source: "USC GeneScreen REDCap · geneScreenYtd.json",
-    notes: `Pink. Consent Date in the reporting window (not the member count). ${geneScreenProvenanceLine()}`,
-  },
-  {
-    section: "Recruitment · GeneScreen",
     metric: "Charts · cohort toggle (ethnicity, APOE, gender)",
     value: `n=${geneScreenYtd.newMembersInReportingPeriod} new members · n=${geneScreenYtd.registrySnapshot.membersComplete} all Complete`,
     tier: "verified",

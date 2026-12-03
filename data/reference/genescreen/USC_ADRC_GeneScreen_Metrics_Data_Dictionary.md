@@ -13,8 +13,8 @@ Calendar **inclusive** dates (not time-of-day).
 | Dashboard label | REDCap field | Definition | Typical filter |
 |-----------------|--------------|------------|----------------|
 | **Total members** (registry headline) | `Complete?` = Complete | Everyone fully marked Complete in the export (cumulative snapshot). | No date filter |
-| **New members** (reporting period) | **`Membership Timestamp`** | **Membership date** — person is on the finalized member registry once APOE genotype is available; REDCap stores that as membership timestamp. | Calendar date in reporting window |
-| **Consents (reference only)** | **`Consent Date`** | People who consented in the period; more people consent than become members. | Calendar date in reporting window; all export rows |
+| **New members** (reporting period) | **`Membership Timestamp`** | **Membership date** — person is on the member registry once APOE genotype is recorded (per GeneScreen ops). Matches Adrienne Mackay hand-check: calendar date in reporting window, **n=92** on Dec 2026 export. | Calendar date in reporting window; non-empty `Genotype` for charts |
+| **Consents** (not on dashboard) | **`Consent Date`** | Internal QA only — more people consent than become members. | Not shown on the public dashboard |
 | Charts (new members toggle) | Same as new members | Ethnicity / sex / APOE4 among **new members** cohort above. | Membership date in window + non-empty `Genotype` |
 
 ## Fields used from export
@@ -30,9 +30,9 @@ Calendar **inclusive** dates (not time-of-day).
 
 ## Hand-check example (export `…2026-12-02_1712.csv`, window through 10/16/2026)
 
-- New members (membership date): **92**
-- Consents in period: **74**
-- Complete? in export (total members): **757**
+- **New members** (membership date in window): **92**
+- Complete? in export (**total registry** headline): **757**
+- Consent Date in window (QA / not displayed): 74
 
 ## REDCap API (future)
 
