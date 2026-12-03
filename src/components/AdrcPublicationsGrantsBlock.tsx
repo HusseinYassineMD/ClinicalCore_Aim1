@@ -1,9 +1,14 @@
+"use client";
+
+import { useState } from "react";
 import adrcFeed from "@/data/adrcPublicationsGrants.json";
 import SectionScopeBracket from "@/components/SectionScopeBracket";
 import { formatScopeDate } from "@/lib/formatScopeDate";
 
 type Publication = (typeof adrcFeed.publications)[number];
 type Grant = (typeof adrcFeed.grants)[number];
+type PubListMode = "all" | "newMonth";
+type GrantListMode = "all" | "newMonth";
 
 function NewBadge({ show }: { show: boolean }) {
   if (!show) return null;
@@ -14,10 +19,71 @@ function NewBadge({ show }: { show: boolean }) {
   );
 }
 
+function SummaryCard({
+  label,
+  value,
+  active,
+  onClick,
+  disabled,
+  hint,
+}: {
+  label: string;
+  value: number;
+  active?: boolean;
+  onClick?: () => void;
+  disabled?: boolean;
+  hint?: string;
+}) {
+  const interactive = Boolean(onClick) && !disabled;
+  const className = [
+    "dashboard-card px-4 py-2 text-left transition-colors",
+    interactive ? "cursor-pointer hover:border-cpbh-purple/40" : "",
+    active
+      ? "ring-2 ring-cpbh-purple/35 border-cpbh-purple/30 bg-cpbh-mist/40"
+      : "",
+    disabled ? "opacity-70" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const body = (
+    <>
+      <span className="text-cpbh-navy/55">{label}</span>
+      <p
+        className={`text-xl font-semibold tabular-nums ${
+          active ? "text-cpbh-purple" : "metric-value-ytd"
+        }`}
+      >
+        {value}
+      </p>
+      {hint ? (
+        <p className="text-[10px] text-cpbh-navy/45 mt-1 leading-snug">{hint}</p>
+      ) : null}
+    </>
+  );
+
+  if (!interactive) {
+    return <div className={className}>{body}</div>;
+  }
+  return (
+    <button type="button" onClick={onClick} className={className}>
+      {body}
+    </button>
+  );
+}
+
 export default function AdrcPublicationsGrantsBlock() {
   const { meta, publications, grants } = adrcFeed;
   const pubsThisMonth = publications.filter((p) => p.isNewThisMonth);
   const grantsThisMonth = grants.filter((g) => g.isNewThisMonth);
+
+  const [pubListMode, setPubListMode] = useState<PubListMode>("all");
+  const [grantListMode, setGrantListMode] = useState<GrantListMode>("all");
+
+  const pubRows =
+    pubListMode === "newMonth" ? pubsThisMonth : publications;
+  const grantRows =
+    grantListMode === "newMonth" ? grantsThisMonth : grants;
 
   return (
     <section className="space-y-8">
@@ -38,37 +104,65 @@ export default function AdrcPublicationsGrantsBlock() {
           . Last sync {formatScopeDate(meta.lastSync.slice(0, 10))}.
         </p>
         <div className="mt-4 flex flex-wrap justify-center gap-3 text-sm">
-          <div className="dashboard-card px-4 py-2">
-            <span className="text-cpbh-navy/55">New publications · month</span>
-            <p className="text-xl font-semibold metric-value-ytd tabular-nums">
-              {meta.newPublicationsThisMonth}
-            </p>
-          </div>
-          <div className="dashboard-card px-4 py-2">
-            <span className="text-cpbh-navy/55">New grants · month</span>
-            <p className="text-xl font-semibold metric-value-ytd tabular-nums">
-              {meta.newGrantsThisMonth}
-            </p>
-          </div>
-          <div className="dashboard-card px-4 py-2">
-            <span className="text-cpbh-navy/55">Roster</span>
-            <p className="text-xl font-semibold text-cpbh-navy tabular-nums">
-              {meta.rosterCount}
-            </p>
-          </div>
+          <SummaryCard
+            label="New publications · month"
+            value={meta.newPublicationsThisMonth}
+            active={pubListMode === "newMonth"}
+            onClick={() =>
+              setPubListMode((mode) =>
+                mode === "newMonth" ? "all" : "newMonth",
+              )
+            }
+            disabled={meta.newPublicationsThisMonth === 0}
+            hint={
+              pubListMode === "newMonth"
+                ? "Showing new only (left) · click again for all"
+                : "Click to list new only on the left"
+            }
+          />
+          <SummaryCard
+            label="New grants · month"
+            value={meta.newGrantsThisMonth}
+            active={grantListMode === "newMonth"}
+            onClick={() =>
+              setGrantListMode((mode) =>
+                mode === "newMonth" ? "all" : "newMonth",
+              )
+            }
+            disabled={meta.newGrantsThisMonth === 0}
+            hint={
+              grantListMode === "newMonth"
+                ? "Showing new only (right) · click again for all"
+                : meta.newGrantsThisMonth > 0
+                  ? "Click to list new only on the right"
+                  : undefined
+            }
+          />
+          <SummaryCard
+            label="Roster"
+            value={meta.rosterCount}
+          />
         </div>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-2">
         <ArticlesTable
           title="Publications (keyword-filtered)"
-          subtitle={`Showing ${publications.length} in feed · ${pubsThisMonth.length} flagged new for ${meta.reportingMonthLabel}`}
-          rows={publications}
+          mode={pubListMode}
+          reportingMonthLabel={meta.reportingMonthLabel}
+          allCount={publications.length}
+          newCount={pubsThisMonth.length}
+          onShowAll={() => setPubListMode("all")}
+          rows={pubRows}
         />
         <GrantsTable
           title="NIH grants (USC-affiliated PI search)"
-          subtitle={`Showing ${grants.length} in feed · ${grantsThisMonth.length} with project start in ${meta.reportingMonthLabel}`}
-          rows={grants}
+          mode={grantListMode}
+          reportingMonthLabel={meta.reportingMonthLabel}
+          allCount={grants.length}
+          newCount={grantsThisMonth.length}
+          onShowAll={() => setGrantListMode("all")}
+          rows={grantRows}
         />
       </div>
     </section>
@@ -77,25 +171,49 @@ export default function AdrcPublicationsGrantsBlock() {
 
 function ArticlesTable({
   title,
-  subtitle,
+  mode,
+  reportingMonthLabel,
+  allCount,
+  newCount,
+  onShowAll,
   rows,
 }: {
   title: string;
-  subtitle: string;
+  mode: PubListMode;
+  reportingMonthLabel: string;
+  allCount: number;
+  newCount: number;
+  onShowAll: () => void;
   rows: Publication[];
 }) {
+  const filtered = mode === "newMonth";
+  const subtitle = filtered
+    ? `Showing ${rows.length} new for ${reportingMonthLabel} only`
+    : `Showing all ${allCount} in feed · ${newCount} new for ${reportingMonthLabel}`;
+
   return (
     <div className="dashboard-card overflow-hidden !p-0">
       <div className="border-b border-cpbh-mist px-4 py-3">
-        <h3 className="font-display text-lg font-semibold text-cpbh-navy">{title}</h3>
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <TableTitle title={title} />
+          {filtered ? (
+            <button
+              type="button"
+              onClick={onShowAll}
+              className="text-xs font-medium text-cpbh-purple hover:text-cpbh-navy"
+            >
+              Show all publications ({allCount})
+            </button>
+          ) : null}
+        </div>
         <p className="text-xs text-cpbh-navy/55 mt-0.5">{subtitle}</p>
       </div>
       <div className="max-h-[28rem] overflow-y-auto">
         {rows.length === 0 ? (
           <p className="px-4 py-6 text-sm text-cpbh-navy/55 text-center">
-            No publications in this feed yet. Run{" "}
-            <code className="text-xs">npm run sync:adrc-pubs-grants</code> or wait
-            for the monthly job.
+            {filtered
+              ? `No new publications flagged for ${reportingMonthLabel}.`
+              : `No publications in this feed yet. Run npm run sync:adrc-pubs-grants or wait for the monthly job.`}
           </p>
         ) : (
           <ul className="divide-y divide-cpbh-mist">
@@ -129,23 +247,49 @@ function ArticlesTable({
 
 function GrantsTable({
   title,
-  subtitle,
+  mode,
+  reportingMonthLabel,
+  allCount,
+  newCount,
+  onShowAll,
   rows,
 }: {
   title: string;
-  subtitle: string;
+  mode: GrantListMode;
+  reportingMonthLabel: string;
+  allCount: number;
+  newCount: number;
+  onShowAll: () => void;
   rows: Grant[];
 }) {
+  const filtered = mode === "newMonth";
+  const subtitle = filtered
+    ? `Showing ${rows.length} with start date in ${reportingMonthLabel} only`
+    : `Showing all ${allCount} in feed · ${newCount} new for ${reportingMonthLabel}`;
+
   return (
     <div className="dashboard-card overflow-hidden !p-0">
       <div className="border-b border-cpbh-mist px-4 py-3">
-        <h3 className="font-display text-lg font-semibold text-cpbh-navy">{title}</h3>
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <TableTitle title={title} />
+          {filtered ? (
+            <button
+              type="button"
+              onClick={onShowAll}
+              className="text-xs font-medium text-cpbh-purple hover:text-cpbh-navy"
+            >
+              Show all grants ({allCount})
+            </button>
+          ) : null}
+        </div>
         <p className="text-xs text-cpbh-navy/55 mt-0.5">{subtitle}</p>
       </div>
       <div className="max-h-[28rem] overflow-y-auto">
         {rows.length === 0 ? (
           <p className="px-4 py-6 text-sm text-cpbh-navy/55 text-center">
-            No grants in this feed yet.
+            {filtered
+              ? `No new grants flagged for ${reportingMonthLabel}.`
+              : "No grants in this feed yet."}
           </p>
         ) : (
           <ul className="divide-y divide-cpbh-mist">
@@ -177,5 +321,11 @@ function GrantsTable({
         )}
       </div>
     </div>
+  );
+}
+
+function TableTitle({ title }: { title: string }) {
+  return (
+    <h3 className="font-display text-lg font-semibold text-cpbh-navy">{title}</h3>
   );
 }
