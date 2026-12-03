@@ -3,8 +3,8 @@
   "reportingPeriodLabel": "1/1/2026 \u2013 10/16/2026",
   "startDate": "2026-01-01",
   "endDate": "2026-10-16",
-  "sourceFile": "USCGeneScreenRegistr-USCGeneScreenRegistr_DATA_LABELS_2026-12-01_1804.csv",
-  "exportPullDate": "2026-12-01",
+  "sourceFile": "USCGeneScreenRegistr-USCGeneScreenRegistr_DATA_LABELS_2026-12-02_1712.csv",
+  "exportPullDate": "2026-12-02",
   "definitions": {
     "newMembersInReportingPeriod": "Calendar Membership Timestamp in reporting window. Member = on registry once APOE genotype is recorded (may still be Incomplete? in REDCap).",
     "consentsInReportingPeriod": "Calendar Consent Date in reporting window (all export rows, including not Complete?).",

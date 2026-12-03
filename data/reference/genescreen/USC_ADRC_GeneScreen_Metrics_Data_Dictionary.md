@@ -28,7 +28,7 @@ Calendar **inclusive** dates (not time-of-day).
 | `Sex ` / `Sex` | Demographics |
 | Ethnicity/Race (choice columns or legacy `Ethnicity/Race`) | Ethnicity charts |
 
-## Hand-check example (export `…2026-12-01_1804.csv`, window through 10/16/2026)
+## Hand-check example (export `…2026-12-02_1712.csv`, window through 10/16/2026)
 
 - New members (membership date): **92**
 - Consents in period: **74**

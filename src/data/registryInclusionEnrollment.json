@@ -166,7 +166,7 @@
     "program": "GeneScreen registry",
     "asOfDate": "2026-10-16",
     "provenance": "span",
-    "source": "USC GeneScreen REDCap \u00b7 USCGeneScreenRegistr-USCGeneScreenRegistr_DATA_LABELS_2026-12-01_1804.csv \u00b7 Membership Timestamp",
+    "source": "USC GeneScreen REDCap \u00b7 USCGeneScreenRegistr-USCGeneScreenRegistr_DATA_LABELS_2026-12-02_1712.csv \u00b7 Membership Timestamp",
     "definition": "Members with Membership Timestamp (calendar date) in 1/1/2026 \u2013 10/16/2026. See data/reference/genescreen/USC_ADRC_GeneScreen_Metrics_Data_Dictionary.md.",
     "ethnicityTotals": {
       "Not Hispanic or Latino": 72,
