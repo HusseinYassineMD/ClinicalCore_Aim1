@@ -1,14 +1,54 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import adrcFeed from "@/data/adrcPublicationsGrants.json";
 import SectionScopeBracket from "@/components/SectionScopeBracket";
 import { formatScopeDate } from "@/lib/formatScopeDate";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 
 type Publication = (typeof adrcFeed.publications)[number];
 type Grant = (typeof adrcFeed.grants)[number];
 type PubListMode = "all" | "newMonth";
 type GrantListMode = "all" | "newMonth";
+
+const TOP_KEYWORD_N = 10;
+
+function formatKeywordLabel(keyword: string): string {
+  return keyword
+    .split(/\s+/)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
+
+export function topPublicationKeywords(
+  rows: Publication[],
+  limit = TOP_KEYWORD_N,
+): { keyword: string; label: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const row of rows) {
+    for (const kw of row.matchedKeywords ?? []) {
+      const key = kw.trim().toLowerCase();
+      if (!key) continue;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+  }
+  return Array.from(counts.entries())
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, limit)
+    .map(([keyword, count]) => ({
+      keyword,
+      label: formatKeywordLabel(keyword),
+      count,
+    }));
+}
 
 function NewBadge({ show }: { show: boolean }) {
   if (!show) return null;
@@ -85,6 +125,11 @@ export default function AdrcPublicationsGrantsBlock() {
   const grantRows =
     grantListMode === "newMonth" ? grantsThisMonth : grants;
 
+  const keywordHistogram = useMemo(
+    () => topPublicationKeywords(pubRows, TOP_KEYWORD_N),
+    [pubRows],
+  );
+
   return (
     <section className="space-y-8">
       <div className="text-center">
@@ -146,15 +191,23 @@ export default function AdrcPublicationsGrantsBlock() {
       </div>
 
       <div className="grid gap-8 lg:grid-cols-2">
-        <ArticlesTable
-          title="Publications (keyword-filtered)"
-          mode={pubListMode}
-          reportingMonthLabel={meta.reportingMonthLabel}
-          allCount={publications.length}
-          newCount={pubsThisMonth.length}
-          onShowAll={() => setPubListMode("all")}
-          rows={pubRows}
-        />
+        <div className="space-y-6">
+          <PublicationKeywordHistogram
+            data={keywordHistogram}
+            publicationCount={pubRows.length}
+            filtered={pubListMode === "newMonth"}
+            reportingMonthLabel={meta.reportingMonthLabel}
+          />
+          <ArticlesTable
+            title="Publications (keyword-filtered)"
+            mode={pubListMode}
+            reportingMonthLabel={meta.reportingMonthLabel}
+            allCount={publications.length}
+            newCount={pubsThisMonth.length}
+            onShowAll={() => setPubListMode("all")}
+            rows={pubRows}
+          />
+        </div>
         <GrantsTable
           title="NIH grants (USC-affiliated PI search)"
           mode={grantListMode}
@@ -327,5 +380,91 @@ function GrantsTable({
 function TableTitle({ title }: { title: string }) {
   return (
     <h3 className="font-display text-lg font-semibold text-cpbh-navy">{title}</h3>
+  );
+}
+
+function PublicationKeywordHistogram({
+  data,
+  publicationCount,
+  filtered,
+  reportingMonthLabel,
+}: {
+  data: { keyword: string; label: string; count: number }[];
+  publicationCount: number;
+  filtered: boolean;
+  reportingMonthLabel: string;
+}) {
+  const chartHeight = Math.max(220, data.length * 26 + 48);
+  const yAxisWidth = Math.min(
+    168,
+    Math.max(88, ...data.map((d) => d.label.length * 5.2)),
+  );
+
+  return (
+    <div className="dashboard-card overflow-hidden !p-0">
+      <div className="border-b border-cpbh-mist px-4 py-3">
+        <h3 className="font-display text-lg font-semibold text-cpbh-navy">
+          Top {TOP_KEYWORD_N} publication keywords
+        </h3>
+        <p className="text-xs text-cpbh-navy/55 mt-0.5 leading-relaxed">
+          Counts from matched RPPR themes in{" "}
+          {filtered
+            ? `new publications (${reportingMonthLabel})`
+            : `the publication feed (n=${publicationCount})`}
+          . One paper can match multiple keywords.
+        </p>
+      </div>
+      {data.length === 0 ? (
+        <p className="px-4 py-8 text-sm text-cpbh-navy/55 text-center">
+          No keyword matches in the current publication list.
+        </p>
+      ) : (
+        <div className="px-2 py-3" style={{ height: chartHeight }}>
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart
+              data={data}
+              layout="vertical"
+              margin={{ top: 4, right: 12, left: 4, bottom: 4 }}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke="#e8e4f3"
+                horizontal={false}
+              />
+              <XAxis
+                type="number"
+                allowDecimals={false}
+                tick={{ fontSize: 10, fill: "#64748b" }}
+                axisLine={false}
+                tickLine={false}
+              />
+              <YAxis
+                type="category"
+                dataKey="label"
+                width={yAxisWidth}
+                tick={{ fontSize: 10, fill: "#1a2744" }}
+                axisLine={false}
+                tickLine={false}
+              />
+              <Tooltip
+                formatter={(value: number) => [`${value} publications`, "Count"]}
+                labelFormatter={(label) => String(label)}
+                contentStyle={{
+                  borderRadius: "8px",
+                  border: "1px solid #e8e4f3",
+                  fontSize: "11px",
+                }}
+              />
+              <Bar
+                dataKey="count"
+                fill="#6b5b95"
+                radius={[0, 4, 4, 0]}
+                maxBarSize={18}
+              />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      )}
+    </div>
   );
 }
