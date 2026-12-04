@@ -9,7 +9,6 @@ import {
   BarChart,
   CartesianGrid,
   LabelList,
-  Legend,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -484,26 +483,41 @@ function PublicationKeywordHistogram({
   filtered: boolean;
   reportingMonthLabel: string;
 }) {
-  const chartHeight = Math.max(260, data.length * 32 + 64);
+  const chartHeight = Math.max(280, data.length * 34 + 72);
   const yAxisWidth = Math.min(
     168,
     Math.max(88, ...data.map((d) => d.label.length * 5.2)),
   );
+  const top = data[0];
+  const topPct =
+    top && rosterCount > 0
+      ? Math.round((top.uniqueScholars / rosterCount) * 100)
+      : 0;
 
   return (
     <div className="dashboard-card overflow-hidden !p-0">
       <div className="border-b border-cpbh-mist px-4 py-3">
         <h3 className="font-display text-lg font-semibold text-cpbh-navy">
-          Keywords indexed to ADRC roster ({rosterCount} scholars)
+          Research topics across the ADRC team — person count by keyword
         </h3>
         <p className="text-xs text-cpbh-navy/55 mt-0.5 leading-relaxed">
-          For each RPPR theme: how many <strong>different roster scholars</strong> have
-          publications vs how many unique papers mention the topic — from{" "}
+          Alternate view to paper-only histograms: for each RPPR theme, how many{" "}
+          <strong>different ADRC roster scholars</strong> (of {rosterCount}) have
+          keyword-matched publications. Sorted by <strong>highest scholar count</strong>{" "}
+          first. Based on{" "}
           {filtered
             ? `new publications (${reportingMonthLabel})`
-            : `the current feed (n=${publicationCount} rows)`}
+            : `the current publication feed (n=${publicationCount} unique papers)`}
           .
         </p>
+        {top ? (
+          <p className="mt-2 text-sm text-cpbh-navy/75">
+            Strongest concentration:{" "}
+            <span className="font-semibold text-cpbh-teal">{top.label}</span> —{" "}
+            <span className="font-semibold tabular-nums">{top.uniqueScholars}</span>{" "}
+            scholars ({topPct}% of roster)
+          </p>
+        ) : null}
       </div>
       {data.length === 0 ? (
         <p className="px-4 py-8 text-sm text-cpbh-navy/55 text-center">
@@ -515,7 +529,7 @@ function PublicationKeywordHistogram({
             <BarChart
               data={data}
               layout="vertical"
-              margin={{ top: 8, right: 28, left: 4, bottom: 4 }}
+              margin={{ top: 8, right: 36, left: 4, bottom: 4 }}
             >
               <CartesianGrid
                 strokeDasharray="3 3"
@@ -525,9 +539,17 @@ function PublicationKeywordHistogram({
               <XAxis
                 type="number"
                 allowDecimals={false}
+                domain={[0, rosterCount]}
                 tick={{ fontSize: 10, fill: "#64748b" }}
                 axisLine={false}
                 tickLine={false}
+                label={{
+                  value: "ADRC scholars",
+                  position: "insideBottom",
+                  offset: -2,
+                  fontSize: 10,
+                  fill: "#64748b",
+                }}
               />
               <YAxis
                 type="category"
@@ -538,12 +560,10 @@ function PublicationKeywordHistogram({
                 tickLine={false}
               />
               <Tooltip
-                formatter={(value: number, name: string) => {
-                  if (name === "uniqueScholars") {
-                    return [`${value} of ${rosterCount} scholars`, "Roster scholars"];
-                  }
-                  return [`${value} publications`, "Unique papers"];
-                }}
+                formatter={(value: number) => [
+                  `${value} of ${rosterCount} ADRC scholars`,
+                  "Person count",
+                ]}
                 labelFormatter={(label) => String(label)}
                 contentStyle={{
                   borderRadius: "8px",
@@ -551,38 +571,17 @@ function PublicationKeywordHistogram({
                   fontSize: "11px",
                 }}
               />
-              <Legend
-                wrapperStyle={{ fontSize: "11px" }}
-                formatter={(value) =>
-                  value === "uniqueScholars"
-                    ? "ADRC scholars"
-                    : "Publications"
-                }
-              />
               <Bar
                 dataKey="uniqueScholars"
                 name="uniqueScholars"
                 fill="#2a9d8f"
                 radius={[0, 4, 4, 0]}
-                maxBarSize={14}
+                maxBarSize={20}
               >
                 <LabelList
                   dataKey="uniqueScholars"
                   position="right"
-                  className="fill-cpbh-navy text-[10px] font-semibold"
-                />
-              </Bar>
-              <Bar
-                dataKey="publicationCount"
-                name="publicationCount"
-                fill="#6b5b95"
-                radius={[0, 4, 4, 0]}
-                maxBarSize={14}
-              >
-                <LabelList
-                  dataKey="publicationCount"
-                  position="right"
-                  className="fill-cpbh-navy text-[10px] font-semibold"
+                  className="fill-cpbh-navy text-[11px] font-semibold"
                 />
               </Bar>
             </BarChart>
@@ -590,37 +589,53 @@ function PublicationKeywordHistogram({
         </div>
       )}
       {data.length > 0 ? (
-        <div className="border-t border-cpbh-mist px-4 py-3">
+        <div className="border-t border-cpbh-mist px-4 py-3 overflow-x-auto">
           <p className="text-[11px] font-medium uppercase tracking-wide text-cpbh-navy/55 mb-2">
-            Top {TOP_KEYWORD_N} topics · scholars &amp; papers
+            Ranked list — highest # of people per topic (descending)
           </p>
-          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5 text-sm">
-            {data.map((row, index) => (
-              <li
-                key={row.keyword}
-                className="rounded-md bg-cpbh-mist/25 px-2.5 py-2"
-              >
-                <span
-                  className="text-cpbh-navy/80 text-xs font-medium line-clamp-2"
-                  title={row.label}
+          <table className="w-full text-sm min-w-[20rem]">
+            <thead>
+              <tr className="text-left text-[10px] uppercase tracking-wide text-cpbh-navy/50 border-b border-cpbh-mist">
+                <th className="pb-2 pr-2 w-10">Rank</th>
+                <th className="pb-2 pr-2">Topic (keyword)</th>
+                <th className="pb-2 pr-2 text-right">Scholars</th>
+                <th className="pb-2 text-right">% of team</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.map((row, index) => (
+                <tr
+                  key={row.keyword}
+                  className="border-b border-cpbh-mist/60 last:border-0"
                 >
-                  {index + 1}. {row.label}
-                </span>
-                <p className="mt-1.5 text-lg font-semibold tabular-nums text-cpbh-teal leading-none">
-                  {row.uniqueScholars}
-                  <span className="text-xs font-normal text-cpbh-navy/45">
-                    /{rosterCount} scholars
-                  </span>
-                </p>
-                <p className="text-sm font-semibold tabular-nums text-cpbh-purple mt-0.5">
-                  {row.publicationCount}{" "}
-                  <span className="text-xs font-normal text-cpbh-navy/45">
-                    papers
-                  </span>
-                </p>
-              </li>
-            ))}
-          </ul>
+                  <td className="py-2 pr-2 tabular-nums text-cpbh-navy/55">
+                    {index + 1}
+                  </td>
+                  <td className="py-2 pr-2 font-medium text-cpbh-navy">
+                    {row.label}
+                  </td>
+                  <td className="py-2 pr-2 text-right text-lg font-semibold tabular-nums text-cpbh-teal">
+                    {row.uniqueScholars}
+                    <span className="text-xs font-normal text-cpbh-navy/45">
+                      /{rosterCount}
+                    </span>
+                  </td>
+                  <td className="py-2 text-right tabular-nums text-cpbh-navy/70">
+                    {rosterCount > 0
+                      ? Math.round((row.uniqueScholars / rosterCount) * 100)
+                      : 0}
+                    %
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-3 text-[10px] text-cpbh-navy/45 leading-snug">
+            Reference only (not the person-count view): unique papers per topic are
+            in the sync file{" "}
+            <code className="text-[9px]">keywordScholarIndex</code>
+            {data[0] ? ` (e.g. ${data[0].label}: ${data[0].publicationCount} papers).` : "."}
+          </p>
         </div>
       ) : null}
     </div>
