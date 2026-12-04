@@ -87,18 +87,24 @@ export function getRecSessionCounts(
   let completed = 0;
   let scheduled = 0;
 
+  const countsAsSession = (entry: RecSpeakerEntry) => {
+    if (entry.status === "Open" || entry.status === "Canceled") return false;
+    if (entry.status === "Holiday" || entry.name.startsWith("Holiday"))
+      return false;
+    if (entry.name === "Open slot" || !entry.name.trim()) return false;
+    return true;
+  };
+
   for (const entry of entries) {
     const date = parseEntryDate(entry.date);
     if (!date) continue;
 
     if (date < today) {
-      if (entry.status !== "Open" && entry.name !== "Open slot") {
-        completed += 1;
-      }
+      if (countsAsSession(entry)) completed += 1;
       continue;
     }
 
-    scheduled += 1;
+    if (countsAsSession(entry)) scheduled += 1;
   }
 
   const lastDate = entries.at(-1)?.date;

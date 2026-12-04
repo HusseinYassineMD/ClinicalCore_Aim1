@@ -16,6 +16,7 @@ npm run sync:rec
 | `training-programs.csv` | USC training programs (ADRD / minority scholars) |
 | `meeting-attendance.csv` | Friday REC speaker series · Zoom attendance by session date |
 | `meetinglistdetails_2026_10_09_2026_11_08.csv` | Sahar Nikkhah Bahrami Zoom export · source for Oct 9–Nov 6 headcounts |
+| `ADRC_REC_Seminar_Schedule_2026-2027.xlsx` | Zaha · fall/spring REC seminar schedule → `npm run sync:rec-speakers` |
 
 Add rows at the bottom; keep the header row. Use `yes` / `no` for boolean columns.
 

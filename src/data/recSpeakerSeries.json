@@ -1,7 +1,9 @@
 {
   "source": "REC_Database/REC_SpeakerSeries/data/speakers.json",
-  "syncedAt": "2026-11-23T18:04:23.255786+00:00",
-  "lastUpdated": "2026-10-13T23:01:00-07:00",
+  "seminarScheduleXlsx": "data/reference/rec/ADRC_REC_Seminar_Schedule_2026-2027.xlsx",
+  "syncedAt": "2026-12-04T14:46:10.088975+00:00",
+  "lastUpdated": "2026-11-23T10:10:02-08:00",
+  "scheduleMaintainer": "Zaha \u00b7 ADRC REC Seminar Schedule xlsx",
   "years": {
     "2025-2026": {
       "label": "ADRC REC 2025-2026",
@@ -1860,14 +1862,14 @@
         },
         {
           "id": "2026-2027-2",
-          "name": "Bryan James, PhD",
+          "name": "Bryan James",
           "email": "Bryan_James@rush.edu",
           "date": "2026-09-18",
           "title": "Predictors and Consequences of the Timing and Accuracy of Clinical Dementia Diagnosis",
           "talkType": "Invited Speaker",
           "status": "Booked",
           "semester": "Fall 2026",
-          "affiliation": "Rush University",
+          "affiliation": "RUSH",
           "speakerType": "External",
           "attendance": 48,
           "professionalTitle": "Associate Professor of Internal Medicine and REC Lead, Rush Alzheimer's Disease Center\nEpidemiologist, Rush University Medical Center",
@@ -1878,7 +1880,7 @@
         },
         {
           "id": "2026-2027-3",
-          "name": "John M. Ringman, MD, MS",
+          "name": "John Ringman",
           "email": "John.Ringman@med.usc.edu",
           "date": "2026-09-25",
           "title": "Primary Tauopathies: A Review",
@@ -1896,7 +1898,7 @@
         },
         {
           "id": "2026-2027-4",
-          "name": "Daniel A. Nation, PhD",
+          "name": "Daniel Nation",
           "email": "danation@usc.edu",
           "date": "2026-10-02",
           "title": "Cerebral Vasomotor Deficits in APOE4 Carriers at Risk for Dementia",
@@ -1914,14 +1916,14 @@
         },
         {
           "id": "2026-2027-5",
-          "name": "Francesca B. Falzarano, Ph.D.",
+          "name": "Francesca B Falzarano",
           "email": "falzaran@usc.edu",
           "date": "2026-10-09",
           "title": "Identifying and Addressing the Heterogeneous Needs of Dementia Family Caregivers",
           "talkType": "Invited Speaker",
           "status": "Booked",
           "semester": "Fall 2026",
-          "affiliation": "USC Leonard Davis School of Gerontology",
+          "affiliation": "USC",
           "speakerType": "Internal",
           "attendance": 28,
           "professionalTitle": "Assistant Professor of Gerontology\nUSC Leonard Davis School of Gerontology\nDirector, Falzarano Family Caregiving Lab",
@@ -1939,7 +1941,7 @@
           "talkType": "",
           "status": "Booked",
           "semester": "Fall 2026",
-          "affiliation": "UC San Diego",
+          "affiliation": "HEALTH",
           "speakerType": "External"
         },
         {
@@ -1951,8 +1953,12 @@
           "talkType": "",
           "status": "Booked",
           "semester": "Fall 2026",
-          "affiliation": "UCLA",
-          "speakerType": "External"
+          "affiliation": "G",
+          "speakerType": "External",
+          "attendance": 35,
+          "meetingLink": "https://usc.zoom.us/j/91005586739",
+          "zoomPasscode": "615802",
+          "meetingTime": "1:00 P.M. \u2013 2:00 P.M. PST"
         },
         {
           "id": "2026-2027-8",
@@ -1963,8 +1969,12 @@
           "talkType": "",
           "status": "Booked",
           "semester": "Fall 2026",
-          "affiliation": "Brown University",
-          "speakerType": "External"
+          "affiliation": "BROWN",
+          "speakerType": "External",
+          "attendance": 33,
+          "meetingLink": "https://usc.zoom.us/j/91005586739",
+          "zoomPasscode": "615802",
+          "meetingTime": "1:00 P.M. \u2013 2:00 P.M. PST"
         },
         {
           "id": "2026-2027-9",
@@ -1975,8 +1985,12 @@
           "talkType": "",
           "status": "Booked",
           "semester": "Fall 2026",
-          "affiliation": "UC Santa Barbara",
-          "speakerType": "External"
+          "affiliation": "UCSB",
+          "speakerType": "External",
+          "attendance": 32,
+          "meetingLink": "https://usc.zoom.us/j/91005586739",
+          "zoomPasscode": "615802",
+          "meetingTime": "1:00 P.M. \u2013 2:00 P.M. PST"
         },
         {
           "id": "2026-2027-10",
@@ -1985,7 +1999,7 @@
           "date": "2026-11-13",
           "title": "Topic TBD",
           "talkType": "",
-          "status": "Booked",
+          "status": "Canceled",
           "semester": "Fall 2026",
           "affiliation": "USC",
           "speakerType": "Internal"
@@ -2004,6 +2018,18 @@
         },
         {
           "id": "2026-2027-12",
+          "name": "Holiday (Thanksgiving)",
+          "email": "",
+          "date": "2026-11-27",
+          "title": "Topic TBD",
+          "talkType": "",
+          "status": "Holiday",
+          "semester": "Fall 2026",
+          "affiliation": "",
+          "speakerType": ""
+        },
+        {
+          "id": "2026-2027-13",
           "name": "Jessica Langbaum",
           "email": "Jessica.Langbaum@bannerhealth.com",
           "date": "2026-12-04",
@@ -2011,11 +2037,11 @@
           "talkType": "",
           "status": "Booked",
           "semester": "Fall 2026",
-          "affiliation": "Banner Health",
+          "affiliation": "BANNERHEALTH",
           "speakerType": "External"
         },
         {
-          "id": "2026-2027-13",
+          "id": "2026-2027-14",
           "name": "Kate Wilber",
           "email": "wilber@usc.edu",
           "date": "2026-12-11",
@@ -2027,7 +2053,7 @@
           "speakerType": "Internal"
         },
         {
-          "id": "2026-2027-14",
+          "id": "2026-2027-15",
           "name": "Xinhui Wang",
           "email": "xinhuiwa@usc.edu",
           "date": "2026-12-18",
@@ -2039,7 +2065,31 @@
           "speakerType": "Internal"
         },
         {
-          "id": "2026-2027-15",
+          "id": "2026-2027-16",
+          "name": "Holiday (Christmas)",
+          "email": "",
+          "date": "2026-12-25",
+          "title": "Topic TBD",
+          "talkType": "",
+          "status": "Holiday",
+          "semester": "Fall 2026",
+          "affiliation": "",
+          "speakerType": ""
+        },
+        {
+          "id": "2026-2027-17",
+          "name": "Holiday (New Year)",
+          "email": "",
+          "date": "2027-01-01",
+          "title": "Topic TBD",
+          "talkType": "",
+          "status": "Holiday",
+          "semester": "Spring 2027",
+          "affiliation": "",
+          "speakerType": ""
+        },
+        {
+          "id": "2026-2027-18",
           "name": "Stefan Schneider",
           "email": "schneids@usc.edu",
           "date": "2027-01-08",
@@ -2051,8 +2101,8 @@
           "speakerType": "Internal"
         },
         {
-          "id": "2026-2027-16",
-          "name": "Anne Hiniker",
+          "id": "2026-2027-19",
+          "name": "Anne Hiniker plus Dr Feigenbaum, CPC",
           "email": "Anne.Hiniker@med.usc.edu",
           "date": "2027-01-15",
           "title": "Topic TBD",
@@ -2063,7 +2113,7 @@
           "speakerType": "Internal"
         },
         {
-          "id": "2026-2027-17",
+          "id": "2026-2027-20",
           "name": "Yokoma Jennifer",
           "email": "Jennifer.Yokoyama@ucsf.edu",
           "date": "2027-01-22",
@@ -2075,19 +2125,19 @@
           "speakerType": "External"
         },
         {
-          "id": "2026-2027-18",
-          "name": "Open slot",
-          "email": "",
+          "id": "2026-2027-21",
+          "name": "Stan Louie",
+          "email": "slouie@usc.edu",
           "date": "2027-01-29",
           "title": "Topic TBD",
           "talkType": "",
           "status": "Open",
           "semester": "Spring 2027",
-          "affiliation": "",
-          "speakerType": ""
+          "affiliation": "USC",
+          "speakerType": "Internal"
         },
         {
-          "id": "2026-2027-19",
+          "id": "2026-2027-22",
           "name": "Michelle Keller",
           "email": "mkeller5@usc.edu",
           "date": "2027-02-05",
@@ -2099,67 +2149,67 @@
           "speakerType": "Internal"
         },
         {
-          "id": "2026-2027-20",
-          "name": "Open slot",
-          "email": "",
+          "id": "2026-2027-23",
+          "name": "Laila Abdullah",
+          "email": "labdullah@roskampinstitute.org",
           "date": "2027-02-12",
           "title": "Topic TBD",
           "talkType": "",
           "status": "Open",
           "semester": "Spring 2027",
-          "affiliation": "",
-          "speakerType": ""
+          "affiliation": "ROSKAMPINSTITUTE",
+          "speakerType": "External"
         },
         {
-          "id": "2026-2027-21",
-          "name": "Open slot",
-          "email": "",
+          "id": "2026-2027-24",
+          "name": "Amy Christensen-Pacheco",
+          "email": "akchrist@usc.edu",
           "date": "2027-02-19",
           "title": "Topic TBD",
           "talkType": "",
           "status": "Open",
           "semester": "Spring 2027",
-          "affiliation": "",
-          "speakerType": ""
+          "affiliation": "USC",
+          "speakerType": "Internal"
         },
         {
-          "id": "2026-2027-22",
-          "name": "Open slot",
-          "email": "",
+          "id": "2026-2027-25",
+          "name": "Sarah Ackley",
+          "email": "sarah_ackley@brown.edu",
           "date": "2027-02-26",
           "title": "Topic TBD",
           "talkType": "",
           "status": "Open",
           "semester": "Spring 2027",
-          "affiliation": "",
-          "speakerType": ""
+          "affiliation": "BROWN",
+          "speakerType": "External"
         },
         {
-          "id": "2026-2027-23",
-          "name": "Open slot",
-          "email": "",
+          "id": "2026-2027-26",
+          "name": "Marc Vermulst",
+          "email": "vermulst@usc.edu",
           "date": "2027-03-05",
           "title": "Topic TBD",
           "talkType": "",
           "status": "Open",
           "semester": "Spring 2027",
-          "affiliation": "",
-          "speakerType": ""
+          "affiliation": "USC",
+          "speakerType": "Internal"
         },
         {
-          "id": "2026-2027-24",
-          "name": "Open slot",
-          "email": "",
+          "id": "2026-2027-27",
+          "name": "Eleanor Hayes-Larson",
+          "email": "hayeslar@usc.edu",
           "date": "2027-03-12",
           "title": "Topic TBD",
           "talkType": "",
           "status": "Open",
           "semester": "Spring 2027",
-          "affiliation": "",
-          "speakerType": ""
+          "affiliation": "USC",
+          "speakerType": "Internal"
         },
         {
-          "id": "2026-2027-25",
+          "id": "2026-2027-28",
           "name": "Open slot",
           "email": "",
           "date": "2027-03-19",
@@ -2171,7 +2221,7 @@
           "speakerType": ""
         },
         {
-          "id": "2026-2027-26",
+          "id": "2026-2027-29",
           "name": "Open slot",
           "email": "",
           "date": "2027-03-26",
@@ -2183,7 +2233,7 @@
           "speakerType": ""
         },
         {
-          "id": "2026-2027-27",
+          "id": "2026-2027-30",
           "name": "Open slot",
           "email": "",
           "date": "2027-04-02",
@@ -2195,7 +2245,7 @@
           "speakerType": ""
         },
         {
-          "id": "2026-2027-28",
+          "id": "2026-2027-31",
           "name": "Open slot",
           "email": "",
           "date": "2027-04-09",
@@ -2207,8 +2257,8 @@
           "speakerType": ""
         },
         {
-          "id": "2026-2027-29",
-          "name": "Open slot",
+          "id": "2026-2027-32",
+          "name": "Dr Feigenbaum and Hawes, CPC",
           "email": "",
           "date": "2027-04-16",
           "title": "Topic TBD",
@@ -2219,7 +2269,7 @@
           "speakerType": ""
         },
         {
-          "id": "2026-2027-30",
+          "id": "2026-2027-33",
           "name": "Teal Eich",
           "email": "teich@usc.edu",
           "date": "2027-04-23",
@@ -2231,7 +2281,7 @@
           "speakerType": "Internal"
         },
         {
-          "id": "2026-2027-31",
+          "id": "2026-2027-34",
           "name": "Open slot",
           "email": "",
           "date": "2027-04-30",
@@ -2243,7 +2293,7 @@
           "speakerType": ""
         },
         {
-          "id": "2026-2027-32",
+          "id": "2026-2027-35",
           "name": "Open slot",
           "email": "",
           "date": "2027-05-07",
@@ -2255,7 +2305,7 @@
           "speakerType": ""
         },
         {
-          "id": "2026-2027-33",
+          "id": "2026-2027-36",
           "name": "Open slot",
           "email": "",
           "date": "2027-05-14",

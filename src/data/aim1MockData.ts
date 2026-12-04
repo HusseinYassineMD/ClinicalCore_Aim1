@@ -403,7 +403,7 @@ export const aim1MockData: Aim1DashboardData = {
         {
           title: "Speaker series",
           lines: [
-            "Completed/scheduled from recSpeakerSeries.json · calendar YTD from January 1, 2026 (spring + fall)",
+            "Completed/scheduled from recSpeakerSeries.json (2026–27 schedule: data/reference/rec/ADRC_REC_Seminar_Schedule_2026-2027.xlsx) · calendar YTD from January 1, 2026",
             "Zoom attendance from meeting-attendance.csv · Sahar Nikkhah Bahrami Zoom report through November 6, 2026 (fall only so far)",
           ],
         },

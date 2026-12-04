@@ -35,7 +35,7 @@ export default function RecSection({ data, roster }: RecSectionProps) {
         </h2>
         <p className="text-cpbh-navy/60 text-sm mt-1">
           {sourceThroughText(
-            "REC database · recSpeakerSeries.json and data/reference/rec",
+            "Zaha · ADRC REC Seminar Schedule xlsx · recSpeakerSeries.json and data/reference/rec",
             attendanceThrough
               ? `schedule from ${formatScopeDate(windowStart)} · attendance through ${formatScopeDate(attendanceThrough)}`
               : `schedule from ${formatScopeDate(windowStart)}`,
