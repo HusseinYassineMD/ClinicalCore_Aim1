@@ -118,6 +118,15 @@ def parse_pubmed_date(pubdate: str) -> date | None:
     return date(year, month, 1)
 
 
+def pubmed_last_names_for_person(person: dict) -> list[str]:
+    names = [person["lastName"]]
+    for alt in person.get("alternateLastNames") or []:
+        token = str(alt).strip()
+        if token and token not in names:
+            names.append(token)
+    return names
+
+
 def pubmed_ids_for_author(last: str, initial: str, *, days_back: int = 400) -> list[str]:
     term = f'{last} {initial}[Author] AND ("University of Southern California"[Affiliation] OR "Southern California"[Affiliation])'
     params = ncbi_params(
@@ -328,7 +337,10 @@ def main() -> None:
         initial = person["initial"]
         fore = person["foreName"]
 
-        pmids = pubmed_ids_for_author(last, initial)
+        pmid_set: set[str] = set()
+        for search_last in pubmed_last_names_for_person(person):
+            pmid_set.update(pubmed_ids_for_author(search_last, initial))
+        pmids = list(pmid_set)
         for row in pubmed_summaries(pmids):
             pmid = row["pmid"]
             blob = f"{row['title']} {row['journal']}"

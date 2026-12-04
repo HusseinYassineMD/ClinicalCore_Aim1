@@ -187,16 +187,6 @@ export default function AdrcPublicationsGrantsBlock() {
     [pubRows],
   );
 
-  const scholarsInFeed = useMemo(() => {
-    const ids = new Set<string>();
-    for (const row of pubRows) {
-      for (const pid of rosterPersonIds(row)) {
-        ids.add(pid);
-      }
-    }
-    return ids.size;
-  }, [pubRows]);
-
   return (
     <section className="space-y-8">
       <div className="text-center">
@@ -208,8 +198,8 @@ export default function AdrcPublicationsGrantsBlock() {
           />
         </h2>
         <p className="text-cpbh-navy/60 text-sm mt-1 max-w-3xl mx-auto leading-relaxed">
-          Monthly pull for all names in the ADRC roster (PubMed + NIH RePORTER), filtered
-          with RPPR keyword themes. Reporting month{" "}
+          Monthly pull for all <strong>{meta.rosterCount}</strong> ADRC payroll names
+          (PubMed + NIH RePORTER). Lists below are RPPR keyword–filtered. Reporting month{" "}
           <strong className="font-medium text-cpbh-navy/80">
             {meta.reportingMonthLabel}
           </strong>
@@ -246,16 +236,13 @@ export default function AdrcPublicationsGrantsBlock() {
           />
           <div className="dashboard-card px-4 py-3 text-left min-w-[8rem]">
             <p className="text-xs font-medium uppercase tracking-wide text-cpbh-navy/55">
-              Roster in feed
+              ADRC roster
             </p>
             <p className="mt-1 text-3xl font-semibold tabular-nums text-cpbh-navy leading-none">
-              {scholarsInFeed}
-              <span className="text-lg font-normal text-cpbh-navy/40">
-                /{meta.rosterCount}
-              </span>
+              {meta.rosterCount}
             </p>
-            <p className="text-[11px] text-cpbh-navy/50 mt-1">
-              ADRC scholars with ≥1 publication
+            <p className="text-[11px] text-cpbh-navy/50 mt-1 leading-snug">
+              Payroll names searched each sync (not only those with keyword hits)
             </p>
           </div>
         </div>

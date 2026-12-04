@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastSync": "2026-12-03T23:45:56Z",
+    "lastSync": "2026-12-04T01:22:21Z",
     "reportingMonth": "2026-11",
     "reportingMonthLabel": "November 2026",
     "windowStart": "2026-11-01",
@@ -13,7 +13,7 @@
     "newGrantsThisMonth": 0,
     "totalPublicationsInFeed": 178,
     "totalGrantsInFeed": 197,
-    "uniqueScholarsInPublicationFeed": 27
+    "uniqueScholarsInPublicationFeed": 28
   },
   "publications": [
     {
@@ -6989,9 +6989,9 @@
         "Chiba-Falek O"
       ],
       "matchedKeywords": [
+        "alzheimer",
         "alzheimer's disease",
-        "apoe",
-        "alzheimer"
+        "apoe"
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/41224653/",
       "isNewThisMonth": false,
@@ -7002,6 +7002,13 @@
           "personName": "Hussein Yassine, MD",
           "adrcCores": [
             "REC Core"
+          ]
+        },
+        {
+          "personId": "elliott-kassandra",
+          "personName": "Kassandra Kisler Elliott, PhD",
+          "adrcCores": [
+            "REC Core Development Project"
           ]
         }
       ],
@@ -13197,12 +13204,13 @@
   "keywordScholarIndex": [
     {
       "keyword": "alzheimer",
-      "uniqueScholars": 22,
+      "uniqueScholars": 23,
       "publicationCount": 101,
       "scholarPersonIds": [
         "aksman-leon",
         "bienkowski-michael",
         "chui-helena",
+        "elliott-kassandra",
         "fotouhi-maryam",
         "hawes-debra",
         "hiniker-anne",
@@ -13226,12 +13234,13 @@
     },
     {
       "keyword": "alzheimer's disease",
-      "uniqueScholars": 20,
+      "uniqueScholars": 21,
       "publicationCount": 65,
       "scholarPersonIds": [
         "aksman-leon",
         "bienkowski-michael",
         "chui-helena",
+        "elliott-kassandra",
         "fotouhi-maryam",
         "hawes-debra",
         "hiniker-anne",
@@ -13320,6 +13329,25 @@
       ]
     },
     {
+      "keyword": "apoe",
+      "uniqueScholars": 12,
+      "publicationCount": 12,
+      "scholarPersonIds": [
+        "chui-helena",
+        "elliott-kassandra",
+        "harrington-michael",
+        "hiniker-anne",
+        "joe-elizabeth",
+        "nation-daniel",
+        "ringman-john",
+        "sagare-abhay",
+        "schneider-lon",
+        "thorwald-max",
+        "toga-arthur",
+        "yassine-hussein"
+      ]
+    },
+    {
       "keyword": "plasma",
       "uniqueScholars": 12,
       "publicationCount": 11,
@@ -13353,24 +13381,6 @@
         "shi-yonggang",
         "toga-arthur",
         "wang-xinhui",
-        "yassine-hussein"
-      ]
-    },
-    {
-      "keyword": "apoe",
-      "uniqueScholars": 11,
-      "publicationCount": 12,
-      "scholarPersonIds": [
-        "chui-helena",
-        "harrington-michael",
-        "hiniker-anne",
-        "joe-elizabeth",
-        "nation-daniel",
-        "ringman-john",
-        "sagare-abhay",
-        "schneider-lon",
-        "thorwald-max",
-        "toga-arthur",
         "yassine-hussein"
       ]
     },
