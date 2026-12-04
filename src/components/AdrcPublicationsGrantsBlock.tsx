@@ -270,7 +270,15 @@ export default function AdrcPublicationsGrantsBlock() {
         />
       </div>
 
-      <PublicationKeywordHistogram
+      <KeywordScholarsAndPapersHistogram
+        data={keywordIndex}
+        rosterCount={meta.rosterCount}
+        publicationCount={pubRows.length}
+        filtered={pubListMode === "newMonth"}
+        reportingMonthLabel={meta.reportingMonthLabel}
+      />
+
+      <ScholarsPerTopicByKeyword
         data={keywordIndex}
         rosterCount={meta.rosterCount}
         publicationCount={pubRows.length}
@@ -458,53 +466,53 @@ function TableTitle({ title }: { title: string }) {
   );
 }
 
-function PublicationKeywordHistogram({
-  data,
-  rosterCount,
-  publicationCount,
-  filtered,
-  reportingMonthLabel,
-}: {
+type KeywordChartProps = {
   data: KeywordIndexRow[];
   rosterCount: number;
   publicationCount: number;
   filtered: boolean;
   reportingMonthLabel: string;
-}) {
+};
+
+function keywordChartLayout(data: KeywordIndexRow[]) {
   const chartHeight = Math.max(280, data.length * 36 + 80);
   const yAxisWidth = Math.min(
     168,
     Math.max(88, ...data.map((d) => d.label.length * 5.2)),
   );
-  const top = data[0];
-  const topPct =
-    top && rosterCount > 0
-      ? Math.round((top.uniqueScholars / rosterCount) * 100)
-      : 0;
+  return { chartHeight, yAxisWidth };
+}
+
+function feedScopeLabel(
+  filtered: boolean,
+  reportingMonthLabel: string,
+  publicationCount: number,
+) {
+  return filtered
+    ? `new publications (${reportingMonthLabel})`
+    : `the current publication feed (n=${publicationCount} unique papers)`;
+}
+
+function KeywordScholarsAndPapersHistogram({
+  data,
+  rosterCount,
+  publicationCount,
+  filtered,
+  reportingMonthLabel,
+}: KeywordChartProps) {
+  const { chartHeight, yAxisWidth } = keywordChartLayout(data);
 
   return (
     <div className="dashboard-card overflow-hidden !p-0">
       <div className="border-b border-cpbh-mist px-4 py-3">
         <h3 className="font-display text-lg font-semibold text-cpbh-navy">
-          Research topics across the ADRC team — person count by keyword
+          Keywords indexed to ADRC roster ({rosterCount} scholars)
         </h3>
         <p className="text-xs text-cpbh-navy/55 mt-0.5 leading-relaxed">
-          For each RPPR theme: <strong>teal</strong> = different ADRC roster scholars
-          (of {rosterCount}), <strong>purple</strong> = unique keyword-matched papers.
-          Sorted by <strong>highest scholar count</strong> first. Based on{" "}
-          {filtered
-            ? `new publications (${reportingMonthLabel})`
-            : `the current publication feed (n=${publicationCount} unique papers)`}
-          .
+          For each RPPR theme: <strong>teal</strong> = different roster scholars,{" "}
+          <strong>purple</strong> = unique keyword-matched papers — from{" "}
+          {feedScopeLabel(filtered, reportingMonthLabel, publicationCount)}.
         </p>
-        {top ? (
-          <p className="mt-2 text-sm text-cpbh-navy/75">
-            Strongest concentration:{" "}
-            <span className="font-semibold text-cpbh-teal">{top.label}</span> —{" "}
-            <span className="font-semibold tabular-nums">{top.uniqueScholars}</span>{" "}
-            scholars ({topPct}% of roster)
-          </p>
-        ) : null}
       </div>
       {data.length === 0 ? (
         <p className="px-4 py-8 text-sm text-cpbh-navy/55 text-center">
@@ -589,86 +597,190 @@ function PublicationKeywordHistogram({
         </div>
       )}
       {data.length > 0 ? (
-        <>
-          <div className="border-t border-cpbh-mist px-4 py-3">
-            <p className="text-[11px] font-medium uppercase tracking-wide text-cpbh-navy/55 mb-2">
-              Top {TOP_KEYWORD_N} topics · scholars &amp; papers
-            </p>
-            <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5 text-sm">
-              {data.map((row, index) => (
-                <li
-                  key={row.keyword}
-                  className="rounded-md bg-cpbh-mist/25 px-2.5 py-2"
+        <div className="border-t border-cpbh-mist px-4 py-3">
+          <p className="text-[11px] font-medium uppercase tracking-wide text-cpbh-navy/55 mb-2">
+            Top {TOP_KEYWORD_N} topics · scholars &amp; papers
+          </p>
+          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5 text-sm">
+            {data.map((row, index) => (
+              <li
+                key={row.keyword}
+                className="rounded-md bg-cpbh-mist/25 px-2.5 py-2"
+              >
+                <span
+                  className="text-cpbh-navy/80 text-xs font-medium line-clamp-2"
+                  title={row.label}
                 >
-                  <span
-                    className="text-cpbh-navy/80 text-xs font-medium line-clamp-2"
-                    title={row.label}
-                  >
-                    {index + 1}. {row.label}
+                  {index + 1}. {row.label}
+                </span>
+                <p className="mt-1.5 text-lg font-semibold tabular-nums text-cpbh-teal leading-none">
+                  {row.uniqueScholars}
+                  <span className="text-xs font-normal text-cpbh-navy/45">
+                    /{rosterCount} scholars
                   </span>
-                  <p className="mt-1.5 text-lg font-semibold tabular-nums text-cpbh-teal leading-none">
+                </p>
+                <p className="text-sm font-semibold tabular-nums text-cpbh-purple mt-0.5">
+                  {row.publicationCount}{" "}
+                  <span className="text-xs font-normal text-cpbh-navy/45">
+                    papers
+                  </span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function ScholarsPerTopicByKeyword({
+  data,
+  rosterCount,
+  publicationCount,
+  filtered,
+  reportingMonthLabel,
+}: KeywordChartProps) {
+  const { chartHeight, yAxisWidth } = keywordChartLayout(data);
+  const top = data[0];
+  const topPct =
+    top && rosterCount > 0
+      ? Math.round((top.uniqueScholars / rosterCount) * 100)
+      : 0;
+
+  return (
+    <div className="dashboard-card overflow-hidden !p-0">
+      <div className="border-b border-cpbh-mist px-4 py-3">
+        <h3 className="font-display text-lg font-semibold text-cpbh-navy">
+          Research topics across the ADRC team — person count by keyword
+        </h3>
+        <p className="text-xs text-cpbh-navy/55 mt-0.5 leading-relaxed">
+          Alternate view: how many <strong>different ADRC roster scholars</strong>{" "}
+          (of {rosterCount}) have keyword-matched publications per theme. Sorted by{" "}
+          <strong>highest scholar count</strong> first — from{" "}
+          {feedScopeLabel(filtered, reportingMonthLabel, publicationCount)}.
+        </p>
+        {top ? (
+          <p className="mt-2 text-sm text-cpbh-navy/75">
+            Strongest concentration:{" "}
+            <span className="font-semibold text-cpbh-teal">{top.label}</span> —{" "}
+            <span className="font-semibold tabular-nums">{top.uniqueScholars}</span>{" "}
+            scholars ({topPct}% of roster)
+          </p>
+        ) : null}
+      </div>
+      {data.length === 0 ? (
+        <p className="px-4 py-8 text-sm text-cpbh-navy/55 text-center">
+          No keyword matches in the current publication list.
+        </p>
+      ) : (
+        <div className="px-2 py-3" style={{ height: chartHeight }}>
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart
+              data={data}
+              layout="vertical"
+              margin={{ top: 8, right: 36, left: 4, bottom: 4 }}
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke="#e8e4f3"
+                horizontal={false}
+              />
+              <XAxis
+                type="number"
+                allowDecimals={false}
+                domain={[0, rosterCount]}
+                tick={{ fontSize: 10, fill: "#64748b" }}
+                axisLine={false}
+                tickLine={false}
+                label={{
+                  value: "ADRC scholars",
+                  position: "insideBottom",
+                  offset: -2,
+                  fontSize: 10,
+                  fill: "#64748b",
+                }}
+              />
+              <YAxis
+                type="category"
+                dataKey="label"
+                width={yAxisWidth}
+                tick={{ fontSize: 10, fill: "#1a2744" }}
+                axisLine={false}
+                tickLine={false}
+              />
+              <Tooltip
+                formatter={(value: number) => [
+                  `${value} of ${rosterCount} ADRC scholars`,
+                  "Person count",
+                ]}
+                labelFormatter={(label) => String(label)}
+                contentStyle={{
+                  borderRadius: "8px",
+                  border: "1px solid #e8e4f3",
+                  fontSize: "11px",
+                }}
+              />
+              <Bar
+                dataKey="uniqueScholars"
+                name="uniqueScholars"
+                fill="#2a9d8f"
+                radius={[0, 4, 4, 0]}
+                maxBarSize={20}
+              >
+                <LabelList
+                  dataKey="uniqueScholars"
+                  position="right"
+                  className="fill-cpbh-navy text-[11px] font-semibold"
+                />
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      )}
+      {data.length > 0 ? (
+        <div className="border-t border-cpbh-mist px-4 py-3 overflow-x-auto">
+          <p className="text-[11px] font-medium uppercase tracking-wide text-cpbh-navy/55 mb-2">
+            Ranked list — highest # of people per topic (descending)
+          </p>
+          <table className="w-full text-sm min-w-[20rem]">
+            <thead>
+              <tr className="text-left text-[10px] uppercase tracking-wide text-cpbh-navy/50 border-b border-cpbh-mist">
+                <th className="pb-2 pr-2 w-10">Rank</th>
+                <th className="pb-2 pr-2">Topic (keyword)</th>
+                <th className="pb-2 pr-2 text-right">Scholars</th>
+                <th className="pb-2 text-right">% of team</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.map((row, index) => (
+                <tr
+                  key={row.keyword}
+                  className="border-b border-cpbh-mist/60 last:border-0"
+                >
+                  <td className="py-2 pr-2 tabular-nums text-cpbh-navy/55">
+                    {index + 1}
+                  </td>
+                  <td className="py-2 pr-2 font-medium text-cpbh-navy">
+                    {row.label}
+                  </td>
+                  <td className="py-2 pr-2 text-right text-lg font-semibold tabular-nums text-cpbh-teal">
                     {row.uniqueScholars}
                     <span className="text-xs font-normal text-cpbh-navy/45">
-                      /{rosterCount} scholars
+                      /{rosterCount}
                     </span>
-                  </p>
-                  <p className="text-sm font-semibold tabular-nums text-cpbh-purple mt-0.5">
-                    {row.publicationCount}{" "}
-                    <span className="text-xs font-normal text-cpbh-navy/45">
-                      papers
-                    </span>
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="border-t border-cpbh-mist px-4 py-3 overflow-x-auto">
-            <p className="text-[11px] font-medium uppercase tracking-wide text-cpbh-navy/55 mb-2">
-              Ranked list — scholars per topic (descending)
-            </p>
-            <table className="w-full text-sm min-w-[24rem]">
-              <thead>
-                <tr className="text-left text-[10px] uppercase tracking-wide text-cpbh-navy/50 border-b border-cpbh-mist">
-                  <th className="pb-2 pr-2 w-10">Rank</th>
-                  <th className="pb-2 pr-2">Topic (keyword)</th>
-                  <th className="pb-2 pr-2 text-right">Scholars</th>
-                  <th className="pb-2 pr-2 text-right">Papers</th>
-                  <th className="pb-2 text-right">% of team</th>
+                  </td>
+                  <td className="py-2 text-right tabular-nums text-cpbh-navy/70">
+                    {rosterCount > 0
+                      ? Math.round((row.uniqueScholars / rosterCount) * 100)
+                      : 0}
+                    %
+                  </td>
                 </tr>
-              </thead>
-              <tbody>
-                {data.map((row, index) => (
-                  <tr
-                    key={row.keyword}
-                    className="border-b border-cpbh-mist/60 last:border-0"
-                  >
-                    <td className="py-2 pr-2 tabular-nums text-cpbh-navy/55">
-                      {index + 1}
-                    </td>
-                    <td className="py-2 pr-2 font-medium text-cpbh-navy">
-                      {row.label}
-                    </td>
-                    <td className="py-2 pr-2 text-right text-lg font-semibold tabular-nums text-cpbh-teal">
-                      {row.uniqueScholars}
-                      <span className="text-xs font-normal text-cpbh-navy/45">
-                        /{rosterCount}
-                      </span>
-                    </td>
-                    <td className="py-2 pr-2 text-right font-semibold tabular-nums text-cpbh-purple">
-                      {row.publicationCount}
-                    </td>
-                    <td className="py-2 text-right tabular-nums text-cpbh-navy/70">
-                      {rosterCount > 0
-                        ? Math.round((row.uniqueScholars / rosterCount) * 100)
-                        : 0}
-                      %
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : null}
     </div>
   );
