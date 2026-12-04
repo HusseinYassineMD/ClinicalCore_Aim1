@@ -1,5 +1,5 @@
 /** Bump when recruitment chart UI changes — visible on dashboard to confirm fresh bundle. */
-export const DASHBOARD_UI_STAMP = "eac-lock-2026-12-03-adrc-roster-31-v8";
+export const DASHBOARD_UI_STAMP = "eac-lock-2026-12-03-adrc-teal-purple-v9";
 
 /** Shown in dashboard header “Last updated” (site publish / review date). */
 export const DASHBOARD_LAST_PUBLISHED = "2026-12-02";
