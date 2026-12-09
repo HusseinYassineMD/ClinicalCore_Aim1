@@ -35,8 +35,11 @@ def yn(value: str) -> bool:
 def aggregate_scholars(rows: list[dict[str, str]]) -> dict:
     current = [r for r in rows if r.get("current_or_past", "").lower() == "current"]
     past = [r for r in rows if r.get("current_or_past", "").lower() == "past"]
-    scholars = [r for r in rows if r.get("scholar_or_trainee", "").lower() == "scholar"]
-    trainees = [r for r in rows if r.get("scholar_or_trainee", "").lower() == "trainee"]
+    def role_field(v: str) -> str:
+        return (v or "").lower()
+
+    scholars = [r for r in rows if "scholar" in role_field(r.get("scholar_or_trainee", ""))]
+    trainees = [r for r in rows if "trainee" in role_field(r.get("scholar_or_trainee", ""))]
     return {
         "title": "Table 1a. Summary table of REC scholars and trainees",
         "rows": [
@@ -59,10 +62,18 @@ def aggregate_scholars(rows: list[dict[str, str]]) -> dict:
             "current": len(current),
             "past": len(past),
             "currentScholars": len(
-                [r for r in current if r.get("scholar_or_trainee", "").lower() == "scholar"]
+                [
+                    r
+                    for r in current
+                    if "scholar" in role_field(r.get("scholar_or_trainee", ""))
+                ]
             ),
             "currentTrainees": len(
-                [r for r in current if r.get("scholar_or_trainee", "").lower() == "trainee"]
+                [
+                    r
+                    for r in current
+                    if "trainee" in role_field(r.get("scholar_or_trainee", ""))
+                ]
             ),
             "allAdrcAffiliated": all(yn(r.get("adrc_affiliated", "")) for r in rows),
             "allAdrdField": all(yn(r.get("adrd_field", "")) for r in rows),
