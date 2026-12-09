@@ -11,7 +11,7 @@ import urllib.request
 
 ORIGIN = "https://husseinyassinemd.github.io"
 BASE = f"{ORIGIN}/ClinicalCore_Aim1"
-EXPECTED_STAMP = "adrc-pubs-grants-auto-live-on-open-v4"
+EXPECTED_STAMP = "adrc-pubs-grants-auto-plus-manual-refresh-v5"
 FEED_PATH = f"{BASE}/data/adrcPublicationsGrants.json"
 ROSTER_PATH = f"{BASE}/data/adrcPayrollRoster.json"
 KW_PATH = f"{BASE}/data/adrcPublicationKeywords.json"
@@ -52,8 +52,8 @@ def main() -> int:
         else:
             chunk_url = f"{ORIGIN}/{chunk_m.group(0)}"
             _, js = fetch(chunk_url)
-            has_auto = "Opening dashboard" in js or "querying NIH live now" in js
-            has_manual = "Querying NIH live" in js or "Refresh live feed" in js
+            has_auto = "Automatic NIH check" in js
+            has_manual = "Refresh live feed" in js and "Manual refresh" in js
             if not (has_auto or has_manual):
                 warnings.append("Auto / manual live NIH strings not found in page bundle yet")
             else:

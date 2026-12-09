@@ -24,7 +24,11 @@ type RefreshOptions = {
   silent?: boolean;
   /** Live NIH query on open (shows progress); default on dashboard load. */
   auto?: boolean;
+  /** Team refresh button — full live NIH sync with explicit status messages. */
+  manual?: boolean;
 };
+
+export type AdrcFeedRefreshMode = "auto" | "manual" | null;
 
 const AUTO_LIVE_ON_MOUNT =
   process.env.NEXT_PUBLIC_ADRC_AUTO_LIVE_REFRESH !== "false";
@@ -55,7 +59,9 @@ export function useAdrcPublicationsGrantsFeed() {
   const [message, setMessage] = useState<string | null>(null);
   const [progress, setProgress] = useState<NihSyncProgress | null>(null);
   const [lastCheckedAt, setLastCheckedAt] = useState<string | null>(null);
+  const [refreshMode, setRefreshMode] = useState<AdrcFeedRefreshMode>(null);
   const mounted = useRef(true);
+  const refreshInFlight = useRef(false);
 
   useEffect(() => {
     mounted.current = true;
@@ -83,16 +89,24 @@ export function useAdrcPublicationsGrantsFeed() {
   const refresh = useCallback(
     async (opts?: RefreshOptions) => {
       const silent = opts?.silent ?? false;
-      const auto = opts?.auto ?? false;
-      const manual = !silent && !auto;
+      const auto = !silent && (opts?.auto ?? false);
+      const manual = !silent && !auto && (opts?.manual ?? !opts?.silent);
       const runLiveNih = manual || auto;
 
+      if (silent) {
+        /* background server JSON only */
+      } else if (refreshInFlight.current) {
+        return;
+      }
+
       if (runLiveNih) {
+        refreshInFlight.current = true;
+        setRefreshMode(auto ? "auto" : "manual");
         setStatus("loading");
         setMessage(
           auto
-            ? "Opening dashboard — querying NIH live now (PubMed + RePORTER)…"
-            : null,
+            ? "Automatic NIH check — querying PubMed + RePORTER live (metrics and charts update when finished)…"
+            : "Manual refresh — querying PubMed + RePORTER live now; all metrics and charts will update when finished.",
         );
         setProgress(null);
         if (manual) void triggerAdrcPubsGrantsGithubSync();
@@ -129,16 +143,16 @@ export function useAdrcPublicationsGrantsFeed() {
           if (auto) {
             setMessage(
               changed
-                ? `Live NIH update complete — metrics, lists, and charts refreshed (${live.meta.totalPublicationsInFeed} publications · ${live.meta.totalGrantsInFeed} grants).`
-                : "Live NIH check complete — you already have the latest counts.",
+                ? `Automatic NIH check complete — metrics, lists, and charts refreshed (${live.meta.totalPublicationsInFeed} publications · ${live.meta.totalGrantsInFeed} grants).`
+                : "Automatic NIH check complete — counts already match NIH live.",
             );
           } else if (changed) {
             setMessage(
-              `Live NIH refresh complete — metrics, lists, and charts updated (${live.meta.totalPublicationsInFeed} publications · ${live.meta.totalGrantsInFeed} grants). ${live.meta.apis}`,
+              `Refresh complete — metrics, lists, and charts updated (${live.meta.totalPublicationsInFeed} publications · ${live.meta.totalGrantsInFeed} grants). ${live.meta.apis}`,
             );
           } else {
             setMessage(
-              "Live NIH query matches what is already on screen; metrics and charts are up to date.",
+              "Refresh complete — NIH live matches what is on screen; metrics and charts re-checked.",
             );
           }
         }
@@ -168,13 +182,17 @@ export function useAdrcPublicationsGrantsFeed() {
           );
         }
       } finally {
+        if (runLiveNih) refreshInFlight.current = false;
         if (mounted.current && runLiveNih) {
+          setRefreshMode(null);
           setStatus((s) => (s === "loading" ? "idle" : s));
         }
       }
     },
     [commitFeed],
   );
+
+  const refreshFromButton = useCallback(() => refresh({ manual: true }), [refresh]);
 
   useEffect(() => {
     void (async () => {
@@ -191,7 +209,9 @@ export function useAdrcPublicationsGrantsFeed() {
     feedKey,
     refreshGeneration,
     refresh,
+    refreshFromButton,
     refreshStatus: status,
+    refreshMode,
     refreshMessage: message,
     refreshProgress: progress,
     lastCheckedAt,

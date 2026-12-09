@@ -179,8 +179,9 @@ export default function AdrcPublicationsGrantsBlock() {
     feed,
     feedKey,
     refreshGeneration,
-    refresh,
+    refreshFromButton,
     refreshStatus,
+    refreshMode,
     refreshMessage,
     refreshProgress,
   } = useAdrcPublicationsGrantsFeed();
@@ -226,40 +227,66 @@ export default function AdrcPublicationsGrantsBlock() {
             : null}
           .
         </p>
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-          <button
-            type="button"
-            onClick={() => void refresh()}
-            disabled={refreshStatus === "loading"}
-            className="inline-flex items-center gap-2 rounded-lg border border-cpbh-teal/40 bg-white px-4 py-2 text-sm font-semibold text-cpbh-navy shadow-sm transition hover:border-cpbh-teal hover:bg-cpbh-teal/5 disabled:cursor-wait disabled:opacity-60"
-            aria-live="polite"
-          >
-            <span
-              className={
-                refreshStatus === "loading"
-                  ? "inline-block h-4 w-4 animate-spin rounded-full border-2 border-cpbh-teal border-t-transparent"
-                  : "inline-block h-4 w-4 text-cpbh-teal"
-              }
-              aria-hidden
+        <div className="mt-4 flex flex-col items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => void refreshFromButton()}
+              disabled={refreshStatus === "loading"}
+              className="inline-flex items-center gap-2 rounded-lg border-2 border-cpbh-teal/50 bg-white px-5 py-2.5 text-sm font-semibold text-cpbh-navy shadow-sm transition hover:border-cpbh-teal hover:bg-cpbh-teal/5 disabled:cursor-wait disabled:opacity-60"
+              aria-live="polite"
             >
-              {refreshStatus === "loading" ? null : "↻"}
+              <span
+                className={
+                  refreshStatus === "loading"
+                    ? "inline-block h-4 w-4 animate-spin rounded-full border-2 border-cpbh-teal border-t-transparent"
+                    : "inline-block h-4 w-4 text-cpbh-teal"
+                }
+                aria-hidden
+              >
+                {refreshStatus === "loading" ? null : "↻"}
+              </span>
+              {refreshStatus === "loading" && refreshMode === "manual"
+                ? "Refreshing from NIH…"
+                : refreshStatus === "loading"
+                  ? "Querying NIH live…"
+                  : "Refresh live feed"}
+            </button>
+            <span className="text-[11px] text-cpbh-navy/50 max-w-md text-center leading-snug">
+              Opens with an automatic NIH check (~1–2 min). Your team can also
+              click <strong className="font-medium text-cpbh-navy/65">Refresh live feed</strong>{" "}
+              anytime for the same live update and progress bar below.
             </span>
-            {refreshStatus === "loading"
-              ? "Querying NIH live…"
-              : "Refresh live feed"}
-          </button>
-          <span className="text-[11px] text-cpbh-navy/50 max-w-md text-center leading-snug">
-            NIH live query runs automatically when you open this dashboard (~1–2
-            min); daily server sync at 08:00 UTC. Use refresh anytime to run again.
-          </span>
+          </div>
+          {refreshStatus === "loading" ? (
+            <div
+              className="w-full max-w-xl rounded-lg border border-cpbh-teal/25 bg-cpbh-teal/5 px-4 py-3 text-left"
+              role="status"
+              aria-live="polite"
+            >
+              <p className="text-xs font-semibold uppercase tracking-wide text-cpbh-teal">
+                {refreshMode === "manual"
+                  ? "Manual refresh in progress"
+                  : "Automatic NIH check in progress"}
+              </p>
+              {refreshProgress ? (
+                <p className="mt-1 text-sm text-cpbh-navy/80">
+                  {refreshProgress.phase === "reporter"
+                    ? "NIH RePORTER"
+                    : "PubMed"}
+                  : {refreshProgress.done + 1} / {refreshProgress.total}
+                  {refreshProgress.detail
+                    ? ` · ${refreshProgress.detail}`
+                    : ""}
+                </p>
+              ) : (
+                <p className="mt-1 text-sm text-cpbh-navy/70">
+                  Starting live queries…
+                </p>
+              )}
+            </div>
+          ) : null}
         </div>
-        {refreshProgress && refreshStatus === "loading" ? (
-          <p className="mt-2 text-xs text-cpbh-navy/60 max-w-xl mx-auto" role="status">
-            {refreshProgress.phase === "reporter" ? "NIH RePORTER" : "PubMed"}:{" "}
-            {refreshProgress.done + 1} / {refreshProgress.total}
-            {refreshProgress.detail ? ` · ${refreshProgress.detail}` : ""}
-          </p>
-        ) : null}
         {refreshMessage ? (
           <p
             className={`mt-2 text-xs max-w-2xl mx-auto ${
