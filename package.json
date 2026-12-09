@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "WATCHPACK_POLLING=true next dev -p 3002",
     "dev:clean": "rm -rf .next && WATCHPACK_POLLING=true next dev -p 3002",
+    "prebuild": "node scripts/copy-adrc-feed-to-public.mjs",
     "build": "next build",
     "build:pages": "NEXT_OUTPUT=export next build",
     "start": "next start",

@@ -16,7 +16,7 @@ Source files for the Aim 1 metrics dashboard and sync scripts. Generated JSON co
 | `reference/grants/` | Renewal application and grant reference PDFs. |
 | `reference/finance/` | Budget / spendable balance snapshots. |
 | `reference/genescreen/` | GeneScreen metrics data dictionary + ops PDFs · `USC_ADRC_GeneScreen_Metrics_Data_Dictionary.md`. |
-| `reference/adrc/` | ADRC roster (31 personnel) + RPPR keyword lists → `npm run sync:adrc-pubs-grants` → monthly PubMed + NIH RePORTER. |
+| `reference/adrc/` | ADRC roster (31 personnel) + RPPR keyword lists → `npm run sync:adrc-pubs-grants` → daily PubMed + NIH RePORTER (GitHub Actions + live JSON refresh on site). |
 | `reference/nih/` | NIH workflow reference PDFs. |
 | `reference/james-supplements/` | Supplemental harmonized drops and dictionaries. |
 | `reference/brs-rppr-data-core/` | BRS Data Core table JSON for neuropath section. |

@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ROSTER = ROOT / "data/reference/adrc/adrcPayrollRoster.json"
 KEYWORDS = ROOT / "data/reference/adrc/adrcPublicationKeywords.json"
 OUTPUT = ROOT / "src/data/adrcPublicationsGrants.json"
+PUBLIC_OUTPUT = ROOT / "public/data/adrcPublicationsGrants.json"
 STATE = ROOT / "data/reference/adrc/.sync-state.json"
 
 PUBMED_ESEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
@@ -416,6 +417,8 @@ def main() -> None:
             "keywordsSource": "data/reference/adrc/adrcPublicationKeywords.json",
             "rosterCount": len(roster["people"]),
             "apis": "PubMed E-utilities · NIH RePORTER v2",
+            "syncSchedule": "Daily GitHub Actions (08:00 UTC) · manual workflow_dispatch",
+            "liveFeedPath": "public/data/adrcPublicationsGrants.json",
             "newPublicationsThisMonth": sum(1 for p in publications if p.get("isNewThisMonth")),
             "newGrantsThisMonth": sum(1 for g in grants if g.get("isNewThisMonth")),
             "totalPublicationsInFeed": len(publications),
@@ -429,8 +432,11 @@ def main() -> None:
         "keywordScholarIndex": keyword_scholar_index,
     }
 
+    body = json.dumps(payload, indent=2) + "\n"
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    OUTPUT.write_text(body, encoding="utf-8")
+    PUBLIC_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    PUBLIC_OUTPUT.write_text(body, encoding="utf-8")
 
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(

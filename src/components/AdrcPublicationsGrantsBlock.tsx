@@ -1,8 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import adrcFeed from "@/data/adrcPublicationsGrants.json";
 import SectionScopeBracket from "@/components/SectionScopeBracket";
+import { useAdrcPublicationsGrantsFeed } from "@/hooks/useAdrcPublicationsGrantsFeed";
+import type {
+  AdrcGrant,
+  AdrcPublication,
+} from "@/lib/adrcPublicationsGrantsTypes";
 import { formatScopeDate } from "@/lib/formatScopeDate";
 import {
   Bar,
@@ -16,8 +20,8 @@ import {
   YAxis,
 } from "recharts";
 
-type Publication = (typeof adrcFeed.publications)[number];
-type Grant = (typeof adrcFeed.grants)[number];
+type Publication = AdrcPublication;
+type Grant = AdrcGrant;
 type PubListMode = "all" | "newMonth";
 type GrantListMode = "all" | "newMonth";
 
@@ -171,7 +175,9 @@ function FeedCountCard({
 }
 
 export default function AdrcPublicationsGrantsBlock() {
-  const { meta, publications, grants } = adrcFeed;
+  const { feed, refresh, refreshStatus, refreshMessage } =
+    useAdrcPublicationsGrantsFeed();
+  const { meta, publications, grants } = feed;
   const pubsThisMonth = publications.filter((p) => p.isNewThisMonth);
   const grantsThisMonth = grants.filter((g) => g.isNewThisMonth);
 
@@ -199,13 +205,57 @@ export default function AdrcPublicationsGrantsBlock() {
           />
         </h2>
         <p className="text-cpbh-navy/60 text-sm mt-1 max-w-3xl mx-auto leading-relaxed">
-          Monthly pull for all <strong>{meta.rosterCount}</strong> ADRC payroll names
-          (PubMed + NIH RePORTER). Lists below are RPPR keyword–filtered. Reporting month{" "}
+          Daily NIH check (PubMed + NIH RePORTER v2) for all{" "}
+          <strong>{meta.rosterCount}</strong> ADRC payroll names. Lists below are
+          RPPR keyword–filtered. Reporting month{" "}
           <strong className="font-medium text-cpbh-navy/80">
             {meta.reportingMonthLabel}
           </strong>
-          . Last sync {formatScopeDate(meta.lastSync.slice(0, 10))}.
+          . Last NIH sync {formatScopeDate(meta.lastSync.slice(0, 10))}
+          {meta.lastSync.length > 10
+            ? ` · ${meta.lastSync.slice(11, 16)} UTC`
+            : null}
+          .
         </p>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => void refresh()}
+            disabled={refreshStatus === "loading"}
+            className="inline-flex items-center gap-2 rounded-lg border border-cpbh-teal/40 bg-white px-4 py-2 text-sm font-semibold text-cpbh-navy shadow-sm transition hover:border-cpbh-teal hover:bg-cpbh-teal/5 disabled:cursor-wait disabled:opacity-60"
+            aria-live="polite"
+          >
+            <span
+              className={
+                refreshStatus === "loading"
+                  ? "inline-block h-4 w-4 animate-spin rounded-full border-2 border-cpbh-teal border-t-transparent"
+                  : "inline-block h-4 w-4 text-cpbh-teal"
+              }
+              aria-hidden
+            >
+              {refreshStatus === "loading" ? null : "↻"}
+            </span>
+            {refreshStatus === "loading"
+              ? "Checking NIH feed…"
+              : "Refresh live feed"}
+          </button>
+          <span className="text-[11px] text-cpbh-navy/50 max-w-md text-center leading-snug">
+            Loads the latest sync from NIH APIs (auto-run daily ·{" "}
+            <code className="text-[10px]">workflow_dispatch</code> on GitHub).
+          </span>
+        </div>
+        {refreshMessage ? (
+          <p
+            className={`mt-2 text-xs max-w-2xl mx-auto ${
+              refreshStatus === "error"
+                ? "text-red-700"
+                : "text-cpbh-teal font-medium"
+            }`}
+            role="status"
+          >
+            {refreshMessage}
+          </p>
+        ) : null}
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <FeedCountCard
             label="Publications"
