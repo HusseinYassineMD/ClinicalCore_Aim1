@@ -64,6 +64,8 @@ export type AdrcPublicationsGrantsFeed = {
     totalGrantsInFeed: number;
     uniqueScholarsInPublicationFeed: number;
     liveFeedSources?: string[];
+    syncSchedule?: string;
+    liveFeedPath?: string;
   };
   publications: AdrcPublication[];
   grants: AdrcGrant[];

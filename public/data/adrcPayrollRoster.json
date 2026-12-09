@@ -1,0 +1,290 @@
+{
+  "meta": {
+    "source": "ADRC Publications Authors Key words 1.docx",
+    "asOf": "2026-12-03",
+    "count": 31,
+    "notes": "Executive leadership (#1–15) and other personnel (#16–31). Used for monthly PubMed and NIH RePORTER sync."
+  },
+  "people": [
+    {
+      "id": "chui-helena",
+      "seq": 1,
+      "displayName": "Helena Chui, MD",
+      "lastName": "Chui",
+      "foreName": "Helena",
+      "initial": "H",
+      "cores": ["Administration Core"]
+    },
+    {
+      "id": "nation-daniel",
+      "seq": 2,
+      "displayName": "Daniel Nation, PhD",
+      "lastName": "Nation",
+      "foreName": "Daniel",
+      "initial": "D",
+      "cores": ["Data Core"]
+    },
+    {
+      "id": "han-duke",
+      "seq": 3,
+      "displayName": "Duke Han, PhD",
+      "lastName": "Han",
+      "foreName": "Duke",
+      "initial": "D",
+      "cores": ["REC Core"]
+    },
+    {
+      "id": "hawes-debra",
+      "seq": 4,
+      "displayName": "Debra Hawes, MD",
+      "lastName": "Hawes",
+      "foreName": "Debra",
+      "initial": "D",
+      "cores": ["Neuropathology Core"]
+    },
+    {
+      "id": "hiniker-anne",
+      "seq": 5,
+      "displayName": "Anne (Annie) Hiniker, MD, PhD",
+      "lastName": "Hiniker",
+      "foreName": "Anne",
+      "initial": "A",
+      "cores": ["Neuropathology Core"]
+    },
+    {
+      "id": "yassine-hussein",
+      "seq": 6,
+      "displayName": "Hussein Yassine, MD",
+      "lastName": "Yassine",
+      "foreName": "Hussein",
+      "initial": "H",
+      "cores": ["REC Core"]
+    },
+    {
+      "id": "joe-elizabeth",
+      "seq": 7,
+      "displayName": "Elizabeth (Bartelt) Joe, MD",
+      "lastName": "Joe",
+      "foreName": "Elizabeth",
+      "initial": "E",
+      "cores": ["Clinical Core"]
+    },
+    {
+      "id": "lynch-kirsten",
+      "seq": 8,
+      "displayName": "Kirsten Lynch, PhD",
+      "lastName": "Lynch",
+      "foreName": "Kirsten",
+      "initial": "K",
+      "cores": ["Imaging Core"]
+    },
+    {
+      "id": "schneider-lon",
+      "seq": 9,
+      "displayName": "Lon Schneider, MD",
+      "lastName": "Schneider",
+      "foreName": "Lon",
+      "initial": "L",
+      "cores": ["Clinical Core"]
+    },
+    {
+      "id": "aranda-maria",
+      "seq": 10,
+      "displayName": "Maria P. Aranda, PhD",
+      "lastName": "Aranda",
+      "foreName": "Maria",
+      "initial": "M",
+      "cores": ["ORE Core"]
+    },
+    {
+      "id": "ringman-john",
+      "seq": 11,
+      "displayName": "John Ringman, MD, MS",
+      "lastName": "Ringman",
+      "foreName": "John",
+      "initial": "J",
+      "cores": ["ORE Core"]
+    },
+    {
+      "id": "rissman-robert",
+      "seq": 12,
+      "displayName": "Robert Rissman, PhD",
+      "lastName": "Rissman",
+      "foreName": "Robert",
+      "initial": "R",
+      "cores": ["Biomarker Core"]
+    },
+    {
+      "id": "sagare-abhay",
+      "seq": 13,
+      "displayName": "Abhay Sagare, PhD",
+      "lastName": "Sagare",
+      "foreName": "Abhay",
+      "initial": "A",
+      "cores": ["Biomarker Core"]
+    },
+    {
+      "id": "toga-arthur",
+      "seq": 14,
+      "displayName": "Arthur W. Toga, PhD",
+      "lastName": "Toga",
+      "foreName": "Arthur",
+      "initial": "A",
+      "cores": ["Data Core", "Imaging Core"]
+    },
+    {
+      "id": "wang-xinhui",
+      "seq": 15,
+      "displayName": "Xinhui Wang, PhD",
+      "lastName": "Wang",
+      "foreName": "Xinhui",
+      "initial": "X",
+      "cores": ["Data Core"]
+    },
+    {
+      "id": "bienkowski-michael",
+      "seq": 16,
+      "displayName": "Michael Bienkowski, PhD",
+      "lastName": "Bienkowski",
+      "foreName": "Michael",
+      "initial": "M",
+      "cores": ["Neuropathology Core"]
+    },
+    {
+      "id": "kim-hosung",
+      "seq": 17,
+      "displayName": "Hosung (Ho Sung) Kim, PhD",
+      "lastName": "Kim",
+      "foreName": "Hosung",
+      "initial": "H",
+      "cores": ["REC Core Development Project"]
+    },
+    {
+      "id": "elliott-kassandra",
+      "seq": 18,
+      "displayName": "Kassandra Kisler Elliott, PhD",
+      "lastName": "Elliott",
+      "alternateLastNames": ["Kisler"],
+      "foreName": "Kassandra",
+      "initial": "K",
+      "cores": ["REC Core Development Project"]
+    },
+    {
+      "id": "ahammad-rijwan",
+      "seq": 19,
+      "displayName": "Rijwan Uddin Ahammad, PhD",
+      "lastName": "Ahammad",
+      "foreName": "Rijwan",
+      "initial": "R",
+      "cores": ["REC Core Development Project"]
+    },
+    {
+      "id": "ortiz-ciorana",
+      "seq": 20,
+      "displayName": "Ciorana Roman Ortiz, PhD",
+      "lastName": "Ortiz",
+      "foreName": "Ciorana",
+      "initial": "C",
+      "cores": ["REC Core Development Project"]
+    },
+    {
+      "id": "fotouhi-maryam",
+      "seq": 21,
+      "displayName": "Maryam Fotouhi, PhD",
+      "lastName": "Fotouhi",
+      "foreName": "Maryam",
+      "initial": "M",
+      "cores": ["REC Core Development Project"]
+    },
+    {
+      "id": "thorwald-max",
+      "seq": 22,
+      "displayName": "Max Thorwald, PhD",
+      "lastName": "Thorwald",
+      "foreName": "Max",
+      "initial": "M",
+      "cores": ["REC Core Development Project"]
+    },
+    {
+      "id": "sheikh-bahaei-nasim",
+      "seq": 23,
+      "displayName": "Nasim Sheikh-Bahaei, MD, PhD",
+      "lastName": "Sheikh-Bahaei",
+      "foreName": "Nasim",
+      "initial": "N",
+      "cores": ["Clinical Core"]
+    },
+    {
+      "id": "harrington-michael",
+      "seq": 24,
+      "displayName": "Michael Harrington, MD",
+      "lastName": "Harrington",
+      "foreName": "Michael",
+      "initial": "M",
+      "cores": ["Clinical Core"]
+    },
+    {
+      "id": "segal-gidan-freddi",
+      "seq": 25,
+      "displayName": "Freddi Segal-Gidan, F-PA PhD",
+      "lastName": "Segal-Gidan",
+      "foreName": "Freddi",
+      "initial": "F",
+      "cores": ["Clinical Core"]
+    },
+    {
+      "id": "dorazio-lina",
+      "seq": 26,
+      "displayName": "Lina D'Orazio, PhD",
+      "lastName": "D'Orazio",
+      "foreName": "Lina",
+      "initial": "L",
+      "cores": ["Clinical Core"]
+    },
+    {
+      "id": "pawluczyk-sonia",
+      "seq": 27,
+      "displayName": "Sonia Pawluczyk, MD",
+      "lastName": "Pawluczyk",
+      "foreName": "Sonia",
+      "initial": "S",
+      "cores": ["Clinical Core"]
+    },
+    {
+      "id": "aksman-leon",
+      "seq": 28,
+      "displayName": "Leon Aksman, PhD",
+      "lastName": "Aksman",
+      "foreName": "Leon",
+      "initial": "L",
+      "cores": ["Data Core"]
+    },
+    {
+      "id": "zissimopoulos-julie",
+      "seq": 29,
+      "displayName": "Julie Zissimopoulos",
+      "lastName": "Zissimopoulos",
+      "foreName": "Julie",
+      "initial": "J",
+      "cores": ["REC Core"]
+    },
+    {
+      "id": "baskie-meredith",
+      "seq": 30,
+      "displayName": "Meredith Baskie, PhD",
+      "lastName": "Baskie",
+      "foreName": "Meredith",
+      "initial": "M",
+      "cores": ["Imaging Core"]
+    },
+    {
+      "id": "shi-yonggang",
+      "seq": 31,
+      "displayName": "Yonggang Shi, PhD",
+      "lastName": "Shi",
+      "foreName": "Yonggang",
+      "initial": "Y",
+      "cores": ["Imaging Core"]
+    }
+  ]
+}

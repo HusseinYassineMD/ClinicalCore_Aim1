@@ -5,6 +5,8 @@ on:
     # 08:00 UTC daily (~midnight Pacific during PST)
     - cron: "0 8 * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [refresh-adrc-pubs-grants]
 
 permissions:
   contents: write

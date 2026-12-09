@@ -7,11 +7,26 @@ import { fileURLToPath } from "url";
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const src = path.join(root, "src/data/adrcPublicationsGrants.json");
 const dest = path.join(root, "public/data/adrcPublicationsGrants.json");
+const refAdrc = path.join(root, "data/reference/adrc");
 
-if (!fs.existsSync(src)) {
-  console.warn("copy-adrc-feed: source missing, skipping");
-  process.exit(0);
+const copies = [
+  [src, dest],
+  [
+    path.join(refAdrc, "adrcPayrollRoster.json"),
+    path.join(root, "public/data/adrcPayrollRoster.json"),
+  ],
+  [
+    path.join(refAdrc, "adrcPublicationKeywords.json"),
+    path.join(root, "public/data/adrcPublicationKeywords.json"),
+  ],
+];
+
+fs.mkdirSync(path.join(root, "public/data"), { recursive: true });
+for (const [from, to] of copies) {
+  if (!fs.existsSync(from)) {
+    console.warn("copy-adrc-feed: missing", from);
+    continue;
+  }
+  fs.copyFileSync(from, to);
+  console.log("Copied →", path.relative(root, to));
 }
-fs.mkdirSync(path.dirname(dest), { recursive: true });
-fs.copyFileSync(src, dest);
-console.log("Copied adrcPublicationsGrants.json → public/data/");

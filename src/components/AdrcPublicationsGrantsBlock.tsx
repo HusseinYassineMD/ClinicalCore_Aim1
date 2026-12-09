@@ -175,8 +175,15 @@ function FeedCountCard({
 }
 
 export default function AdrcPublicationsGrantsBlock() {
-  const { feed, feedKey, refreshGeneration, refresh, refreshStatus, refreshMessage } =
-    useAdrcPublicationsGrantsFeed();
+  const {
+    feed,
+    feedKey,
+    refreshGeneration,
+    refresh,
+    refreshStatus,
+    refreshMessage,
+    refreshProgress,
+  } = useAdrcPublicationsGrantsFeed();
   const { meta, publications, grants } = feed;
   const pubsThisMonth = publications.filter((p) => p.isNewThisMonth);
   const grantsThisMonth = grants.filter((g) => g.isNewThisMonth);
@@ -191,7 +198,7 @@ export default function AdrcPublicationsGrantsBlock() {
 
   const keywordIndex = useMemo(
     () => topPublicationKeywordsIndexed(pubRows, TOP_KEYWORD_N),
-    [pubRows, feedKey],
+    [pubRows],
   );
 
   const chartRemountKey = `${feedKey}-gen${refreshGeneration}`;
@@ -238,14 +245,21 @@ export default function AdrcPublicationsGrantsBlock() {
               {refreshStatus === "loading" ? null : "↻"}
             </span>
             {refreshStatus === "loading"
-              ? "Checking NIH feed…"
+              ? "Querying NIH live…"
               : "Refresh live feed"}
           </button>
           <span className="text-[11px] text-cpbh-navy/50 max-w-md text-center leading-snug">
-            Pulls the latest PubMed + NIH RePORTER results (site checks NIH daily;
-            no full page reload needed).
+            Daily server sync (08:00 UTC) plus live PubMed + RePORTER query on each
+            refresh — updates all metrics and charts together.
           </span>
         </div>
+        {refreshProgress && refreshStatus === "loading" ? (
+          <p className="mt-2 text-xs text-cpbh-navy/60 max-w-xl mx-auto" role="status">
+            {refreshProgress.phase === "reporter" ? "NIH RePORTER" : "PubMed"}:{" "}
+            {refreshProgress.done + 1} / {refreshProgress.total}
+            {refreshProgress.detail ? ` · ${refreshProgress.detail}` : ""}
+          </p>
+        ) : null}
         {refreshMessage ? (
           <p
             className={`mt-2 text-xs max-w-2xl mx-auto ${
