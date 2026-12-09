@@ -253,7 +253,7 @@ export default function AdrcPublicationsGrantsBlock() {
               Data updates automatically once daily (08:00 UTC). Open the dashboard
               with no wait — click{" "}
               <strong className="font-medium text-cpbh-navy/65">Refresh live feed</strong>{" "}
-              only when you want a live NIH check (~1–2 min).
+              only when you want a live NIH check (~30–45 sec).
             </span>
           </div>
           {refreshStatus === "loading" ? (
@@ -267,13 +267,9 @@ export default function AdrcPublicationsGrantsBlock() {
               </p>
               {refreshProgress ? (
                 <p className="mt-1 text-sm text-cpbh-navy/80">
-                  {refreshProgress.phase === "reporter"
-                    ? "NIH RePORTER"
-                    : "PubMed"}
-                  : {refreshProgress.done + 1} / {refreshProgress.total}
                   {refreshProgress.detail
-                    ? ` · ${refreshProgress.detail}`
-                    : ""}
+                    ? refreshProgress.detail
+                    : `${refreshProgress.phase === "reporter" ? "NIH RePORTER" : "PubMed"}: ${refreshProgress.done + 1} / ${refreshProgress.total}`}
                 </p>
               ) : (
                 <p className="mt-1 text-sm text-cpbh-navy/70">

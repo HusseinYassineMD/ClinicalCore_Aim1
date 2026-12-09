@@ -11,7 +11,7 @@ import urllib.request
 
 ORIGIN = "https://husseinyassinemd.github.io"
 BASE = f"{ORIGIN}/ClinicalCore_Aim1"
-EXPECTED_STAMP = "adrc-pubs-grants-daily-plus-refresh-btn-v6"
+EXPECTED_STAMP = "adrc-pubs-grants-faster-refresh-v7"
 FEED_PATH = f"{BASE}/data/adrcPublicationsGrants.json"
 ROSTER_PATH = f"{BASE}/data/adrcPayrollRoster.json"
 KW_PATH = f"{BASE}/data/adrcPublicationKeywords.json"

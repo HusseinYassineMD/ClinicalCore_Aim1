@@ -10,7 +10,43 @@ const PUBMED_ESEARCH =
 const PUBMED_ESUMMARY =
   "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi";
 const REPORTER_URL = "https://api.reporter.nih.gov/v2/projects/search";
-const DELAY_MS = 400;
+/** NCBI allows ~3 requests/s without an API key (browser cannot use the Actions secret). */
+const NCBI_MIN_GAP_MS = 334;
+const PUBMED_ROSTER_CONCURRENCY = 6;
+const REPORTER_ROSTER_CONCURRENCY = 10;
+
+let ncbiQueueTail: Promise<void> = Promise.resolve();
+
+function scheduleNcbi<T>(work: () => Promise<T>): Promise<T> {
+  const job = ncbiQueueTail.then(async () => {
+    await sleep(NCBI_MIN_GAP_MS);
+    return work();
+  });
+  ncbiQueueTail = job.then(
+    () => undefined,
+    () => undefined,
+  );
+  return job;
+}
+
+async function mapPool<T, R>(
+  items: readonly T[],
+  concurrency: number,
+  fn: (item: T, index: number) => Promise<R>,
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let next = 0;
+  async function worker() {
+    for (;;) {
+      const i = next++;
+      if (i >= items.length) break;
+      results[i] = await fn(items[i], i);
+    }
+  }
+  const n = Math.max(1, Math.min(concurrency, items.length));
+  await Promise.all(Array.from({ length: n }, () => worker()));
+  return results;
+}
 
 type RosterPerson = {
   id: string;
@@ -158,8 +194,9 @@ async function pubmedIdsForAuthor(
     sort: "pub_date",
     reldate: String(daysBack),
   });
-  await sleep(DELAY_MS);
-  const res = await fetch(`${PUBMED_ESEARCH}?${params}`, { cache: "no-store" });
+  const res = await scheduleNcbi(() =>
+    fetch(`${PUBMED_ESEARCH}?${params}`, { cache: "no-store" }),
+  );
   if (!res.ok) return [];
   const data = (await res.json()) as { esearchresult?: { idlist?: string[] } };
   return data.esearchresult?.idlist ?? [];
@@ -172,8 +209,9 @@ async function pubmedSummaries(pmids: string[]) {
     id: pmids.join(","),
     retmode: "json",
   });
-  await sleep(DELAY_MS);
-  const res = await fetch(`${PUBMED_ESUMMARY}?${params}`, { cache: "no-store" });
+  const res = await scheduleNcbi(() =>
+    fetch(`${PUBMED_ESUMMARY}?${params}`, { cache: "no-store" }),
+  );
   if (!res.ok) return [];
   const data = (await res.json()) as {
     result?: Record<string, unknown>;
@@ -210,7 +248,6 @@ async function pubmedSummaries(pmids: string[]) {
 }
 
 async function reporterGrantsForPi(last: string, fore: string) {
-  await sleep(DELAY_MS);
   try {
     const res = await fetch(REPORTER_URL, {
       method: "POST",
@@ -314,107 +351,133 @@ export async function syncAdrcPublicationsGrantsFromNihApis(options?: {
   const publicationsByPmid = new Map<string, AdrcPublication>();
   const grantsByKey = new Map<string, AdrcGrant>();
   let reporterOk = true;
+  let pubmedDone = 0;
+  let reporterDone = 0;
 
-  for (let i = 0; i < people.length; i++) {
-    const person = people[i];
+  const reportParallel = (personName?: string) => {
     onProgress?.({
-      phase: "pubmed",
-      done: i,
+      phase: pubmedDone >= people.length ? "reporter" : "pubmed",
+      done: Math.max(pubmedDone, reporterDone),
       total: people.length,
-      detail: person.displayName,
+      detail: personName
+        ? `${personName} · PubMed ${pubmedDone}/${people.length} · RePORTER ${reporterDone}/${people.length}`
+        : `PubMed ${pubmedDone}/${people.length} · RePORTER ${reporterDone}/${people.length}`,
     });
+  };
 
+  const fetchPubmedForPerson = async (person: RosterPerson) => {
     const lastNames = [person.lastName];
     for (const alt of person.alternateLastNames ?? []) {
       if (alt && !lastNames.includes(alt)) lastNames.push(alt);
     }
+    const idLists = await Promise.all(
+      lastNames.map((searchLast) =>
+        pubmedIdsForAuthor(searchLast, person.initial),
+      ),
+    );
     const pmidSet = new Set<string>();
-    for (const searchLast of lastNames) {
-      const ids = await pubmedIdsForAuthor(searchLast, person.initial);
-      ids.forEach((id) => pmidSet.add(id));
+    for (const ids of idLists) ids.forEach((id) => pmidSet.add(id));
+    return { person, summaries: await pubmedSummaries(Array.from(pmidSet)) };
+  };
+
+  const mergePubmedSets = (pubmedSets: Awaited<ReturnType<typeof fetchPubmedForPerson>>[]) => {
+      for (const { person, summaries } of pubmedSets) {
+        for (const row of summaries) {
+          const matched_kw = textMatchesKeywords(
+            `${row.title} ${row.journal}`,
+            keywords,
+          );
+          if (!matched_kw.length) continue;
+          const pub_d = parsePubmedDate(row.pubDate);
+          const is_new_month = inWindow(pub_d, windowStart, windowEnd);
+          const match = {
+            personId: person.id,
+            personName: person.displayName,
+            adrcCores: person.cores,
+          };
+          const existing = publicationsByPmid.get(row.pmid);
+          if (!existing) {
+            publicationsByPmid.set(row.pmid, {
+              ...row,
+              matchedKeywords: matched_kw.slice(0, 8),
+              pubmedUrl: `https://pubmed.ncbi.nlm.nih.gov/${row.pmid}/`,
+              isNewThisMonth: is_new_month,
+              firstSeenOnDashboard: !seenPmids.has(row.pmid),
+              rosterMatches: [match],
+              personId: person.id,
+              personName: person.displayName,
+              adrcCores: person.cores,
+            });
+          } else {
+            if (!existing.rosterMatches?.some((m) => m.personId === person.id)) {
+              existing.rosterMatches = [...(existing.rosterMatches ?? []), match];
+            }
+            existing.matchedKeywords = Array.from(
+              new Set([
+                ...existing.matchedKeywords.map((k) => k.toLowerCase()),
+                ...matched_kw.map((k) => k.toLowerCase()),
+              ]),
+            ).slice(0, 12);
+            existing.isNewThisMonth = existing.isNewThisMonth || is_new_month;
+          }
+        }
+      }
+  };
+
+  const pubmedTask = mapPool(people, PUBMED_ROSTER_CONCURRENCY, async (person) => {
+    const result = await fetchPubmedForPerson(person);
+    pubmedDone += 1;
+    reportParallel(person.displayName);
+    return result;
+  }).then((pubmedSets) => {
+    mergePubmedSets(pubmedSets);
+  });
+
+  const reporterTask = mapPool(people, REPORTER_ROSTER_CONCURRENCY, async (person) => {
+    const grantRows = await reporterGrantsForPi(person.lastName, person.foreName);
+    reporterDone += 1;
+    reportParallel(person.displayName);
+    return { person, grantRows };
+  });
+
+  const [, reporterSets] = await Promise.all([pubmedTask, reporterTask]);
+
+  for (const { person, grantRows } of reporterSets) {
+    if (grantRows === null) {
+      reporterOk = false;
+      continue;
     }
-    for (const row of await pubmedSummaries(Array.from(pmidSet))) {
-      const matched_kw = textMatchesKeywords(
-        `${row.title} ${row.journal}`,
-        keywords,
-      );
-      if (!matched_kw.length) continue;
-      const pub_d = parsePubmedDate(row.pubDate);
-      const is_new_month = inWindow(pub_d, windowStart, windowEnd);
+    for (const grant of grantRows) {
+      const title_blob = grant.title ?? "";
+      const kwHit = textMatchesKeywords(title_blob, keywords).length > 0;
+      const broad =
+        /alzheimer|dementia|aging|cognitive|neurodegener/i.test(title_blob);
+      if (!kwHit && !broad) continue;
+      const start_d = isoOrEmpty(grant.projectStartDate ?? "");
+      const is_new_month = inWindow(start_d, monthStart, monthEnd);
+      const appl_id = String(grant.applId ?? "");
+      const key = appl_id || `${grant.projectNum}-${person.id}`;
       const match = {
         personId: person.id,
         personName: person.displayName,
         adrcCores: person.cores,
       };
-      const existing = publicationsByPmid.get(row.pmid);
+      const existing = grantsByKey.get(key);
       if (!existing) {
-        publicationsByPmid.set(row.pmid, {
-          ...row,
-          matchedKeywords: matched_kw.slice(0, 8),
-          pubmedUrl: `https://pubmed.ncbi.nlm.nih.gov/${row.pmid}/`,
-          isNewThisMonth: is_new_month,
-          firstSeenOnDashboard: !seenPmids.has(row.pmid),
-          rosterMatches: [match],
+        grantsByKey.set(key, {
+          ...grant,
           personId: person.id,
           personName: person.displayName,
           adrcCores: person.cores,
+          rosterMatches: [match],
+          isNewThisMonth: is_new_month,
+          firstSeenOnDashboard: Boolean(appl_id && !seenAppl.has(appl_id)),
         });
       } else {
         if (!existing.rosterMatches?.some((m) => m.personId === person.id)) {
           existing.rosterMatches = [...(existing.rosterMatches ?? []), match];
         }
-        existing.matchedKeywords = Array.from(
-          new Set([
-            ...existing.matchedKeywords.map((k) => k.toLowerCase()),
-            ...matched_kw.map((k) => k.toLowerCase()),
-          ]),
-        ).slice(0, 12);
         existing.isNewThisMonth = existing.isNewThisMonth || is_new_month;
-      }
-    }
-
-    onProgress?.({
-      phase: "reporter",
-      done: i,
-      total: people.length,
-      detail: person.displayName,
-    });
-    const grantRows = await reporterGrantsForPi(person.lastName, person.foreName);
-    if (grantRows === null) {
-      reporterOk = false;
-    } else {
-      for (const grant of grantRows) {
-        const title_blob = grant.title ?? "";
-        const kwHit = textMatchesKeywords(title_blob, keywords).length > 0;
-        const broad =
-          /alzheimer|dementia|aging|cognitive|neurodegener/i.test(title_blob);
-        if (!kwHit && !broad) continue;
-        const start_d = isoOrEmpty(grant.projectStartDate ?? "");
-        const is_new_month = inWindow(start_d, monthStart, monthEnd);
-        const appl_id = String(grant.applId ?? "");
-        const key = appl_id || `${grant.projectNum}-${person.id}`;
-        const match = {
-          personId: person.id,
-          personName: person.displayName,
-          adrcCores: person.cores,
-        };
-        const existing = grantsByKey.get(key);
-        if (!existing) {
-          grantsByKey.set(key, {
-            ...grant,
-            personId: person.id,
-            personName: person.displayName,
-            adrcCores: person.cores,
-            rosterMatches: [match],
-            isNewThisMonth: is_new_month,
-            firstSeenOnDashboard: Boolean(appl_id && !seenAppl.has(appl_id)),
-          });
-        } else {
-          if (!existing.rosterMatches?.some((m) => m.personId === person.id)) {
-            existing.rosterMatches = [...(existing.rosterMatches ?? []), match];
-          }
-          existing.isNewThisMonth = existing.isNewThisMonth || is_new_month;
-        }
       }
     }
   }

@@ -22,7 +22,7 @@ type RefreshStatus = "idle" | "loading" | "success" | "error";
 type RefreshOptions = {
   /** Fetch newest server JSON only — used on page load (fast). */
   silent?: boolean;
-  /** Refresh button — live PubMed + RePORTER (~1–2 min). */
+  /** Refresh button — live PubMed + RePORTER (~30–45 sec). */
   manual?: boolean;
 };
 
