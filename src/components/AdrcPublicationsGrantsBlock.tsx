@@ -240,8 +240,8 @@ export default function AdrcPublicationsGrantsBlock() {
               : "Refresh live feed"}
           </button>
           <span className="text-[11px] text-cpbh-navy/50 max-w-md text-center leading-snug">
-            Loads the latest sync from NIH APIs (auto-run daily ·{" "}
-            <code className="text-[10px]">workflow_dispatch</code> on GitHub).
+            Pulls the latest PubMed + NIH RePORTER results (site checks NIH daily;
+            no full page reload needed).
           </span>
         </div>
         {refreshMessage ? (
