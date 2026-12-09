@@ -11,7 +11,7 @@ import urllib.request
 
 ORIGIN = "https://husseinyassinemd.github.io"
 BASE = f"{ORIGIN}/ClinicalCore_Aim1"
-EXPECTED_STAMP = "adrc-pubs-grants-live-nih-refresh-v3"
+EXPECTED_STAMP = "adrc-pubs-grants-auto-live-on-open-v4"
 FEED_PATH = f"{BASE}/data/adrcPublicationsGrants.json"
 ROSTER_PATH = f"{BASE}/data/adrcPayrollRoster.json"
 KW_PATH = f"{BASE}/data/adrcPublicationKeywords.json"
@@ -52,12 +52,12 @@ def main() -> int:
         else:
             chunk_url = f"{ORIGIN}/{chunk_m.group(0)}"
             _, js = fetch(chunk_url)
-            for needle in ("Querying NIH live", "Refresh", "syncFromNihApis"):
-                pass
-            if "Querying NIH live" not in js and "Refresh" not in js:
-                warnings.append("Refresh / live NIH strings not found in page bundle yet")
+            has_auto = "Opening dashboard" in js or "querying NIH live now" in js
+            has_manual = "Querying NIH live" in js or "Refresh live feed" in js
+            if not (has_auto or has_manual):
+                warnings.append("Auto / manual live NIH strings not found in page bundle yet")
             else:
-                print("  OK refresh / live NIH UI in JS bundle")
+                print("  OK auto + manual live NIH UI in JS bundle")
     except Exception as exc:
         errors.append(f"Home fetch failed: {exc}")
 

@@ -249,8 +249,8 @@ export default function AdrcPublicationsGrantsBlock() {
               : "Refresh live feed"}
           </button>
           <span className="text-[11px] text-cpbh-navy/50 max-w-md text-center leading-snug">
-            Daily server sync (08:00 UTC) plus live PubMed + RePORTER query on each
-            refresh — updates all metrics and charts together.
+            NIH live query runs automatically when you open this dashboard (~1–2
+            min); daily server sync at 08:00 UTC. Use refresh anytime to run again.
           </span>
         </div>
         {refreshProgress && refreshStatus === "loading" ? (
