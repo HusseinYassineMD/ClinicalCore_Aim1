@@ -181,7 +181,6 @@ export default function AdrcPublicationsGrantsBlock() {
     refreshGeneration,
     refreshFromButton,
     refreshStatus,
-    refreshMode,
     refreshMessage,
     refreshProgress,
   } = useAdrcPublicationsGrantsFeed();
@@ -246,16 +245,15 @@ export default function AdrcPublicationsGrantsBlock() {
               >
                 {refreshStatus === "loading" ? null : "↻"}
               </span>
-              {refreshStatus === "loading" && refreshMode === "manual"
+              {refreshStatus === "loading"
                 ? "Refreshing from NIH…"
-                : refreshStatus === "loading"
-                  ? "Querying NIH live…"
-                  : "Refresh live feed"}
+                : "Refresh live feed"}
             </button>
             <span className="text-[11px] text-cpbh-navy/50 max-w-md text-center leading-snug">
-              Opens with an automatic NIH check (~1–2 min). Your team can also
-              click <strong className="font-medium text-cpbh-navy/65">Refresh live feed</strong>{" "}
-              anytime for the same live update and progress bar below.
+              Data updates automatically once daily (08:00 UTC). Open the dashboard
+              with no wait — click{" "}
+              <strong className="font-medium text-cpbh-navy/65">Refresh live feed</strong>{" "}
+              only when you want a live NIH check (~1–2 min).
             </span>
           </div>
           {refreshStatus === "loading" ? (
@@ -265,9 +263,7 @@ export default function AdrcPublicationsGrantsBlock() {
               aria-live="polite"
             >
               <p className="text-xs font-semibold uppercase tracking-wide text-cpbh-teal">
-                {refreshMode === "manual"
-                  ? "Manual refresh in progress"
-                  : "Automatic NIH check in progress"}
+                Refresh in progress
               </p>
               {refreshProgress ? (
                 <p className="mt-1 text-sm text-cpbh-navy/80">

@@ -11,7 +11,7 @@ import urllib.request
 
 ORIGIN = "https://husseinyassinemd.github.io"
 BASE = f"{ORIGIN}/ClinicalCore_Aim1"
-EXPECTED_STAMP = "adrc-pubs-grants-auto-plus-manual-refresh-v5"
+EXPECTED_STAMP = "adrc-pubs-grants-daily-plus-refresh-btn-v6"
 FEED_PATH = f"{BASE}/data/adrcPublicationsGrants.json"
 ROSTER_PATH = f"{BASE}/data/adrcPayrollRoster.json"
 KW_PATH = f"{BASE}/data/adrcPublicationKeywords.json"
@@ -52,12 +52,12 @@ def main() -> int:
         else:
             chunk_url = f"{ORIGIN}/{chunk_m.group(0)}"
             _, js = fetch(chunk_url)
-            has_auto = "Automatic NIH check" in js
-            has_manual = "Refresh live feed" in js and "Manual refresh" in js
-            if not (has_auto or has_manual):
-                warnings.append("Auto / manual live NIH strings not found in page bundle yet")
+            has_daily = "once daily" in js or "08:00 UTC" in js
+            has_manual = "Refresh live feed" in js
+            if not (has_daily and has_manual):
+                warnings.append("Daily sync + refresh button strings missing in bundle")
             else:
-                print("  OK auto + manual live NIH UI in JS bundle")
+                print("  OK daily sync + refresh button in JS bundle")
     except Exception as exc:
         errors.append(f"Home fetch failed: {exc}")
 

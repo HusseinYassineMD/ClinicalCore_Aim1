@@ -20,21 +20,11 @@ import { triggerAdrcPubsGrantsGithubSync } from "@/lib/triggerAdrcPubsGrantsGith
 type RefreshStatus = "idle" | "loading" | "success" | "error";
 
 type RefreshOptions = {
-  /** Fetch newest server JSON only; no spinner or live NIH query. */
+  /** Fetch newest server JSON only — used on page load (fast). */
   silent?: boolean;
-  /** Live NIH query on open (shows progress); default on dashboard load. */
-  auto?: boolean;
-  /** Team refresh button — full live NIH sync with explicit status messages. */
+  /** Refresh button — live PubMed + RePORTER (~1–2 min). */
   manual?: boolean;
 };
-
-export type AdrcFeedRefreshMode = "auto" | "manual" | null;
-
-const AUTO_LIVE_ON_MOUNT =
-  process.env.NEXT_PUBLIC_ADRC_AUTO_LIVE_REFRESH !== "false";
-
-/** One live NIH run per full page load (React Strict Mode safe). */
-let liveNihRunForPageLoad = false;
 
 const bundled = normalizeAdrcPublicationsGrantsFeed(
   bundledFeed as AdrcPublicationsGrantsFeed,
@@ -59,7 +49,6 @@ export function useAdrcPublicationsGrantsFeed() {
   const [message, setMessage] = useState<string | null>(null);
   const [progress, setProgress] = useState<NihSyncProgress | null>(null);
   const [lastCheckedAt, setLastCheckedAt] = useState<string | null>(null);
-  const [refreshMode, setRefreshMode] = useState<AdrcFeedRefreshMode>(null);
   const mounted = useRef(true);
   const refreshInFlight = useRef(false);
 
@@ -89,27 +78,19 @@ export function useAdrcPublicationsGrantsFeed() {
   const refresh = useCallback(
     async (opts?: RefreshOptions) => {
       const silent = opts?.silent ?? false;
-      const auto = !silent && (opts?.auto ?? false);
-      const manual = !silent && !auto && (opts?.manual ?? !opts?.silent);
-      const runLiveNih = manual || auto;
+      const manual = !silent && (opts?.manual ?? true);
+      const runLiveNih = manual && !silent;
 
-      if (silent) {
-        /* background server JSON only */
-      } else if (refreshInFlight.current) {
-        return;
-      }
+      if (!silent && refreshInFlight.current) return;
 
       if (runLiveNih) {
         refreshInFlight.current = true;
-        setRefreshMode(auto ? "auto" : "manual");
         setStatus("loading");
         setMessage(
-          auto
-            ? "Automatic NIH check — querying PubMed + RePORTER live (metrics and charts update when finished)…"
-            : "Manual refresh — querying PubMed + RePORTER live now; all metrics and charts will update when finished.",
+          "Querying PubMed + NIH RePORTER — metrics and charts update when finished.",
         );
         setProgress(null);
-        if (manual) void triggerAdrcPubsGrantsGithubSync();
+        void triggerAdrcPubsGrantsGithubSync();
       }
 
       let persisted: AdrcPublicationsGrantsFeed | null = null;
@@ -131,6 +112,8 @@ export function useAdrcPublicationsGrantsFeed() {
           });
         } else if (persisted) {
           live = persisted;
+        } else if (silent) {
+          return;
         } else {
           throw new Error("Could not load publications & grants feed.");
         }
@@ -140,35 +123,23 @@ export function useAdrcPublicationsGrantsFeed() {
 
         if (runLiveNih) {
           setProgress(null);
-          if (auto) {
+          if (changed) {
             setMessage(
-              changed
-                ? `Automatic NIH check complete — metrics, lists, and charts refreshed (${live.meta.totalPublicationsInFeed} publications · ${live.meta.totalGrantsInFeed} grants).`
-                : "Automatic NIH check complete — counts already match NIH live.",
-            );
-          } else if (changed) {
-            setMessage(
-              `Refresh complete — metrics, lists, and charts updated (${live.meta.totalPublicationsInFeed} publications · ${live.meta.totalGrantsInFeed} grants). ${live.meta.apis}`,
+              `Refresh complete — ${live.meta.totalPublicationsInFeed} publications · ${live.meta.totalGrantsInFeed} grants. ${live.meta.apis}`,
             );
           } else {
             setMessage(
-              "Refresh complete — NIH live matches what is on screen; metrics and charts re-checked.",
+              "Refresh complete — counts match NIH live; charts re-checked.",
             );
           }
         }
         setLastCheckedAt(new Date().toISOString());
-        setStatus("success");
+        if (runLiveNih) setStatus("success");
       } catch (err) {
         if (!mounted.current) return;
         if (
           runLiveNih &&
-          (await persistedFallback(
-            err,
-            commitFeed,
-            setMessage,
-            setProgress,
-            auto,
-          ))
+          (await persistedFallback(err, commitFeed, setMessage, setProgress))
         ) {
           setLastCheckedAt(new Date().toISOString());
           setStatus("success");
@@ -184,7 +155,6 @@ export function useAdrcPublicationsGrantsFeed() {
       } finally {
         if (runLiveNih) refreshInFlight.current = false;
         if (mounted.current && runLiveNih) {
-          setRefreshMode(null);
           setStatus((s) => (s === "loading" ? "idle" : s));
         }
       }
@@ -195,12 +165,7 @@ export function useAdrcPublicationsGrantsFeed() {
   const refreshFromButton = useCallback(() => refresh({ manual: true }), [refresh]);
 
   useEffect(() => {
-    void (async () => {
-      await refresh({ silent: true });
-      if (!AUTO_LIVE_ON_MOUNT || liveNihRunForPageLoad) return;
-      liveNihRunForPageLoad = true;
-      await refresh({ auto: true });
-    })();
+    void refresh({ silent: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once on mount
   }, []);
 
@@ -208,10 +173,8 @@ export function useAdrcPublicationsGrantsFeed() {
     feed,
     feedKey,
     refreshGeneration,
-    refresh,
     refreshFromButton,
     refreshStatus: status,
-    refreshMode,
     refreshMessage: message,
     refreshProgress: progress,
     lastCheckedAt,
@@ -224,18 +187,14 @@ async function persistedFallback(
   commitFeed: (live: AdrcPublicationsGrantsFeed, manual: boolean) => boolean,
   setMessage: (m: string | null) => void,
   setProgress: (p: NihSyncProgress | null) => void,
-  auto = false,
 ): Promise<boolean> {
   try {
     const r = await fetchLiveAdrcPublicationsGrantsFeed();
     const live = normalizeAdrcPublicationsGrantsFeed(r.feed);
     commitFeed(live, true);
     setProgress(null);
-    const prefix = auto
-      ? "Live NIH query unavailable on load;"
-      : "Live NIH query unavailable;";
     setMessage(
-      `${prefix} loaded latest server sync (${live.meta.lastSync.slice(0, 10)}). ${err instanceof Error ? err.message : ""}`.trim(),
+      `Live NIH unavailable; showing latest daily sync (${live.meta.lastSync.slice(0, 10)}). ${err instanceof Error ? err.message : ""}`.trim(),
     );
     return true;
   } catch {
