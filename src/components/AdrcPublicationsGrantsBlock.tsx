@@ -175,7 +175,7 @@ function FeedCountCard({
 }
 
 export default function AdrcPublicationsGrantsBlock() {
-  const { feed, refresh, refreshStatus, refreshMessage } =
+  const { feed, feedKey, refreshGeneration, refresh, refreshStatus, refreshMessage } =
     useAdrcPublicationsGrantsFeed();
   const { meta, publications, grants } = feed;
   const pubsThisMonth = publications.filter((p) => p.isNewThisMonth);
@@ -191,11 +191,13 @@ export default function AdrcPublicationsGrantsBlock() {
 
   const keywordIndex = useMemo(
     () => topPublicationKeywordsIndexed(pubRows, TOP_KEYWORD_N),
-    [pubRows],
+    [pubRows, feedKey],
   );
 
+  const chartRemountKey = `${feedKey}-gen${refreshGeneration}`;
+
   return (
-    <section className="space-y-8">
+    <section className="space-y-8" aria-busy={refreshStatus === "loading"}>
       <div className="text-center">
         <h2 className="font-display text-3xl md:text-4xl font-semibold text-cpbh-navy">
           <span className="block">ADRC publications &amp; grants</span>
@@ -256,7 +258,12 @@ export default function AdrcPublicationsGrantsBlock() {
             {refreshMessage}
           </p>
         ) : null}
-        <div className="mt-5 flex flex-wrap justify-center gap-3">
+        <div
+          className={`mt-5 flex flex-wrap justify-center gap-3 transition-opacity ${
+            refreshStatus === "loading" ? "opacity-70" : "opacity-100"
+          }`}
+          key={`metrics-${chartRemountKey}`}
+        >
           <FeedCountCard
             label="Publications"
             total={meta.totalPublicationsInFeed}
@@ -321,6 +328,8 @@ export default function AdrcPublicationsGrantsBlock() {
       </div>
 
       <KeywordScholarsAndPapersHistogram
+        key={`kw-dual-${chartRemountKey}`}
+        chartKey={chartRemountKey}
         data={keywordIndex}
         rosterCount={meta.rosterCount}
         publicationCount={pubRows.length}
@@ -329,6 +338,8 @@ export default function AdrcPublicationsGrantsBlock() {
       />
 
       <ScholarsPerTopicByKeyword
+        key={`kw-scholars-${chartRemountKey}`}
+        chartKey={chartRemountKey}
         data={keywordIndex}
         rosterCount={meta.rosterCount}
         publicationCount={pubRows.length}
@@ -522,6 +533,7 @@ type KeywordChartProps = {
   publicationCount: number;
   filtered: boolean;
   reportingMonthLabel: string;
+  chartKey?: string;
 };
 
 function keywordChartLayout(data: KeywordIndexRow[]) {
@@ -549,6 +561,7 @@ function KeywordScholarsAndPapersHistogram({
   publicationCount,
   filtered,
   reportingMonthLabel,
+  chartKey = "default",
 }: KeywordChartProps) {
   const { chartHeight, yAxisWidth } = keywordChartLayout(data);
 
@@ -572,6 +585,7 @@ function KeywordScholarsAndPapersHistogram({
         <div className="px-2 py-3" style={{ height: chartHeight }}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
+              key={chartKey}
               data={data}
               layout="vertical"
               margin={{ top: 8, right: 32, left: 4, bottom: 4 }}
@@ -690,6 +704,7 @@ function ScholarsPerTopicByKeyword({
   publicationCount,
   filtered,
   reportingMonthLabel,
+  chartKey = "default",
 }: KeywordChartProps) {
   const { chartHeight, yAxisWidth } = keywordChartLayout(data);
   const top = data[0];
@@ -727,6 +742,7 @@ function ScholarsPerTopicByKeyword({
         <div className="px-2 py-3" style={{ height: chartHeight }}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
+              key={chartKey}
               data={data}
               layout="vertical"
               margin={{ top: 8, right: 36, left: 4, bottom: 4 }}

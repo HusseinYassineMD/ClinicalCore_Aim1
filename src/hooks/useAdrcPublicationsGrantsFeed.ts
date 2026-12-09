@@ -7,13 +7,21 @@ import {
   compareFeedSync,
   fetchLiveAdrcPublicationsGrantsFeed,
 } from "@/lib/fetchLiveAdrcPublicationsGrantsFeed";
+import {
+  feedContentKey,
+  normalizeAdrcPublicationsGrantsFeed,
+} from "@/lib/normalizeAdrcPublicationsGrantsFeed";
 
 type RefreshStatus = "idle" | "loading" | "success" | "error";
 
-const bundled = bundledFeed as AdrcPublicationsGrantsFeed;
+const bundled = normalizeAdrcPublicationsGrantsFeed(
+  bundledFeed as AdrcPublicationsGrantsFeed,
+);
 
 export function useAdrcPublicationsGrantsFeed() {
   const [feed, setFeed] = useState<AdrcPublicationsGrantsFeed>(bundled);
+  const [feedKey, setFeedKey] = useState(() => feedContentKey(bundled));
+  const [refreshGeneration, setRefreshGeneration] = useState(0);
   const [status, setStatus] = useState<RefreshStatus>("idle");
   const [message, setMessage] = useState<string | null>(null);
   const [lastCheckedAt, setLastCheckedAt] = useState<string | null>(null);
@@ -32,23 +40,36 @@ export function useAdrcPublicationsGrantsFeed() {
       setMessage(null);
     }
     try {
-      const { feed: live, sourceUrl } = await fetchLiveAdrcPublicationsGrantsFeed();
+      const { feed: raw, sourceUrl } = await fetchLiveAdrcPublicationsGrantsFeed();
+      const live = normalizeAdrcPublicationsGrantsFeed(raw);
       if (!mounted.current) return;
-      let adopted = false;
+
+      let changed = false;
       setFeed((prev) => {
-        if (compareFeedSync(live.meta.lastSync, prev.meta.lastSync) > 0) {
-          adopted = true;
+        const manual = !opts?.silent;
+        const newer = compareFeedSync(live.meta.lastSync, prev.meta.lastSync) > 0;
+        const diff = feedContentKey(live) !== feedContentKey(prev);
+        if (manual || newer || diff) {
+          changed = true;
           return live;
         }
         return prev;
       });
+
+      if (changed || !opts?.silent) {
+        setFeedKey(feedContentKey(live));
+        setRefreshGeneration((n) => n + 1);
+      }
+
       if (!opts?.silent) {
-        if (adopted) {
+        if (changed) {
           setMessage(
-            `Updated from NIH sync (${live.meta.lastSync.slice(0, 10)}) via ${sourceUrl}.`,
+            `Feed updated — publications, grants, and charts now match NIH sync (${live.meta.lastSync.slice(0, 10)}) from ${sourceUrl}.`,
           );
         } else {
-          setMessage(`Already on the latest NIH sync (${live.meta.lastSync.slice(0, 10)}).`);
+          setMessage(
+            `Already on the latest NIH sync (${live.meta.lastSync.slice(0, 10)}); metrics and charts are up to date.`,
+          );
         }
       }
       setLastCheckedAt(new Date().toISOString());
@@ -75,6 +96,8 @@ export function useAdrcPublicationsGrantsFeed() {
 
   return {
     feed,
+    feedKey,
+    refreshGeneration,
     refresh,
     refreshStatus: status,
     refreshMessage: message,
