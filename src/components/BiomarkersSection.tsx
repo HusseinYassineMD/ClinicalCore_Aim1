@@ -12,6 +12,7 @@ import MetricCard from "./MetricCard";
 import BiofluidCollectionBlock from "./BiofluidCollectionBlock";
 import BiomarkerCoreSampleProcessingBlock from "./BiomarkerCoreSampleProcessingBlock";
 import BiomarkerRenewalStickyNote from "./BiomarkerRenewalStickyNote";
+import ClinicalBloodDrawWorkflowBlock from "./ClinicalBloodDrawWorkflowBlock";
 import DataStatusStickyNote from "./DataStatusStickyNote";
 import SectionScopeBracket from "@/components/SectionScopeBracket";
 import StickyNoteRail, { SectionWithNotes } from "./StickyNoteRail";
@@ -89,6 +90,7 @@ export default function BiomarkersSection({
         }
       >
         <div className="space-y-6">
+          <ClinicalBloodDrawWorkflowBlock />
           <div
             data-deck-slide="biomarkers-biofluid-collection"
             data-deck-caption="Biomarkers · biofluid collection"
