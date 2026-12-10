@@ -13,6 +13,7 @@ import BiofluidCollectionBlock from "./BiofluidCollectionBlock";
 import BiomarkerCoreSampleProcessingBlock from "./BiomarkerCoreSampleProcessingBlock";
 import BiomarkerRenewalStickyNote from "./BiomarkerRenewalStickyNote";
 import AdrcDataBatchingNotesBlock from "./AdrcDataBatchingNotesBlock";
+import AdrcJanuaryBoardTrackingBlock from "./AdrcJanuaryBoardTrackingBlock";
 import ClinicalBloodDrawWorkflowBlock from "./ClinicalBloodDrawWorkflowBlock";
 import DataStatusStickyNote from "./DataStatusStickyNote";
 import SectionScopeBracket from "@/components/SectionScopeBracket";
@@ -91,6 +92,7 @@ export default function BiomarkersSection({
         }
       >
         <div className="space-y-6">
+          <AdrcJanuaryBoardTrackingBlock />
           <ClinicalBloodDrawWorkflowBlock />
           <AdrcDataBatchingNotesBlock />
           <div
