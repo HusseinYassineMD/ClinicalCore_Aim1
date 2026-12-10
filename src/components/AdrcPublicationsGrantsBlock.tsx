@@ -1,8 +1,15 @@
 "use client";
 
+import AdrcReportingWindowControls, {
+  useAdrcReportingWindow,
+} from "@/components/AdrcReportingWindowControls";
 import { useMemo, useState } from "react";
 import SectionScopeBracket from "@/components/SectionScopeBracket";
 import { useAdrcPublicationsGrantsFeed } from "@/hooks/useAdrcPublicationsGrantsFeed";
+import {
+  grantInReportingWindow,
+  publicationInReportingWindow,
+} from "@/lib/adrcReportingWindow";
 import type {
   AdrcGrant,
   AdrcPublication,
@@ -111,7 +118,7 @@ function NewBadge({ show }: { show: boolean }) {
   if (!show) return null;
   return (
     <span className="ml-2 inline-flex rounded-full bg-cpbh-teal/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-cpbh-teal">
-      New this month
+      In date range
     </span>
   );
 }
@@ -185,16 +192,29 @@ export default function AdrcPublicationsGrantsBlock() {
     refreshProgress,
   } = useAdrcPublicationsGrantsFeed();
   const { meta, publications, grants } = feed;
-  const pubsThisMonth = publications.filter((p) => p.isNewThisMonth);
-  const grantsThisMonth = grants.filter((g) => g.isNewThisMonth);
+  const reporting = useAdrcReportingWindow(meta);
+  const { reportingWindow, rangeLabel } = reporting;
+
+  const pubsInRange = useMemo(
+    () =>
+      publications.filter((p) =>
+        publicationInReportingWindow(p, reportingWindow),
+      ),
+    [publications, reportingWindow],
+  );
+  const grantsInRange = useMemo(
+    () =>
+      grants.filter((g) => grantInReportingWindow(g, reportingWindow)),
+    [grants, reportingWindow],
+  );
 
   const [pubListMode, setPubListMode] = useState<PubListMode>("all");
   const [grantListMode, setGrantListMode] = useState<GrantListMode>("all");
 
   const pubRows =
-    pubListMode === "newMonth" ? pubsThisMonth : publications;
+    pubListMode === "newMonth" ? pubsInRange : publications;
   const grantRows =
-    grantListMode === "newMonth" ? grantsThisMonth : grants;
+    grantListMode === "newMonth" ? grantsInRange : grants;
 
   const keywordIndex = useMemo(
     () => topPublicationKeywordsIndexed(pubRows, TOP_KEYWORD_N),
@@ -216,16 +236,25 @@ export default function AdrcPublicationsGrantsBlock() {
         <p className="text-cpbh-navy/60 text-sm mt-1 max-w-3xl mx-auto leading-relaxed">
           Daily NIH check (PubMed + NIH RePORTER v2) for all{" "}
           <strong>{meta.rosterCount}</strong> ADRC payroll names. Lists below are
-          RPPR keyword–filtered. Reporting month{" "}
-          <strong className="font-medium text-cpbh-navy/80">
-            {meta.reportingMonthLabel}
-          </strong>
-          . Last NIH sync {formatScopeDate(meta.lastSync.slice(0, 10))}
+          RPPR keyword–filtered. Last NIH sync {formatScopeDate(meta.lastSync.slice(0, 10))}
           {meta.lastSync.length > 10
             ? ` · ${meta.lastSync.slice(11, 16)} UTC`
             : null}
           .
         </p>
+        <AdrcReportingWindowControls
+          rangeLabel={reporting.rangeLabel}
+          preset={reporting.preset}
+          draftStart={reporting.draftStart}
+          draftEnd={reporting.draftEnd}
+          setDraftStart={reporting.setDraftStart}
+          setDraftEnd={reporting.setDraftEnd}
+          onPresetChange={reporting.onPresetChange}
+          onApplyCustom={reporting.onApplyCustom}
+          resetToFeedDefault={reporting.resetToFeedDefault}
+          isFeedDefault={reporting.isFeedDefault}
+          feedDefault={reporting.feedDefault}
+        />
         <div className="mt-4 flex flex-col items-center gap-3">
           <div className="flex flex-wrap items-center justify-center gap-2">
             <button
@@ -300,11 +329,11 @@ export default function AdrcPublicationsGrantsBlock() {
           <FeedCountCard
             label="Publications"
             total={meta.totalPublicationsInFeed}
-            newThisMonth={meta.newPublicationsThisMonth}
+            newThisMonth={pubsInRange.length}
             totalCaption="In keyword-filtered feed"
-            newCaption={`New · ${meta.reportingMonthLabel}`}
+            newCaption={`In range · ${rangeLabel}`}
             newFilterActive={pubListMode === "newMonth"}
-            newFilterDisabled={meta.newPublicationsThisMonth === 0}
+            newFilterDisabled={pubsInRange.length === 0}
             onToggleNewFilter={() =>
               setPubListMode((mode) =>
                 mode === "newMonth" ? "all" : "newMonth",
@@ -314,11 +343,11 @@ export default function AdrcPublicationsGrantsBlock() {
           <FeedCountCard
             label="NIH grants"
             total={meta.totalGrantsInFeed}
-            newThisMonth={meta.newGrantsThisMonth}
+            newThisMonth={grantsInRange.length}
             totalCaption="USC-affiliated PI matches"
-            newCaption={`New · ${meta.reportingMonthLabel}`}
+            newCaption={`In range · ${rangeLabel}`}
             newFilterActive={grantListMode === "newMonth"}
-            newFilterDisabled={meta.newGrantsThisMonth === 0}
+            newFilterDisabled={grantsInRange.length === 0}
             onToggleNewFilter={() =>
               setGrantListMode((mode) =>
                 mode === "newMonth" ? "all" : "newMonth",
@@ -343,18 +372,20 @@ export default function AdrcPublicationsGrantsBlock() {
         <ArticlesTable
           title="Publications (keyword-filtered)"
           mode={pubListMode}
-          reportingMonthLabel={meta.reportingMonthLabel}
+          rangeLabel={rangeLabel}
           allCount={publications.length}
-          newCount={pubsThisMonth.length}
+          newCount={pubsInRange.length}
+          inRangePubs={pubsInRange}
           onShowAll={() => setPubListMode("all")}
           rows={pubRows}
         />
         <GrantsTable
           title="NIH grants (USC-affiliated PI search)"
           mode={grantListMode}
-          reportingMonthLabel={meta.reportingMonthLabel}
+          rangeLabel={rangeLabel}
           allCount={grants.length}
-          newCount={grantsThisMonth.length}
+          newCount={grantsInRange.length}
+          inRangeGrants={grantsInRange}
           onShowAll={() => setGrantListMode("all")}
           rows={grantRows}
         />
@@ -367,7 +398,7 @@ export default function AdrcPublicationsGrantsBlock() {
         rosterCount={meta.rosterCount}
         publicationCount={pubRows.length}
         filtered={pubListMode === "newMonth"}
-        reportingMonthLabel={meta.reportingMonthLabel}
+        rangeLabel={rangeLabel}
       />
 
       <ScholarsPerTopicByKeyword
@@ -377,7 +408,7 @@ export default function AdrcPublicationsGrantsBlock() {
         rosterCount={meta.rosterCount}
         publicationCount={pubRows.length}
         filtered={pubListMode === "newMonth"}
-        reportingMonthLabel={meta.reportingMonthLabel}
+        rangeLabel={rangeLabel}
       />
     </section>
   );
@@ -386,24 +417,30 @@ export default function AdrcPublicationsGrantsBlock() {
 function ArticlesTable({
   title,
   mode,
-  reportingMonthLabel,
+  rangeLabel,
   allCount,
   newCount,
+  inRangePubs,
   onShowAll,
   rows,
 }: {
   title: string;
   mode: PubListMode;
-  reportingMonthLabel: string;
+  rangeLabel: string;
   allCount: number;
   newCount: number;
+  inRangePubs: Publication[];
   onShowAll: () => void;
   rows: Publication[];
 }) {
+  const inRangePmids = useMemo(
+    () => new Set(inRangePubs.map((p) => p.pmid)),
+    [inRangePubs],
+  );
   const filtered = mode === "newMonth";
   const subtitle = filtered
-    ? `Showing ${rows.length} new for ${reportingMonthLabel} only`
-    : `Showing all ${allCount} in feed · ${newCount} new for ${reportingMonthLabel}`;
+    ? `Showing ${rows.length} in range for ${rangeLabel} only`
+    : `Showing all ${allCount} in feed · ${newCount} in range for ${rangeLabel}`;
 
   return (
     <div className="dashboard-card overflow-hidden !p-0">
@@ -434,7 +471,7 @@ function ArticlesTable({
         {rows.length === 0 ? (
           <p className="px-4 py-6 text-sm text-cpbh-navy/55 text-center">
             {filtered
-              ? `No new publications flagged for ${reportingMonthLabel}.`
+              ? `No publications with PubMed date in ${rangeLabel}.`
               : `No publications in this feed yet. Run npm run sync:adrc-pubs-grants or wait for the monthly job.`}
           </p>
         ) : (
@@ -449,7 +486,7 @@ function ArticlesTable({
                 >
                   {row.title}
                 </a>
-                <NewBadge show={Boolean(row.isNewThisMonth)} />
+                <NewBadge show={inRangePmids.has(row.pmid)} />
                 <p className="text-xs text-cpbh-navy/55 mt-1">
                   {row.journal} · {row.pubDate} · {rosterPersonLabel(row)}
                 </p>
@@ -470,24 +507,33 @@ function ArticlesTable({
 function GrantsTable({
   title,
   mode,
-  reportingMonthLabel,
+  rangeLabel,
   allCount,
   newCount,
+  inRangeGrants,
   onShowAll,
   rows,
 }: {
   title: string;
   mode: GrantListMode;
-  reportingMonthLabel: string;
+  rangeLabel: string;
   allCount: number;
   newCount: number;
+  inRangeGrants: Grant[];
   onShowAll: () => void;
   rows: Grant[];
 }) {
+  const inRangeApplIds = useMemo(
+    () =>
+      new Set(
+        inRangeGrants.map((g) => String(g.applId ?? `${g.projectNum}-${g.personId}`)),
+      ),
+    [inRangeGrants],
+  );
   const filtered = mode === "newMonth";
   const subtitle = filtered
-    ? `Showing ${rows.length} with start date in ${reportingMonthLabel} only`
-    : `Showing all ${allCount} in feed · ${newCount} new for ${reportingMonthLabel}`;
+    ? `Showing ${rows.length} with start date in ${rangeLabel} only`
+    : `Showing all ${allCount} in feed · ${newCount} in range for ${rangeLabel}`;
 
   return (
     <div className="dashboard-card overflow-hidden !p-0">
@@ -518,7 +564,7 @@ function GrantsTable({
         {rows.length === 0 ? (
           <p className="px-4 py-6 text-sm text-cpbh-navy/55 text-center">
             {filtered
-              ? `No new grants flagged for ${reportingMonthLabel}.`
+              ? `No grants with start date in ${rangeLabel}.`
               : "No grants in this feed yet."}
           </p>
         ) : (
@@ -537,7 +583,11 @@ function GrantsTable({
                 ) : (
                   <span className="font-medium text-cpbh-navy">{row.title}</span>
                 )}
-                <NewBadge show={Boolean(row.isNewThisMonth)} />
+                <NewBadge
+                  show={inRangeApplIds.has(
+                    String(row.applId ?? `${row.projectNum}-${row.personId}`),
+                  )}
+                />
                 <p className="text-xs text-cpbh-navy/55 mt-1">
                   {row.projectNum} · {row.activityCode} · start {row.projectStartDate} ·
                   matched {row.personName}
@@ -565,7 +615,7 @@ type KeywordChartProps = {
   rosterCount: number;
   publicationCount: number;
   filtered: boolean;
-  reportingMonthLabel: string;
+  rangeLabel: string;
   chartKey?: string;
 };
 
@@ -580,11 +630,11 @@ function keywordChartLayout(data: KeywordIndexRow[]) {
 
 function feedScopeLabel(
   filtered: boolean,
-  reportingMonthLabel: string,
+  rangeLabel: string,
   publicationCount: number,
 ) {
   return filtered
-    ? `new publications (${reportingMonthLabel})`
+    ? `publications in ${rangeLabel}`
     : `the current publication feed (n=${publicationCount} unique papers)`;
 }
 
@@ -593,7 +643,7 @@ function KeywordScholarsAndPapersHistogram({
   rosterCount,
   publicationCount,
   filtered,
-  reportingMonthLabel,
+  rangeLabel,
   chartKey = "default",
 }: KeywordChartProps) {
   const { chartHeight, yAxisWidth } = keywordChartLayout(data);
@@ -607,7 +657,7 @@ function KeywordScholarsAndPapersHistogram({
         <p className="text-xs text-cpbh-navy/55 mt-0.5 leading-relaxed">
           For each RPPR theme: <strong>teal</strong> = different roster scholars,{" "}
           <strong>purple</strong> = unique keyword-matched papers — from{" "}
-          {feedScopeLabel(filtered, reportingMonthLabel, publicationCount)}.
+          {feedScopeLabel(filtered, rangeLabel, publicationCount)}.
         </p>
       </div>
       {data.length === 0 ? (
@@ -736,7 +786,7 @@ function ScholarsPerTopicByKeyword({
   rosterCount,
   publicationCount,
   filtered,
-  reportingMonthLabel,
+  rangeLabel,
   chartKey = "default",
 }: KeywordChartProps) {
   const { chartHeight, yAxisWidth } = keywordChartLayout(data);
@@ -756,7 +806,7 @@ function ScholarsPerTopicByKeyword({
           Alternate view: how many <strong>different ADRC roster scholars</strong>{" "}
           (of {rosterCount}) have keyword-matched publications per theme. Sorted by{" "}
           <strong>highest scholar count</strong> first — from{" "}
-          {feedScopeLabel(filtered, reportingMonthLabel, publicationCount)}.
+          {feedScopeLabel(filtered, rangeLabel, publicationCount)}.
         </p>
         {top ? (
           <p className="mt-2 text-sm text-cpbh-navy/75">
