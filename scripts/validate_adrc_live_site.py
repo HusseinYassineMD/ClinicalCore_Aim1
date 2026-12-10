@@ -11,7 +11,7 @@ import urllib.request
 
 ORIGIN = "https://husseinyassinemd.github.io"
 BASE = f"{ORIGIN}/ClinicalCore_Aim1"
-EXPECTED_STAMP = "adrc-pubs-grants-reporting-date-range-v8"
+EXPECTED_STAMP = "adrc-pubs-grants-date-apply-refreshes-v9"
 FEED_PATH = f"{BASE}/data/adrcPublicationsGrants.json"
 ROSTER_PATH = f"{BASE}/data/adrcPayrollRoster.json"
 KW_PATH = f"{BASE}/data/adrcPublicationKeywords.json"
@@ -53,7 +53,7 @@ def main() -> int:
             chunk_url = f"{ORIGIN}/{chunk_m.group(0)}"
             _, js = fetch(chunk_url)
             has_daily = "once daily" in js or "08:00 UTC" in js
-            has_range = "Reporting date range" in js
+            has_range = "Update dates" in js and "refresh" in js
             has_manual = "Refresh live feed" in js
             if not (has_daily and has_manual and has_range):
                 warnings.append("Daily sync, refresh button, or date range UI missing in bundle")

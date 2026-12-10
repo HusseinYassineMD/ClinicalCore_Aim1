@@ -3,7 +3,7 @@
 import AdrcReportingWindowControls, {
   useAdrcReportingWindow,
 } from "@/components/AdrcReportingWindowControls";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import SectionScopeBracket from "@/components/SectionScopeBracket";
 import { useAdrcPublicationsGrantsFeed } from "@/hooks/useAdrcPublicationsGrantsFeed";
 import {
@@ -222,6 +222,9 @@ export default function AdrcPublicationsGrantsBlock() {
   );
 
   const chartRemountKey = `${feedKey}-gen${refreshGeneration}`;
+  const onRangeCommitted = useCallback(() => {
+    void refreshFromButton();
+  }, [refreshFromButton]);
 
   return (
     <section className="space-y-8" aria-busy={refreshStatus === "loading"}>
@@ -254,6 +257,8 @@ export default function AdrcPublicationsGrantsBlock() {
           resetToFeedDefault={reporting.resetToFeedDefault}
           isFeedDefault={reporting.isFeedDefault}
           feedDefault={reporting.feedDefault}
+          onRangeCommitted={onRangeCommitted}
+          refreshBusy={refreshStatus === "loading"}
         />
         <div className="mt-4 flex flex-col items-center gap-3">
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -279,10 +284,10 @@ export default function AdrcPublicationsGrantsBlock() {
                 : "Refresh live feed"}
             </button>
             <span className="text-[11px] text-cpbh-navy/50 max-w-md text-center leading-snug">
-              Data updates automatically once daily (08:00 UTC). Open the dashboard
-              with no wait — click{" "}
-              <strong className="font-medium text-cpbh-navy/65">Refresh live feed</strong>{" "}
-              only when you want a live NIH check (~30–45 sec).
+              Daily auto-sync at 08:00 UTC. Use{" "}
+              <strong className="font-medium text-cpbh-navy/65">Update dates &amp; refresh</strong>{" "}
+              above for dates + NIH reload in one step—or this button to refresh
+              again with the same dates (~30–45 sec).
             </span>
           </div>
           {refreshStatus === "loading" ? (
