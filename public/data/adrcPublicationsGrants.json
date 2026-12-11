@@ -1,10 +1,10 @@
 {
   "meta": {
-    "lastSync": "2026-12-09T19:56:43Z",
+    "lastSync": "2026-12-11T01:00:50Z",
     "reportingMonth": "2026-11",
     "reportingMonthLabel": "November 2026",
     "windowStart": "2026-11-01",
-    "windowEnd": "2026-12-09",
+    "windowEnd": "2026-12-11",
     "rosterSource": "data/reference/adrc/adrcPayrollRoster.json",
     "keywordsSource": "data/reference/adrc/adrcPublicationKeywords.json",
     "rosterCount": 31,
@@ -5079,7 +5079,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136708/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "nation-daniel",
@@ -5093,47 +5093,6 @@
       "personName": "Daniel Nation, PhD",
       "adrcCores": [
         "Data Core"
-      ]
-    },
-    {
-      "pmid": "43137029",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Keller SA",
-        "George G",
-        "Abner E",
-        "Apostolova L",
-        "Bakulski KM",
-        "Beach TG",
-        "Bendlin BB",
-        "Brewer JB",
-        "Buckingham WR",
-        "Carri\u00f3n CI",
-        "Chodosh J",
-        "Craft S"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43137029/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
-      "rosterMatches": [
-        {
-          "personId": "rissman-robert",
-          "personName": "Robert Rissman, PhD",
-          "adrcCores": [
-            "Biomarker Core"
-          ]
-        }
-      ],
-      "personId": "rissman-robert",
-      "personName": "Robert Rissman, PhD",
-      "adrcCores": [
-        "Biomarker Core"
       ]
     },
     {
@@ -5161,7 +5120,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136358/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "rissman-robert",
@@ -5195,7 +5154,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136470/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "rissman-robert",
@@ -5243,7 +5202,48 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136875/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
+      "rosterMatches": [
+        {
+          "personId": "rissman-robert",
+          "personName": "Robert Rissman, PhD",
+          "adrcCores": [
+            "Biomarker Core"
+          ]
+        }
+      ],
+      "personId": "rissman-robert",
+      "personName": "Robert Rissman, PhD",
+      "adrcCores": [
+        "Biomarker Core"
+      ]
+    },
+    {
+      "pmid": "43137029",
+      "title": "Abstract Supplement: Basic Science and Pathogenesis",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Keller SA",
+        "George G",
+        "Abner E",
+        "Apostolova L",
+        "Bakulski KM",
+        "Beach TG",
+        "Bendlin BB",
+        "Brewer JB",
+        "Buckingham WR",
+        "Carri\u00f3n CI",
+        "Chodosh J",
+        "Craft S"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43137029/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "rissman-robert",
@@ -5277,7 +5277,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136793/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "rissman-robert",
@@ -5318,7 +5318,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43137001/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "toga-arthur",
@@ -5361,7 +5361,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43137575/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "toga-arthur",
@@ -5401,7 +5401,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136993/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "toga-arthur",
@@ -5444,7 +5444,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43137281/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "toga-arthur",
@@ -5460,6 +5460,39 @@
       "adrcCores": [
         "Data Core",
         "Imaging Core"
+      ]
+    },
+    {
+      "pmid": "43136771",
+      "title": "Abstract Supplement: Basic Science and Pathogenesis",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Pachicano M",
+        "Hurtado A",
+        "Mehta S",
+        "Bienkowski M"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136771/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": false,
+      "rosterMatches": [
+        {
+          "personId": "bienkowski-michael",
+          "personName": "Michael Bienkowski, PhD",
+          "adrcCores": [
+            "Neuropathology Core"
+          ]
+        }
+      ],
+      "personId": "bienkowski-michael",
+      "personName": "Michael Bienkowski, PhD",
+      "adrcCores": [
+        "Neuropathology Core"
       ]
     },
     {
@@ -5481,40 +5514,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136331/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
-      "rosterMatches": [
-        {
-          "personId": "bienkowski-michael",
-          "personName": "Michael Bienkowski, PhD",
-          "adrcCores": [
-            "Neuropathology Core"
-          ]
-        }
-      ],
-      "personId": "bienkowski-michael",
-      "personName": "Michael Bienkowski, PhD",
-      "adrcCores": [
-        "Neuropathology Core"
-      ]
-    },
-    {
-      "pmid": "43136771",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Pachicano M",
-        "Hurtado A",
-        "Mehta S",
-        "Bienkowski M"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136771/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "bienkowski-michael",
@@ -5549,7 +5549,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136702/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "bienkowski-michael",
@@ -5588,7 +5588,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136573/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "sheikh-bahaei-nasim",
@@ -8768,7 +8768,7 @@
         }
       ],
       "isNewThisMonth": false,
-      "firstSeenOnDashboard": true
+      "firstSeenOnDashboard": false
     },
     {
       "applId": 11238006,
@@ -11125,17 +11125,17 @@
       "firstSeenOnDashboard": false
     },
     {
-      "applId": 11012144,
-      "projectNum": "7R01AG064228-06",
+      "applId": 10617818,
+      "projectNum": "5R01AG064228-05",
       "title": "Endothelial progenitor cells and neurovascular injury in the aging brain",
       "piName": "Daniel A Nation",
       "activityCode": "R01",
-      "organization": "UNIVERSITY OF SOUTHERN CALIFORNIA",
+      "organization": "UNIVERSITY OF CALIFORNIA-IRVINE",
       "projectStartDate": "2019-09-01T00:00:00",
-      "projectEndDate": "2025-08-31T00:00:00",
-      "awardAmount": 633126,
+      "projectEndDate": "2023-08-01T00:00:00",
+      "awardAmount": 1,
       "agencyCode": "NIH",
-      "url": "https://reporter.nih.gov/project-details/11012144",
+      "url": "https://reporter.nih.gov/project-details/10617818",
       "personId": "nation-daniel",
       "personName": "Daniel Nation, PhD",
       "adrcCores": [
@@ -11154,17 +11154,17 @@
       "firstSeenOnDashboard": false
     },
     {
-      "applId": 10617818,
-      "projectNum": "5R01AG064228-05",
+      "applId": 11012144,
+      "projectNum": "7R01AG064228-06",
       "title": "Endothelial progenitor cells and neurovascular injury in the aging brain",
       "piName": "Daniel A Nation",
       "activityCode": "R01",
-      "organization": "UNIVERSITY OF CALIFORNIA-IRVINE",
+      "organization": "UNIVERSITY OF SOUTHERN CALIFORNIA",
       "projectStartDate": "2019-09-01T00:00:00",
-      "projectEndDate": "2023-08-01T00:00:00",
-      "awardAmount": 1,
+      "projectEndDate": "2025-08-31T00:00:00",
+      "awardAmount": 633126,
       "agencyCode": "NIH",
-      "url": "https://reporter.nih.gov/project-details/10617818",
+      "url": "https://reporter.nih.gov/project-details/11012144",
       "personId": "nation-daniel",
       "personName": "Daniel Nation, PhD",
       "adrcCores": [
@@ -12979,7 +12979,7 @@
         }
       ],
       "isNewThisMonth": false,
-      "firstSeenOnDashboard": true
+      "firstSeenOnDashboard": false
     },
     {
       "applId": 11046633,
