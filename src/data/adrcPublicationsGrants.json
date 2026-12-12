@@ -1,10 +1,10 @@
 {
   "meta": {
-    "lastSync": "2026-12-11T01:00:50Z",
+    "lastSync": "2026-12-12T01:05:07Z",
     "reportingMonth": "2026-11",
     "reportingMonthLabel": "November 2026",
     "windowStart": "2026-11-01",
-    "windowEnd": "2026-12-11",
+    "windowEnd": "2026-12-12",
     "rosterSource": "data/reference/adrc/adrcPayrollRoster.json",
     "keywordsSource": "data/reference/adrc/adrcPublicationKeywords.json",
     "rosterCount": 31,
@@ -5137,6 +5137,40 @@
       ]
     },
     {
+      "pmid": "43136793",
+      "title": "Abstract Supplement: Basic Science and Pathogenesis",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Lee AR",
+        "George G",
+        "Keller SA",
+        "Rissman RA",
+        "Kind A"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136793/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": false,
+      "rosterMatches": [
+        {
+          "personId": "rissman-robert",
+          "personName": "Robert Rissman, PhD",
+          "adrcCores": [
+            "Biomarker Core"
+          ]
+        }
+      ],
+      "personId": "rissman-robert",
+      "personName": "Robert Rissman, PhD",
+      "adrcCores": [
+        "Biomarker Core"
+      ]
+    },
+    {
       "pmid": "43136470",
       "title": "Abstract Supplement: Basic Science and Pathogenesis",
       "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
@@ -5260,37 +5294,43 @@
       ]
     },
     {
-      "pmid": "43136793",
+      "pmid": "43136993",
       "title": "Abstract Supplement: Basic Science and Pathogenesis",
       "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
       "pubDate": "2026 Dec",
       "authors": [
-        "Lee AR",
-        "George G",
-        "Keller SA",
-        "Rissman RA",
-        "Kind A"
+        "Tsokolas ZE",
+        "Tsiknia AA",
+        "Petersen M",
+        "Toga AW",
+        "O'Bryant S",
+        "Yaffe K",
+        "King K",
+        "Borzage M",
+        "Braskie MN"
       ],
       "matchedKeywords": [
         "alzheimer",
         "dementia"
       ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136793/",
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136993/",
       "isNewThisMonth": true,
       "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
-          "personId": "rissman-robert",
-          "personName": "Robert Rissman, PhD",
+          "personId": "toga-arthur",
+          "personName": "Arthur W. Toga, PhD",
           "adrcCores": [
-            "Biomarker Core"
+            "Data Core",
+            "Imaging Core"
           ]
         }
       ],
-      "personId": "rissman-robert",
-      "personName": "Robert Rissman, PhD",
+      "personId": "toga-arthur",
+      "personName": "Arthur W. Toga, PhD",
       "adrcCores": [
-        "Biomarker Core"
+        "Data Core",
+        "Imaging Core"
       ]
     },
     {
@@ -5317,89 +5357,6 @@
         "dementia"
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43137001/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "toga-arthur",
-          "personName": "Arthur W. Toga, PhD",
-          "adrcCores": [
-            "Data Core",
-            "Imaging Core"
-          ]
-        }
-      ],
-      "personId": "toga-arthur",
-      "personName": "Arthur W. Toga, PhD",
-      "adrcCores": [
-        "Data Core",
-        "Imaging Core"
-      ]
-    },
-    {
-      "pmid": "43137575",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Turner S",
-        "Durant A",
-        "Sathe A",
-        "Dumitrescu L",
-        "Archer DB",
-        "Risacher S",
-        "Erus G",
-        "Davatzikos C",
-        "Habes M",
-        "Tosun D",
-        "Thompson PM",
-        "Mormino EC"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43137575/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "toga-arthur",
-          "personName": "Arthur W. Toga, PhD",
-          "adrcCores": [
-            "Data Core",
-            "Imaging Core"
-          ]
-        }
-      ],
-      "personId": "toga-arthur",
-      "personName": "Arthur W. Toga, PhD",
-      "adrcCores": [
-        "Data Core",
-        "Imaging Core"
-      ]
-    },
-    {
-      "pmid": "43136993",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Tsokolas ZE",
-        "Tsiknia AA",
-        "Petersen M",
-        "Toga AW",
-        "O'Bryant S",
-        "Yaffe K",
-        "King K",
-        "Borzage M",
-        "Braskie MN"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136993/",
       "isNewThisMonth": true,
       "firstSeenOnDashboard": false,
       "rosterMatches": [
@@ -5463,36 +5420,46 @@
       ]
     },
     {
-      "pmid": "43136771",
+      "pmid": "43137575",
       "title": "Abstract Supplement: Basic Science and Pathogenesis",
       "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
       "pubDate": "2026 Dec",
       "authors": [
-        "Pachicano M",
-        "Hurtado A",
-        "Mehta S",
-        "Bienkowski M"
+        "Turner S",
+        "Durant A",
+        "Sathe A",
+        "Dumitrescu L",
+        "Archer DB",
+        "Risacher S",
+        "Erus G",
+        "Davatzikos C",
+        "Habes M",
+        "Tosun D",
+        "Thompson PM",
+        "Mormino EC"
       ],
       "matchedKeywords": [
         "alzheimer",
         "dementia"
       ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136771/",
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43137575/",
       "isNewThisMonth": true,
       "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
-          "personId": "bienkowski-michael",
-          "personName": "Michael Bienkowski, PhD",
+          "personId": "toga-arthur",
+          "personName": "Arthur W. Toga, PhD",
           "adrcCores": [
-            "Neuropathology Core"
+            "Data Core",
+            "Imaging Core"
           ]
         }
       ],
-      "personId": "bienkowski-michael",
-      "personName": "Michael Bienkowski, PhD",
+      "personId": "toga-arthur",
+      "personName": "Arthur W. Toga, PhD",
       "adrcCores": [
-        "Neuropathology Core"
+        "Data Core",
+        "Imaging Core"
       ]
     },
     {
@@ -5513,6 +5480,39 @@
         "dementia"
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136331/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": false,
+      "rosterMatches": [
+        {
+          "personId": "bienkowski-michael",
+          "personName": "Michael Bienkowski, PhD",
+          "adrcCores": [
+            "Neuropathology Core"
+          ]
+        }
+      ],
+      "personId": "bienkowski-michael",
+      "personName": "Michael Bienkowski, PhD",
+      "adrcCores": [
+        "Neuropathology Core"
+      ]
+    },
+    {
+      "pmid": "43136771",
+      "title": "Abstract Supplement: Basic Science and Pathogenesis",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Pachicano M",
+        "Hurtado A",
+        "Mehta S",
+        "Bienkowski M"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136771/",
       "isNewThisMonth": true,
       "firstSeenOnDashboard": false,
       "rosterMatches": [
