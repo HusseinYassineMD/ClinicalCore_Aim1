@@ -155,16 +155,12 @@ export interface ScanData {
   tauPet: number;
   provenance?: DataProvenance;
   targetProvenance?: DataProvenance;
+  /** RPPR admin table YTD participant total (may differ from modality cards). */
+  rpprAdminParticipantsYtd?: number;
+  rpprAdminSourceNote?: string;
 }
 
-export interface ClaritiScans {
-  target: number;
-  mri: number;
-  amyloidPet: number;
-  tauPet: number;
-  provenance?: DataProvenance;
-  targetProvenance?: DataProvenance;
-}
+export type ClaritiScans = ScanData;
 
 export interface ClinicalAssessments {
   followUpInPerson: number;

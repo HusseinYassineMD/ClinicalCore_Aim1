@@ -302,8 +302,8 @@ def parse_metrics(text: str) -> dict:
             "cumulativePercent": None,
         },
         "scanTargets": {
-            "scanTarget": 24,
-            "claritiTarget": 36,
+            "scanTarget": 26,
+            "claritiTarget": 14,
         },
     }
 

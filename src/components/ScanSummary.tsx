@@ -50,16 +50,18 @@ function ScanProgressBlock({
         >
           {title}
         </h3>
-        <div className="inline-flex items-center gap-2 bg-cpbh-mist/60 border border-cpbh-mist rounded-lg px-4 py-2 text-sm shrink-0">
-          <span className="text-cpbh-navy/60">Target:</span>
-          <span
-            className={`font-semibold ${metricValueClass(
-              data.targetProvenance ?? "ytd",
-              data.target,
-            )}`}
-          >
-            {data.target}
-          </span>
+        <div className="flex flex-col sm:flex-row items-center gap-2 shrink-0">
+          <div className="inline-flex items-center gap-2 bg-cpbh-mist/60 border border-cpbh-mist rounded-lg px-4 py-2 text-sm">
+            <span className="text-cpbh-navy/60">RPPR admin YTD participants:</span>
+            <span
+              className={`font-semibold ${metricValueClass(
+                data.targetProvenance ?? "ytd",
+                data.rpprAdminParticipantsYtd ?? data.target,
+              )}`}
+            >
+              {data.rpprAdminParticipantsYtd ?? data.target}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -117,14 +119,8 @@ export default function ScanSummary({
   scans,
   claritiScans,
 }: ScanSummaryProps & { sourceNote?: string }) {
-  const claritiIsGap = (claritiScans.provenance ?? "unknown") === "unknown";
-
   return (
-    <div
-      className={`dashboard-card space-y-8 ${
-        claritiIsGap ? "border-red-200/70" : ""
-      }`}
-    >
+    <div className="dashboard-card space-y-8">
       <ScanProgressBlock
         title="USC SCAN Progress"
         data={scans}
@@ -132,17 +128,13 @@ export default function ScanSummary({
         through={`${uscScanProgress.reportingPeriodLabel} · Complete baseline scans only`}
         definition="Counts participants with Baseline MRI / Amyloid PET / Tau PET Scan Status = Complete and an effective scan date in this window (Baseline scan date, or clinical/outside-Keck date from notes when the date field is blank)."
       />
-      <div className="border-t border-red-100 pt-8">
+      <div className="border-t border-cpbh-mist/80 pt-8">
         <ScanProgressBlock
           title="CLARiTI Progress"
           data={claritiScans}
-          gapNotes={
-            claritiIsGap
-              ? [
-                  "Red gap · CLARiTI source still pending (Diana externally hosted file / CLARiTI REDCap).",
-                ]
-              : []
-          }
+          source="James Wang · Integrated Imaging v1.5.4 · RPPR admin crosscheck (Dec 15, 2026)"
+          through="1/1/2026 – 10/16/2026 · modality counts include repeat scans"
+          definition="Admin table participant YTD matches Tiffany Kolchins RPPR crosscheck. MRI / Amyloid PET / Tau PET cards are James package verified counts (not summed with USC SCAN)."
         />
       </div>
     </div>

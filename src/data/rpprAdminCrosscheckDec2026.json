@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "preparedBy": "Tiffany Kolchins · USC ADRC Program Management",
+    "emailDate": "2026-12-15",
+    "title": "ADRC Y7 RPPR metrics comprehensive crosscheck",
+    "reportingWindowLabel": "1/1/2026 – 10/16/2026",
+    "note": "Dashboard aligns headline RPPR admin-table figures to this crosscheck. Underlying modality breakdowns (USC SCAN REDCap, James Integrated Imaging) may differ when repeat scans are included."
+  },
+  "activeAdrcParticipants": 585,
+  "rpprCorrectionNotes": {
+    "replace739With585": "RPPR draft pages 5 and 216 incorrectly showed 739; active ADRC participants (Table 1) are 585, not the old GeneScreen batch count."
+  },
+  "geneScreen": {
+    "membersComplete": 757,
+    "newMembersInReportingPeriod": 92,
+    "sourceFile": "USCGeneScreenRegistr-USCGeneScreenRegistr_DATA_LABELS_2026-12-02_1712.csv"
+  },
+  "imagingAdminTablePg219": {
+    "uscScanParticipantsYtd": 26,
+    "claritiParticipantsYtd": 14
+  },
+  "biospecimenAdminTablePg221": {
+    "buffyCoatYtdCollectionRows": 203
+  },
+  "neuropathAlignedWithAdminClinical": {
+    "newlyConsented": 5,
+    "diedWithAutopsy": 7,
+    "diedWithoutAutopsy": 1
+  }
+}

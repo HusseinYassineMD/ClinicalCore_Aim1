@@ -240,19 +240,21 @@ export const DASHBOARD_METRIC_AUDIT: MetricAuditRow[] = [
   {
     section: "Imaging",
     metric: "CLARiTI · MRI / Amyloid PET / Tau PET participants",
-    value: "11 / 19 / 18 (red · placeholder)",
-    tier: "tbd",
-    source: "Red gap · Diana externally hosted file / CLARiTI REDCap (pending)",
-    notes: "Do not sum USC Scan and CLARiTI. Placeholder from Integrated Imaging.",
+    value: "11 / 19 / 18 (black · James v1.5.4)",
+    tier: "verified",
+    source:
+      "James Integrated Imaging v1.5.4 · RPPR admin crosscheck Dec 15, 2026",
+    notes:
+      "Modality counts include repeat scans. RPPR admin pg 219 participant YTD headline is 14 (not summed with USC SCAN).",
   },
   {
     section: "Imaging",
-    metric: "USC Scan / CLARiTI cards",
-    value: "USC SCAN 9/9/9 (black) · CLARiTI 11/19/18 (red)",
+    metric: "USC Scan / CLARiTI · RPPR admin YTD participants",
+    value: "USC SCAN 26 · CLARiTI 14",
     tier: "verified",
-    source: "USC SCAN REDCap verified · CLARiTI still red gap",
+    source: "rpprAdminCrosscheckDec2026.json · Tiffany Kolchins email Dec 15, 2026",
     notes:
-      "Study-wide availability, QCs, and IDA uploads are on Quality test pending only (not main Metrics Imaging).",
+      "Headline on Imaging cards. Baseline modality tiles: USC SCAN 9/9/9 REDCap; CLARiTI 11/19/18 James package.",
   },
   {
     section: "Imaging",

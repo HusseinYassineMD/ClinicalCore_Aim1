@@ -146,7 +146,7 @@
       "sourceFile": "MAPDatabase-BRSCohort_DATA_2026-10-09_1005.csv",
       "supplementReceivedAt": "2026-10-09",
       "newAutopsyConsents": 5,
-      "autopsiesPerformed": 6,
+      "autopsiesPerformed": 7,
       "activeEnrolled": 231,
       "withdrawalsYtd": 0,
       "withAutopsyCaseNumber": 422,
@@ -181,7 +181,7 @@
         "buffy_coat": {
           "participants": 183,
           "aliquots": 392,
-          "collectionRows": 198
+          "collectionRows": 203
         },
         "csf": {
           "participants": 0,

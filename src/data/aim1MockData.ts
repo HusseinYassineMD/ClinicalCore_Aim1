@@ -19,6 +19,7 @@ import { getRecSessionCounts } from "@/lib/recSpeakerMetrics";
 import recMeetingAttendance from "@/data/recMeetingAttendance.json";
 import rpprDataPackageMeta from "@/data/rpprDataPackageMeta.json";
 import rpprDataPackage from "@/data/rpprDataPackage.json";
+import rpprAdminCrosscheck from "@/data/rpprAdminCrosscheckDec2026.json";
 import biomarkerCoreSampleProcessing2026 from "@/data/biomarkerCoreSampleProcessing2026.json";
 import type { RpprDataPackage } from "@/types/dataPackage";
 import {
@@ -728,22 +729,27 @@ export const aim1MockData: Aim1DashboardData = {
   },
 
   scans: {
-    target: 24,
+    target: rpprAdminCrosscheck.imagingAdminTablePg219.uscScanParticipantsYtd,
     targetProvenance: "ytd",
     mri: uscScanProgress.mri,
     amyloidPet: uscScanProgress.amyloidPet,
     tauPet: uscScanProgress.tauPet,
     provenance: "ytd",
+    rpprAdminParticipantsYtd:
+      rpprAdminCrosscheck.imagingAdminTablePg219.uscScanParticipantsYtd,
+    rpprAdminSourceNote: rpprAdminCrosscheck.meta.title,
   },
 
   claritiScans: {
-    target: 36,
+    target: rpprAdminCrosscheck.imagingAdminTablePg219.claritiParticipantsYtd,
     targetProvenance: "ytd",
     mri: ytdImaging?.claritiStudy.participantsWithMri ?? 0,
     amyloidPet: ytdImaging?.claritiStudy.participantsWithAmyloidPet ?? 0,
     tauPet: ytdImaging?.claritiStudy.participantsWithTauPet ?? 0,
-    // CLARiTI progress stays red until a CLARiTI REDCap / Diana file lands.
-    provenance: "unknown",
+    provenance: "ytd",
+    rpprAdminParticipantsYtd:
+      rpprAdminCrosscheck.imagingAdminTablePg219.claritiParticipantsYtd,
+    rpprAdminSourceNote: rpprAdminCrosscheck.meta.title,
   },
 
   ...(ytdImagingStudyRollup
