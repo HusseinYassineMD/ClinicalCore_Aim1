@@ -1,23 +1,57 @@
 {
   "meta": {
-    "lastSync": "2026-12-16T18:37:06Z",
+    "lastSync": "2026-12-17T14:50:00Z",
     "reportingMonth": "2026-11",
     "reportingMonthLabel": "November 2026",
     "windowStart": "2026-11-01",
-    "windowEnd": "2026-12-16",
+    "windowEnd": "2026-12-17",
     "rosterSource": "data/reference/adrc/adrcPayrollRoster.json",
     "keywordsSource": "data/reference/adrc/adrcPublicationKeywords.json",
     "rosterCount": 31,
     "apis": "PubMed E-utilities \u00b7 NIH RePORTER v2",
     "syncSchedule": "Daily GitHub Actions (08:00 UTC) \u00b7 manual workflow_dispatch",
     "liveFeedPath": "public/data/adrcPublicationsGrants.json",
-    "newPublicationsThisMonth": 51,
+    "newPublicationsThisMonth": 37,
     "newGrantsThisMonth": 0,
-    "totalPublicationsInFeed": 211,
-    "totalGrantsInFeed": 197,
-    "uniqueScholarsInPublicationFeed": 29
+    "totalPublicationsInFeed": 196,
+    "totalGrantsInFeed": 198,
+    "uniqueScholarsInPublicationFeed": 28
   },
   "publications": [
+    {
+      "pmid": "42615134",
+      "title": "Blood Pressure Variability and Alzheimer Disease Biomarkers",
+      "journal": "Hypertension (Dallas, Tex. : 1979)",
+      "pubDate": "2027 Jan",
+      "authors": [
+        "Lohman T",
+        "Sible I",
+        "Ma Y",
+        "Pahlevan NM",
+        "Nation DA"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "biomarker"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/42615134/",
+      "isNewThisMonth": false,
+      "firstSeenOnDashboard": false,
+      "rosterMatches": [
+        {
+          "personId": "nation-daniel",
+          "personName": "Daniel Nation, PhD",
+          "adrcCores": [
+            "Data Core"
+          ]
+        }
+      ],
+      "personId": "nation-daniel",
+      "personName": "Daniel Nation, PhD",
+      "adrcCores": [
+        "Data Core"
+      ]
+    },
     {
       "pmid": "42850761",
       "title": "An Inline-Integrable Image Restoration Model With ROI Fine-Tuning and Slice-to-Volume Reconstruction for Accelerated Whole-Brain Vessel Wall Imaging",
@@ -5147,51 +5181,7 @@
       ]
     },
     {
-      "pmid": "43137575",
-      "title": "Alzheimer's Disease Sequencing Project Phenotype Harmonization Consortium",
-      "journal": "Alzheimer's & Dementia",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Turner S",
-        "Durant A",
-        "Sathe A",
-        "Dumitrescu L",
-        "Archer DB",
-        "Risacher S",
-        "Erus G",
-        "Davatzikos C",
-        "Habes M",
-        "Tosun D",
-        "Thompson PM",
-        "Mormino EC"
-      ],
-      "matchedKeywords": [
-        "alzheimer's disease",
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43137575/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "toga-arthur",
-          "personName": "Arthur W. Toga, PhD",
-          "adrcCores": [
-            "Data Core",
-            "Imaging Core"
-          ]
-        }
-      ],
-      "personId": "toga-arthur",
-      "personName": "Arthur W. Toga, PhD",
-      "adrcCores": [
-        "Data Core",
-        "Imaging Core"
-      ]
-    },
-    {
-      "pmid": "43183983",
+      "pmid": "43183870",
       "title": "Abstract Supplement: Biomarkers",
       "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
       "pubDate": "2026 Dec",
@@ -5211,74 +5201,7 @@
         "biomarker",
         "dementia"
       ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43183983/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "chui-helena",
-          "personName": "Helena Chui, MD",
-          "adrcCores": [
-            "Administration Core"
-          ]
-        },
-        {
-          "personId": "schneider-lon",
-          "personName": "Lon Schneider, MD",
-          "adrcCores": [
-            "Clinical Core"
-          ]
-        },
-        {
-          "personId": "ringman-john",
-          "personName": "John Ringman, MD, MS",
-          "adrcCores": [
-            "ORE Core"
-          ]
-        },
-        {
-          "personId": "fotouhi-maryam",
-          "personName": "Maryam Fotouhi, PhD",
-          "adrcCores": [
-            "REC Core Development Project"
-          ]
-        },
-        {
-          "personId": "sheikh-bahaei-nasim",
-          "personName": "Nasim Sheikh-Bahaei, MD, PhD",
-          "adrcCores": [
-            "Clinical Core"
-          ]
-        }
-      ],
-      "personId": "chui-helena",
-      "personName": "Helena Chui, MD",
-      "adrcCores": [
-        "Administration Core"
-      ]
-    },
-    {
-      "pmid": "43184474",
-      "title": "Abstract Supplement: Biomarkers",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Fotouhi M",
-        "Chui H",
-        "Choupan J",
-        "Jahanshad N",
-        "Cen S",
-        "Varghese B",
-        "Ringman J",
-        "Schneider L",
-        "Sheikh-Bahaei N"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "biomarker",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43184474/",
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43183870/",
       "isNewThisMonth": true,
       "firstSeenOnDashboard": false,
       "rosterMatches": [
@@ -5392,7 +5315,7 @@
       ]
     },
     {
-      "pmid": "43183870",
+      "pmid": "43183983",
       "title": "Abstract Supplement: Biomarkers",
       "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
       "pubDate": "2026 Dec",
@@ -5412,7 +5335,74 @@
         "biomarker",
         "dementia"
       ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43183870/",
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43183983/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": false,
+      "rosterMatches": [
+        {
+          "personId": "chui-helena",
+          "personName": "Helena Chui, MD",
+          "adrcCores": [
+            "Administration Core"
+          ]
+        },
+        {
+          "personId": "schneider-lon",
+          "personName": "Lon Schneider, MD",
+          "adrcCores": [
+            "Clinical Core"
+          ]
+        },
+        {
+          "personId": "ringman-john",
+          "personName": "John Ringman, MD, MS",
+          "adrcCores": [
+            "ORE Core"
+          ]
+        },
+        {
+          "personId": "fotouhi-maryam",
+          "personName": "Maryam Fotouhi, PhD",
+          "adrcCores": [
+            "REC Core Development Project"
+          ]
+        },
+        {
+          "personId": "sheikh-bahaei-nasim",
+          "personName": "Nasim Sheikh-Bahaei, MD, PhD",
+          "adrcCores": [
+            "Clinical Core"
+          ]
+        }
+      ],
+      "personId": "chui-helena",
+      "personName": "Helena Chui, MD",
+      "adrcCores": [
+        "Administration Core"
+      ]
+    },
+    {
+      "pmid": "43184474",
+      "title": "Abstract Supplement: Biomarkers",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Fotouhi M",
+        "Chui H",
+        "Choupan J",
+        "Jahanshad N",
+        "Cen S",
+        "Varghese B",
+        "Ringman J",
+        "Schneider L",
+        "Sheikh-Bahaei N"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "biomarker",
+        "dementia"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43184474/",
       "isNewThisMonth": true,
       "firstSeenOnDashboard": false,
       "rosterMatches": [
@@ -5585,6 +5575,58 @@
       ]
     },
     {
+      "pmid": "43184427",
+      "title": "Abstract Supplement: Biomarkers",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Jiang X",
+        "Mendoza S",
+        "Wang DJ",
+        "Shi Y",
+        "Wang RK",
+        "Harrington MG",
+        "Ringman JM",
+        "Kashani AH"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "biomarker",
+        "dementia"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43184427/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": false,
+      "rosterMatches": [
+        {
+          "personId": "ringman-john",
+          "personName": "John Ringman, MD, MS",
+          "adrcCores": [
+            "ORE Core"
+          ]
+        },
+        {
+          "personId": "harrington-michael",
+          "personName": "Michael Harrington, MD",
+          "adrcCores": [
+            "Clinical Core"
+          ]
+        },
+        {
+          "personId": "shi-yonggang",
+          "personName": "Yonggang Shi, PhD",
+          "adrcCores": [
+            "Imaging Core"
+          ]
+        }
+      ],
+      "personId": "ringman-john",
+      "personName": "John Ringman, MD, MS",
+      "adrcCores": [
+        "ORE Core"
+      ]
+    },
+    {
       "pmid": "43185064",
       "title": "Abstract Supplement: Biomarkers",
       "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
@@ -5639,55 +5681,45 @@
       ]
     },
     {
-      "pmid": "43184427",
+      "pmid": "43184136",
       "title": "Abstract Supplement: Biomarkers",
       "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
       "pubDate": "2026 Dec",
       "authors": [
-        "Jiang X",
-        "Mendoza S",
-        "Wang DJ",
-        "Shi Y",
-        "Wang RK",
-        "Harrington MG",
-        "Ringman JM",
-        "Kashani AH"
+        "Williams ME",
+        "Fennema-Notestine C",
+        "Reas ET",
+        "Bell TR",
+        "Bolar D",
+        "Hagler DJ",
+        "Puckett OK",
+        "Rissman RA",
+        "Tang R",
+        "Dale AM",
+        "Franz CE",
+        "Panizzon MS"
       ],
       "matchedKeywords": [
         "alzheimer",
-        "biomarker",
-        "dementia"
+        "dementia",
+        "biomarker"
       ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43184427/",
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43184136/",
       "isNewThisMonth": true,
       "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
-          "personId": "ringman-john",
-          "personName": "John Ringman, MD, MS",
+          "personId": "rissman-robert",
+          "personName": "Robert Rissman, PhD",
           "adrcCores": [
-            "ORE Core"
-          ]
-        },
-        {
-          "personId": "harrington-michael",
-          "personName": "Michael Harrington, MD",
-          "adrcCores": [
-            "Clinical Core"
-          ]
-        },
-        {
-          "personId": "shi-yonggang",
-          "personName": "Yonggang Shi, PhD",
-          "adrcCores": [
-            "Imaging Core"
+            "Biomarker Core"
           ]
         }
       ],
-      "personId": "ringman-john",
-      "personName": "John Ringman, MD, MS",
+      "personId": "rissman-robert",
+      "personName": "Robert Rissman, PhD",
       "adrcCores": [
-        "ORE Core"
+        "Biomarker Core"
       ]
     },
     {
@@ -5738,72 +5770,30 @@
       ]
     },
     {
-      "pmid": "43185325",
+      "pmid": "43183848",
       "title": "Abstract Supplement: Biomarkers",
       "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
       "pubDate": "2026 Dec",
       "authors": [
-        "de Araujo LC",
-        "Gillespie NA",
-        "Neale MC",
-        "Vo TT",
-        "Bell TR",
-        "Barlow JW",
-        "Toomey R",
-        "McKenzie RE",
-        "Lyons MJ",
-        "Rissman RA",
-        "Fennema-Notestine C",
-        "Franz CE"
+        "Birkenbihl C",
+        "Cuppels MA",
+        "Townsend D",
+        "Coughlan GT",
+        "Seto MT",
+        "Brown JA",
+        "Properzi MJ",
+        "Hoenig M",
+        "Li AA",
+        "Schultz AP",
+        "Chhatwal JP",
+        "Jacobs H"
       ],
       "matchedKeywords": [
         "alzheimer",
         "dementia",
         "biomarker"
       ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43185325/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "rissman-robert",
-          "personName": "Robert Rissman, PhD",
-          "adrcCores": [
-            "Biomarker Core"
-          ]
-        }
-      ],
-      "personId": "rissman-robert",
-      "personName": "Robert Rissman, PhD",
-      "adrcCores": [
-        "Biomarker Core"
-      ]
-    },
-    {
-      "pmid": "43184136",
-      "title": "Abstract Supplement: Biomarkers",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Williams ME",
-        "Fennema-Notestine C",
-        "Reas ET",
-        "Bell TR",
-        "Bolar D",
-        "Hagler DJ",
-        "Puckett OK",
-        "Rissman RA",
-        "Tang R",
-        "Dale AM",
-        "Franz CE",
-        "Panizzon MS"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia",
-        "biomarker"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43184136/",
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43183848/",
       "isNewThisMonth": true,
       "firstSeenOnDashboard": false,
       "rosterMatches": [
@@ -5948,30 +5938,30 @@
       ]
     },
     {
-      "pmid": "43183848",
+      "pmid": "43185325",
       "title": "Abstract Supplement: Biomarkers",
       "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
       "pubDate": "2026 Dec",
       "authors": [
-        "Birkenbihl C",
-        "Cuppels MA",
-        "Townsend D",
-        "Coughlan GT",
-        "Seto MT",
-        "Brown JA",
-        "Properzi MJ",
-        "Hoenig M",
-        "Li AA",
-        "Schultz AP",
-        "Chhatwal JP",
-        "Jacobs H"
+        "de Araujo LC",
+        "Gillespie NA",
+        "Neale MC",
+        "Vo TT",
+        "Bell TR",
+        "Barlow JW",
+        "Toomey R",
+        "McKenzie RE",
+        "Lyons MJ",
+        "Rissman RA",
+        "Fennema-Notestine C",
+        "Franz CE"
       ],
       "matchedKeywords": [
         "alzheimer",
         "dementia",
         "biomarker"
       ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43183848/",
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43185325/",
       "isNewThisMonth": true,
       "firstSeenOnDashboard": false,
       "rosterMatches": [
@@ -6014,6 +6004,49 @@
         "biomarker"
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43184093/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": false,
+      "rosterMatches": [
+        {
+          "personId": "toga-arthur",
+          "personName": "Arthur W. Toga, PhD",
+          "adrcCores": [
+            "Data Core",
+            "Imaging Core"
+          ]
+        }
+      ],
+      "personId": "toga-arthur",
+      "personName": "Arthur W. Toga, PhD",
+      "adrcCores": [
+        "Data Core",
+        "Imaging Core"
+      ]
+    },
+    {
+      "pmid": "43185380",
+      "title": "Abstract Supplement: Biomarkers",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Schwarz CG",
+        "Harrison TM",
+        "DeCarli C",
+        "Kantarci K",
+        "Baker SL",
+        "Joie R",
+        "Maillard P",
+        "Rabinovici GD",
+        "Toga AW",
+        "Jack CR",
+        "Jagust WJ"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia",
+        "biomarker"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43185380/",
       "isNewThisMonth": true,
       "firstSeenOnDashboard": false,
       "rosterMatches": [
@@ -6078,29 +6111,30 @@
       ]
     },
     {
-      "pmid": "43185380",
+      "pmid": "43185627",
       "title": "Abstract Supplement: Biomarkers",
       "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
       "pubDate": "2026 Dec",
       "authors": [
-        "Schwarz CG",
-        "Harrison TM",
-        "DeCarli C",
-        "Kantarci K",
-        "Baker SL",
-        "Joie R",
-        "Maillard P",
-        "Rabinovici GD",
-        "Toga AW",
-        "Jack CR",
-        "Jagust WJ"
+        "Fields E",
+        "Therriault J",
+        "Trudel L",
+        "Macedo A",
+        "Hosseini SA",
+        "Fernandez-Arias J",
+        "Chan T",
+        "Rahmouni N",
+        "Bezgin G",
+        "Woo M",
+        "Aumont E",
+        "Zheng Y"
       ],
       "matchedKeywords": [
         "alzheimer",
         "dementia",
         "biomarker"
       ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43185380/",
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43185627/",
       "isNewThisMonth": true,
       "firstSeenOnDashboard": false,
       "rosterMatches": [
@@ -6162,50 +6196,6 @@
       ]
     },
     {
-      "pmid": "43185627",
-      "title": "Abstract Supplement: Biomarkers",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Fields E",
-        "Therriault J",
-        "Trudel L",
-        "Macedo A",
-        "Hosseini SA",
-        "Fernandez-Arias J",
-        "Chan T",
-        "Rahmouni N",
-        "Bezgin G",
-        "Woo M",
-        "Aumont E",
-        "Zheng Y"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia",
-        "biomarker"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43185627/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "toga-arthur",
-          "personName": "Arthur W. Toga, PhD",
-          "adrcCores": [
-            "Data Core",
-            "Imaging Core"
-          ]
-        }
-      ],
-      "personId": "toga-arthur",
-      "personName": "Arthur W. Toga, PhD",
-      "adrcCores": [
-        "Data Core",
-        "Imaging Core"
-      ]
-    },
-    {
       "pmid": "43183546",
       "title": "Abstract Supplement: Biomarkers",
       "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
@@ -6240,511 +6230,6 @@
       "adrcCores": [
         "Data Core",
         "Imaging Core"
-      ]
-    },
-    {
-      "pmid": "43136708",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Kapoor A",
-        "Engstrom AC",
-        "Quiring M",
-        "Alitin JPM",
-        "Lohman T",
-        "Gaubert A",
-        "Nguyen A",
-        "Sordo L",
-        "Head E",
-        "Nation D"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136708/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "nation-daniel",
-          "personName": "Daniel Nation, PhD",
-          "adrcCores": [
-            "Data Core"
-          ]
-        }
-      ],
-      "personId": "nation-daniel",
-      "personName": "Daniel Nation, PhD",
-      "adrcCores": [
-        "Data Core"
-      ]
-    },
-    {
-      "pmid": "43136470",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Ahammad RU",
-        "Spencer B",
-        "Quach B",
-        "Salehi S",
-        "Rissman RA"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136470/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "rissman-robert",
-          "personName": "Robert Rissman, PhD",
-          "adrcCores": [
-            "Biomarker Core"
-          ]
-        },
-        {
-          "personId": "ahammad-rijwan",
-          "personName": "Rijwan Uddin Ahammad, PhD",
-          "adrcCores": [
-            "REC Core Development Project"
-          ]
-        }
-      ],
-      "personId": "rissman-robert",
-      "personName": "Robert Rissman, PhD",
-      "adrcCores": [
-        "Biomarker Core"
-      ]
-    },
-    {
-      "pmid": "43136358",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Janve VA",
-        "Seto M",
-        "Klinger HM",
-        "Brown JA",
-        "Sperling RA",
-        "Aisen P",
-        "Rissman RA",
-        "Koran MEI",
-        "Dumitrescu L",
-        "Buckley R",
-        "Hohman T",
-        "A4 and LEARN Study Group"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136358/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "rissman-robert",
-          "personName": "Robert Rissman, PhD",
-          "adrcCores": [
-            "Biomarker Core"
-          ]
-        }
-      ],
-      "personId": "rissman-robert",
-      "personName": "Robert Rissman, PhD",
-      "adrcCores": [
-        "Biomarker Core"
-      ]
-    },
-    {
-      "pmid": "43136875",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Janve VA",
-        "Seto M",
-        "Klinger HM",
-        "Brown JA",
-        "Sperling RA",
-        "Aisen P",
-        "Rissman RA",
-        "Koran ME",
-        "Dumitrescu L",
-        "Buckley RF",
-        "Hohman TJ",
-        "A4 and LEARN Study Group"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136875/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "rissman-robert",
-          "personName": "Robert Rissman, PhD",
-          "adrcCores": [
-            "Biomarker Core"
-          ]
-        }
-      ],
-      "personId": "rissman-robert",
-      "personName": "Robert Rissman, PhD",
-      "adrcCores": [
-        "Biomarker Core"
-      ]
-    },
-    {
-      "pmid": "43136793",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Lee AR",
-        "George G",
-        "Keller SA",
-        "Rissman RA",
-        "Kind A"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136793/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "rissman-robert",
-          "personName": "Robert Rissman, PhD",
-          "adrcCores": [
-            "Biomarker Core"
-          ]
-        }
-      ],
-      "personId": "rissman-robert",
-      "personName": "Robert Rissman, PhD",
-      "adrcCores": [
-        "Biomarker Core"
-      ]
-    },
-    {
-      "pmid": "43137029",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Keller SA",
-        "George G",
-        "Abner E",
-        "Apostolova L",
-        "Bakulski KM",
-        "Beach TG",
-        "Bendlin BB",
-        "Brewer JB",
-        "Buckingham WR",
-        "Carri\u00f3n CI",
-        "Chodosh J",
-        "Craft S"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43137029/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "rissman-robert",
-          "personName": "Robert Rissman, PhD",
-          "adrcCores": [
-            "Biomarker Core"
-          ]
-        }
-      ],
-      "personId": "rissman-robert",
-      "personName": "Robert Rissman, PhD",
-      "adrcCores": [
-        "Biomarker Core"
-      ]
-    },
-    {
-      "pmid": "43136993",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Tsokolas ZE",
-        "Tsiknia AA",
-        "Petersen M",
-        "Toga AW",
-        "O'Bryant S",
-        "Yaffe K",
-        "King K",
-        "Borzage M",
-        "Braskie MN"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136993/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "toga-arthur",
-          "personName": "Arthur W. Toga, PhD",
-          "adrcCores": [
-            "Data Core",
-            "Imaging Core"
-          ]
-        }
-      ],
-      "personId": "toga-arthur",
-      "personName": "Arthur W. Toga, PhD",
-      "adrcCores": [
-        "Data Core",
-        "Imaging Core"
-      ]
-    },
-    {
-      "pmid": "43137281",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Gomez ML",
-        "Beecham G",
-        "Mena P",
-        "Montaine TJ",
-        "Cuccaro ML",
-        "Toga AW",
-        "Keene CD",
-        "Crane PK",
-        "Larson EB",
-        "Mukherjee S",
-        "Biber S",
-        "Kukull W"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43137281/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "toga-arthur",
-          "personName": "Arthur W. Toga, PhD",
-          "adrcCores": [
-            "Data Core",
-            "Imaging Core"
-          ]
-        }
-      ],
-      "personId": "toga-arthur",
-      "personName": "Arthur W. Toga, PhD",
-      "adrcCores": [
-        "Data Core",
-        "Imaging Core"
-      ]
-    },
-    {
-      "pmid": "43137001",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Mahoney ER",
-        "Durant A",
-        "Crawford K",
-        "Cuccaro ML",
-        "Mez JC",
-        "Montine TJ",
-        "Mormino EC",
-        "Toga AW",
-        "Tosun D",
-        "Saykin AJ",
-        "Albert MS",
-        "Resnick SM"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43137001/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "toga-arthur",
-          "personName": "Arthur W. Toga, PhD",
-          "adrcCores": [
-            "Data Core",
-            "Imaging Core"
-          ]
-        }
-      ],
-      "personId": "toga-arthur",
-      "personName": "Arthur W. Toga, PhD",
-      "adrcCores": [
-        "Data Core",
-        "Imaging Core"
-      ]
-    },
-    {
-      "pmid": "43136702",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Bienkowski MS",
-        "Shi X",
-        "Saustad A",
-        "Rallapalli H",
-        "Lazzi G",
-        "Bouteiller JM"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136702/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "bienkowski-michael",
-          "personName": "Michael Bienkowski, PhD",
-          "adrcCores": [
-            "Neuropathology Core"
-          ]
-        }
-      ],
-      "personId": "bienkowski-michael",
-      "personName": "Michael Bienkowski, PhD",
-      "adrcCores": [
-        "Neuropathology Core"
-      ]
-    },
-    {
-      "pmid": "43136771",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Pachicano M",
-        "Hurtado A",
-        "Mehta S",
-        "Bienkowski M"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136771/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "bienkowski-michael",
-          "personName": "Michael Bienkowski, PhD",
-          "adrcCores": [
-            "Neuropathology Core"
-          ]
-        }
-      ],
-      "personId": "bienkowski-michael",
-      "personName": "Michael Bienkowski, PhD",
-      "adrcCores": [
-        "Neuropathology Core"
-      ]
-    },
-    {
-      "pmid": "43136331",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Breningstall B",
-        "Naizgi M",
-        "Ortiz E",
-        "Remeithi TA",
-        "Abdollahi E",
-        "Bienkowski MS"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136331/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "bienkowski-michael",
-          "personName": "Michael Bienkowski, PhD",
-          "adrcCores": [
-            "Neuropathology Core"
-          ]
-        }
-      ],
-      "personId": "bienkowski-michael",
-      "personName": "Michael Bienkowski, PhD",
-      "adrcCores": [
-        "Neuropathology Core"
-      ]
-    },
-    {
-      "pmid": "43136573",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Sheikh-Bahaei N",
-        "Can H",
-        "Jain A",
-        "Farahmand G",
-        "Woodworth DC",
-        "Stark C",
-        "Cen S",
-        "Kebria D",
-        "Varghese B",
-        "Sajjadi SA"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43136573/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "sheikh-bahaei-nasim",
-          "personName": "Nasim Sheikh-Bahaei, MD, PhD",
-          "adrcCores": [
-            "Clinical Core"
-          ]
-        }
-      ],
-      "personId": "sheikh-bahaei-nasim",
-      "personName": "Nasim Sheikh-Bahaei, MD, PhD",
-      "adrcCores": [
-        "Clinical Core"
       ]
     },
     {
@@ -6908,40 +6393,6 @@
       "personName": "Yonggang Shi, PhD",
       "adrcCores": [
         "Imaging Core"
-      ]
-    },
-    {
-      "pmid": "42615134",
-      "title": "Blood Pressure Variability and Alzheimer Disease Biomarkers",
-      "journal": "Hypertension (Dallas, Tex. : 1979)",
-      "pubDate": "2026 Aug 19",
-      "authors": [
-        "Lohman T",
-        "Sible I",
-        "Ma Y",
-        "Pahlevan NM",
-        "Nation DA"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "biomarker"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/42615134/",
-      "isNewThisMonth": false,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "nation-daniel",
-          "personName": "Daniel Nation, PhD",
-          "adrcCores": [
-            "Data Core"
-          ]
-        }
-      ],
-      "personId": "nation-daniel",
-      "personName": "Daniel Nation, PhD",
-      "adrcCores": [
-        "Data Core"
       ]
     },
     {
@@ -8578,49 +8029,6 @@
       "personName": "Hussein Yassine, MD",
       "adrcCores": [
         "REC Core"
-      ]
-    },
-    {
-      "pmid": "41216906",
-      "title": "Interactive effects of blood-brain barrier breakdown and Alzheimer's disease biomarker status on cognitive decline in older adults without dementia",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2025 Nov",
-      "authors": [
-        "Edwards L",
-        "Gonzalez AI",
-        "Thomas KR",
-        "Smirnov DS",
-        "Brenner EK",
-        "Nation DA",
-        "Chang F",
-        "Blennow K",
-        "Salmon DP",
-        "Galasko D",
-        "Bangen KJ"
-      ],
-      "matchedKeywords": [
-        "alzheimer's disease",
-        "cognitive decline",
-        "alzheimer",
-        "dementia",
-        "biomarker"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/41216906/",
-      "isNewThisMonth": false,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "nation-daniel",
-          "personName": "Daniel Nation, PhD",
-          "adrcCores": [
-            "Data Core"
-          ]
-        }
-      ],
-      "personId": "nation-daniel",
-      "personName": "Daniel Nation, PhD",
-      "adrcCores": [
-        "Data Core"
       ]
     },
     {
@@ -11367,17 +10775,17 @@
       "firstSeenOnDashboard": false
     },
     {
-      "applId": 10641166,
-      "projectNum": "3P30AG066530-03S2",
+      "applId": 10421447,
+      "projectNum": "5P30AG066530-03",
       "title": "Alzheimer Disease Research Center",
       "piName": "HELENA Chang CHUI",
       "activityCode": "P30",
       "organization": "UNIVERSITY OF SOUTHERN CALIFORNIA",
       "projectStartDate": "2020-09-01T00:00:00",
       "projectEndDate": "2025-02-28T00:00:00",
-      "awardAmount": 58549,
+      "awardAmount": 3231581,
       "agencyCode": "NIH",
-      "url": "https://reporter.nih.gov/project-details/10641166",
+      "url": "https://reporter.nih.gov/project-details/10421447",
       "personId": "chui-helena",
       "personName": "Helena Chui, MD",
       "adrcCores": [
@@ -11396,17 +10804,17 @@
       "firstSeenOnDashboard": false
     },
     {
-      "applId": 10421447,
-      "projectNum": "5P30AG066530-03",
+      "applId": 10641166,
+      "projectNum": "3P30AG066530-03S2",
       "title": "Alzheimer Disease Research Center",
       "piName": "HELENA Chang CHUI",
       "activityCode": "P30",
       "organization": "UNIVERSITY OF SOUTHERN CALIFORNIA",
       "projectStartDate": "2020-09-01T00:00:00",
       "projectEndDate": "2025-02-28T00:00:00",
-      "awardAmount": 3231581,
+      "awardAmount": 58549,
       "agencyCode": "NIH",
-      "url": "https://reporter.nih.gov/project-details/10421447",
+      "url": "https://reporter.nih.gov/project-details/10641166",
       "personId": "chui-helena",
       "personName": "Helena Chui, MD",
       "adrcCores": [
@@ -12560,17 +11968,17 @@
       "firstSeenOnDashboard": false
     },
     {
-      "applId": 9985686,
-      "projectNum": "5R01AG060049-03",
+      "applId": 10027264,
+      "projectNum": "7R01AG060049-02",
       "title": "Cerebrovascular resistance in cognitive aging and Alzheimer's disease risk",
       "piName": "Daniel A Nation",
       "activityCode": "R01",
       "organization": "UNIVERSITY OF CALIFORNIA-IRVINE",
       "projectStartDate": "2019-08-01T00:00:00",
       "projectEndDate": "2024-04-30T00:00:00",
-      "awardAmount": 449769,
+      "awardAmount": 489891,
       "agencyCode": "NIH",
-      "url": "https://reporter.nih.gov/project-details/9985686",
+      "url": "https://reporter.nih.gov/project-details/10027264",
       "personId": "nation-daniel",
       "personName": "Daniel Nation, PhD",
       "adrcCores": [
@@ -12589,17 +11997,17 @@
       "firstSeenOnDashboard": false
     },
     {
-      "applId": 10027264,
-      "projectNum": "7R01AG060049-02",
+      "applId": 9985686,
+      "projectNum": "5R01AG060049-03",
       "title": "Cerebrovascular resistance in cognitive aging and Alzheimer's disease risk",
       "piName": "Daniel A Nation",
       "activityCode": "R01",
       "organization": "UNIVERSITY OF CALIFORNIA-IRVINE",
       "projectStartDate": "2019-08-01T00:00:00",
       "projectEndDate": "2024-04-30T00:00:00",
-      "awardAmount": 489891,
+      "awardAmount": 449769,
       "agencyCode": "NIH",
-      "url": "https://reporter.nih.gov/project-details/10027264",
+      "url": "https://reporter.nih.gov/project-details/9985686",
       "personId": "nation-daniel",
       "personName": "Daniel Nation, PhD",
       "adrcCores": [
@@ -14009,17 +13417,17 @@
       "firstSeenOnDashboard": false
     },
     {
-      "applId": 10621706,
+      "applId": 10621713,
       "projectNum": "5P01AG052350-07",
-      "title": "Core C - Neuroimaging and Informatics",
+      "title": "Project 2 - Imaging of Brain Connrectivity, Structure and Function",
       "piName": "ARTHUR W TOGA",
       "activityCode": "P01",
       "organization": "UNIVERSITY OF SOUTHERN CALIFORNIA",
       "projectStartDate": "2016-09-30T00:00:00",
       "projectEndDate": "2028-03-31T00:00:00",
-      "awardAmount": 250226,
+      "awardAmount": 895592,
       "agencyCode": "NIH",
-      "url": "https://reporter.nih.gov/project-details/10621706",
+      "url": "https://reporter.nih.gov/project-details/10621713",
       "personId": "toga-arthur",
       "personName": "Arthur W. Toga, PhD",
       "adrcCores": [
@@ -14562,6 +13970,35 @@
       "firstSeenOnDashboard": false
     },
     {
+      "applId": 10729645,
+      "projectNum": "2P30AG043073-11",
+      "title": "University of Southern California Alzheimer\u2019s Disease (AD) and Alzheimer\u2019s Disease-Related Dementias (ADRD) Resource Center for Minority Aging Research (USC AD/ADRD RCMAR)",
+      "piName": "JULIE M ZISSIMOPOULOS",
+      "activityCode": "P30",
+      "organization": "UNIVERSITY OF SOUTHERN CALIFORNIA",
+      "projectStartDate": "2012-09-01T00:00:00",
+      "projectEndDate": "2028-06-30T00:00:00",
+      "awardAmount": 266814,
+      "agencyCode": "NIH",
+      "url": "https://reporter.nih.gov/project-details/10729645",
+      "personId": "zissimopoulos-julie",
+      "personName": "Julie Zissimopoulos",
+      "adrcCores": [
+        "REC Core"
+      ],
+      "rosterMatches": [
+        {
+          "personId": "zissimopoulos-julie",
+          "personName": "Julie Zissimopoulos",
+          "adrcCores": [
+            "REC Core"
+          ]
+        }
+      ],
+      "isNewThisMonth": false,
+      "firstSeenOnDashboard": false
+    },
+    {
       "applId": 10232069,
       "projectNum": "5R01AG018440-20",
       "title": "a-Synuclein vulnerability mechanisms and therapeutics in Alzheimer's Disease",
@@ -14681,10 +14118,9 @@
   "keywordScholarIndex": [
     {
       "keyword": "alzheimer",
-      "uniqueScholars": 26,
-      "publicationCount": 135,
+      "uniqueScholars": 25,
+      "publicationCount": 120,
       "scholarPersonIds": [
-        "ahammad-rijwan",
         "aksman-leon",
         "bienkowski-michael",
         "chui-helena",
@@ -14715,7 +14151,7 @@
     {
       "keyword": "alzheimer's disease",
       "uniqueScholars": 22,
-      "publicationCount": 66,
+      "publicationCount": 64,
       "scholarPersonIds": [
         "aksman-leon",
         "bienkowski-michael",
@@ -14743,13 +14179,11 @@
     },
     {
       "keyword": "dementia",
-      "uniqueScholars": 19,
-      "publicationCount": 91,
+      "uniqueScholars": 17,
+      "publicationCount": 76,
       "scholarPersonIds": [
-        "ahammad-rijwan",
         "aksman-leon",
         "aranda-maria",
-        "bienkowski-michael",
         "chui-helena",
         "dorazio-lina",
         "fotouhi-maryam",
@@ -14794,7 +14228,7 @@
     {
       "keyword": "biomarker",
       "uniqueScholars": 15,
-      "publicationCount": 47,
+      "publicationCount": 46,
       "scholarPersonIds": [
         "aksman-leon",
         "chui-helena",
