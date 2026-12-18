@@ -40,6 +40,8 @@
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
     "next": "^14.2.0",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",

@@ -11,7 +11,7 @@ import urllib.request
 
 ORIGIN = "https://husseinyassinemd.github.io"
 BASE = f"{ORIGIN}/ClinicalCore_Aim1"
-EXPECTED_STAMP = "january-board-collapsible-v14"
+EXPECTED_STAMP = "dashboard-pdf-reports-v15"
 FEED_PATH = f"{BASE}/data/adrcPublicationsGrants.json"
 ROSTER_PATH = f"{BASE}/data/adrcPayrollRoster.json"
 KW_PATH = f"{BASE}/data/adrcPublicationKeywords.json"
@@ -66,6 +66,29 @@ def main() -> int:
                 print("  OK pubs/grants + biomarkers blood-draw workflow UI in bundle")
     except Exception as exc:
         errors.append(f"Home fetch failed: {exc}")
+
+    print("\n=== 1b. Download reports page ===")
+    try:
+        status, reports_html = fetch(BASE + "/reports/")
+        if status != 200:
+            errors.append(f"Reports page HTTP {status}")
+        elif "Download PDF" not in reports_html and "Download reports" not in reports_html:
+            chunk_m = re.search(
+                r"ClinicalCore_Aim1/_next/static/chunks/app/reports/page-[a-f0-9]+\.js",
+                reports_html,
+            )
+            if chunk_m:
+                _, rjs = fetch(f"{ORIGIN}/{chunk_m.group(0)}")
+                if "Download PDF" not in rjs and "Meeting template" not in rjs:
+                    warnings.append("Reports page bundle missing expected strings")
+                else:
+                    print("  OK reports PDF builder in bundle")
+            else:
+                warnings.append("Could not find reports page JS chunk")
+        else:
+            print("  OK reports page HTML")
+    except Exception as exc:
+        warnings.append(f"Reports page fetch: {exc}")
 
   # 2 — Public feed JSON
     print("\n=== 2. Publications & grants feed ===")

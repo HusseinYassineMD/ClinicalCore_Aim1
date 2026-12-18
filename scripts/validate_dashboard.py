@@ -658,6 +658,39 @@ def batch_cross_file(rppr: dict, t1: dict, pkg: dict) -> BatchResult:
     return b
 
 
+def batch_pdf_report_snapshot() -> BatchResult:
+    b = BatchResult("Batch 5b · PDF report / meeting template snapshot")
+    gene = load_json("src/data/geneScreenYtd.json")
+    t1 = load_json("src/data/table1HarmonizedActiveSnapshot.json")
+    cross = load_json("src/data/rpprAdminCrosscheckDec2026.json")
+    brs = load_json("src/data/brsRpprTableDataCore2026.json")
+    died = next(
+        (r["participants"] for r in brs["rows"] if r["id"] == "diedWithAutopsy"),
+        None,
+    )
+    checks = [
+        ("GeneScreen total (PDF meeting template)", 757, gene["registrySnapshot"]["membersComplete"]),
+        ("Active ADRC (PDF meeting template)", 585, t1["meta"]["participantCount"]),
+        (
+            "SCAN admin YTD",
+            26,
+            cross["imagingAdminTablePg219"]["uscScanParticipantsYtd"],
+        ),
+        (
+            "CLARiTI admin YTD",
+            14,
+            cross["imagingAdminTablePg219"]["claritiParticipantsYtd"],
+        ),
+        ("Deaths w/ autopsy (BRS table)", 7, died),
+    ]
+    for label, exp, act in checks:
+        if act == exp:
+            b.ok(label, str(exp))
+        else:
+            b.fail(label, exp, act)
+    return b
+
+
 def batch_placeholders() -> BatchResult:
     b = BatchResult("Batch 6 · Placeholders / not from data/ CSV alone")
     for item in PLACEHOLDER_UI:
@@ -680,6 +713,7 @@ def main() -> int:
         batch_dashboard_wiring(expected),
         batch_ytd_metrics(rppr, redcap, pkg),
         batch_cross_file(rppr, t1, pkg),
+        batch_pdf_report_snapshot(),
         batch_placeholders(),
     ]
 
@@ -692,14 +726,18 @@ def main() -> int:
         print(f"=== {batch.name} ===")
         for line in batch.lines:
             print(line)
-        if batch.name.startswith("Batch 6"):
+        if batch.name.startswith("Batch 5b"):
+            print(f"  → {batch.passed} passed, {batch.failed} failed\n")
+            total_pass += batch.passed
+            total_fail += batch.failed
+        elif batch.name.startswith("Batch 6"):
             print(f"  ({len(batch.lines)} documented items — not scored as failures)\n")
         else:
             print(f"  → {batch.passed} passed, {batch.failed} failed\n")
             total_pass += batch.passed
             total_fail += batch.failed
 
-    print(f"TOTAL (batches 1–5): {total_pass} passed, {total_fail} failed")
+    print(f"TOTAL (scored batches): {total_pass} passed, {total_fail} failed")
     if total_fail == 0:
         print("\nAll scored checks passed. Batch 6 lists UI-only or RPPR-PDF metrics.")
     else:
