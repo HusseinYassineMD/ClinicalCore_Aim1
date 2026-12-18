@@ -11,7 +11,7 @@ import urllib.request
 
 ORIGIN = "https://husseinyassinemd.github.io"
 BASE = f"{ORIGIN}/ClinicalCore_Aim1"
-EXPECTED_STAMP = "exec-summary-jan5-v18"
+EXPECTED_STAMP = "pub-charts-window-v19"
 FEED_PATH = f"{BASE}/data/adrcPublicationsGrants.json"
 ROSTER_PATH = f"{BASE}/data/adrcPayrollRoster.json"
 KW_PATH = f"{BASE}/data/adrcPublicationKeywords.json"

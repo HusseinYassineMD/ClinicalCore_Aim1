@@ -216,12 +216,13 @@ export default function AdrcPublicationsGrantsBlock() {
   const grantRows =
     grantListMode === "newMonth" ? grantsInRange : grants;
 
+  /** Keyword bar charts always follow the date range control (PubMed month in window). */
   const keywordIndex = useMemo(
-    () => topPublicationKeywordsIndexed(pubRows, TOP_KEYWORD_N),
-    [pubRows],
+    () => topPublicationKeywordsIndexed(pubsInRange, TOP_KEYWORD_N),
+    [pubsInRange],
   );
 
-  const chartRemountKey = `${feedKey}-gen${refreshGeneration}`;
+  const chartRemountKey = `${feedKey}-gen${refreshGeneration}-${reportingWindow.start}-${reportingWindow.end}`;
   const onRangeCommitted = useCallback(() => {
     void refreshFromButton();
   }, [refreshFromButton]);
@@ -401,8 +402,8 @@ export default function AdrcPublicationsGrantsBlock() {
         chartKey={chartRemountKey}
         data={keywordIndex}
         rosterCount={meta.rosterCount}
-        publicationCount={pubRows.length}
-        filtered={pubListMode === "newMonth"}
+        publicationCount={pubsInRange.length}
+        filtered
         rangeLabel={rangeLabel}
       />
 
@@ -411,8 +412,8 @@ export default function AdrcPublicationsGrantsBlock() {
         chartKey={chartRemountKey}
         data={keywordIndex}
         rosterCount={meta.rosterCount}
-        publicationCount={pubRows.length}
-        filtered={pubListMode === "newMonth"}
+        publicationCount={pubsInRange.length}
+        filtered
         rangeLabel={rangeLabel}
       />
     </section>
