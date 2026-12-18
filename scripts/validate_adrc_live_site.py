@@ -11,7 +11,7 @@ import urllib.request
 
 ORIGIN = "https://husseinyassinemd.github.io"
 BASE = f"{ORIGIN}/ClinicalCore_Aim1"
-EXPECTED_STAMP = "monthly-snapshot-reports-v16"
+EXPECTED_STAMP = "exec-summary-jan5-v18"
 FEED_PATH = f"{BASE}/data/adrcPublicationsGrants.json"
 ROSTER_PATH = f"{BASE}/data/adrcPayrollRoster.json"
 KW_PATH = f"{BASE}/data/adrcPublicationKeywords.json"
@@ -66,6 +66,18 @@ def main() -> int:
                 print("  OK pubs/grants + biomarkers blood-draw workflow UI in bundle")
     except Exception as exc:
         errors.append(f"Home fetch failed: {exc}")
+
+    print("\n=== 1c. Jan 5 exec summary page ===")
+    try:
+        status, exec_html = fetch(BASE + "/exec/")
+        if status != 200:
+            errors.append(f"Exec summary HTTP {status}")
+        elif "Executive summary" not in exec_html and "Active ADRC" not in exec_html:
+            errors.append("Exec page missing expected summary content")
+        else:
+            print("  OK exec summary route")
+    except Exception as exc:
+        errors.append(f"Exec page fetch failed: {exc}")
 
     print("\n=== 1b. Download reports page ===")
     try:

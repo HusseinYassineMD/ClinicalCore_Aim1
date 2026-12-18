@@ -12,7 +12,7 @@ export const REPORT_SECTIONS: ReportSectionDef[] = [
     id: "monthly-snapshot",
     label: "Monthly meeting snapshot",
     description:
-      "Month-over-month metrics, upcoming REC / ORE / funding, and your budget $ lines (save on this page first).",
+      "Monthly board packet — choose sub-items below: metrics vs prior month, budget $, REC, ORE, funding.",
     defaultSelected: true,
   },
   {

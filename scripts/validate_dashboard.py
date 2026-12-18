@@ -668,9 +668,19 @@ def batch_pdf_report_snapshot() -> BatchResult:
         (r["participants"] for r in brs["rows"] if r["id"] == "diedWithAutopsy"),
         None,
     )
+    pkg = load_json("src/data/rpprDataPackage.json")
+    uds_new = pkg["reportingPeriodSummary"]["udsClinical"]["newInitialEvaluations"]
+    gs_new = gene["newMembersInReportingPeriod"]
+    buffy = cross["biospecimenAdminTablePg221"]["buffyCoatYtdCollectionRows"]
+    brs_new = next(
+        (r["participants"] for r in brs["rows"] if r["id"] == "newEnrolled"),
+        None,
+    )
     checks = [
         ("GeneScreen total (PDF meeting template)", 757, gene["registrySnapshot"]["membersComplete"]),
+        ("GeneScreen new members YTD", 92, gs_new),
         ("Active ADRC (PDF meeting template)", 585, t1["meta"]["participantCount"]),
+        ("UDS new initial evals YTD", 40, uds_new),
         (
             "SCAN admin YTD",
             26,
@@ -681,6 +691,8 @@ def batch_pdf_report_snapshot() -> BatchResult:
             14,
             cross["imagingAdminTablePg219"]["claritiParticipantsYtd"],
         ),
+        ("Buffy coat YTD rows (RPPR admin)", 203, buffy),
+        ("BRS newly enrolled YTD", 5, brs_new),
         ("Deaths w/ autopsy (BRS table)", 7, died),
     ]
     for label, exp, act in checks:

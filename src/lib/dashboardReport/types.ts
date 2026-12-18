@@ -64,4 +64,5 @@ export interface ReportBuildOptions {
     current: import("@/lib/monthlySnapshot/types").MonthlySnapshot;
     prior: import("@/lib/monthlySnapshot/types").MonthlySnapshot | null;
   };
+  monthlySnapshotParts?: import("./monthlySnapshotParts").MonthlySnapshotPartsSelection;
 }

@@ -18,6 +18,7 @@ import {
   REPORT_SECTIONS,
 } from "./reportCatalog";
 import { buildMonthlySnapshotReportBlock } from "./buildMonthlySnapshotBlock";
+import { execSummaryToMeetingReportBlock } from "@/lib/rpprExecSummary";
 import type {
   ReportBlock,
   ReportBuildOptions,
@@ -74,106 +75,7 @@ function newPublications() {
 }
 
 function buildMeetingTemplate(): ReportBlock {
-  const gsTotal = geneScreenYtd.registrySnapshot.membersComplete;
-  const gsPrior = rpprMetrics.geneScreen.membersEnrolled;
-  const gsNew = geneScreenYtd.newMembersInReportingPeriod;
-  const gsNewPrior = rpprMetrics.geneScreen.membersAdded;
-
-  const active = table1HarmonizedActiveSnapshot.meta.participantCount;
-  const activePrior = rpprMetrics.recruitment.adrcTotalParticipants;
-
-  const brsEnrolled = brsRow("currentEnrollment") ?? 0;
-  const brsPrior = rpprMetrics.recruitment.brsTotalEnrolled;
-
-  const diedAutopsy = brsRow("diedWithAutopsy") ?? 0;
-  const diedNo = brsRow("diedWithoutAutopsy") ?? 0;
-  const autopsyPrior = rpprMetrics.neuropath.autopsiesPerformed;
-
-  const scanAdmin = rpprAdminCrosscheck.imagingAdminTablePg219.uscScanParticipantsYtd;
-  const claritiAdmin =
-    rpprAdminCrosscheck.imagingAdminTablePg219.claritiParticipantsYtd;
-  const scanPriorTarget = 24;
-  const claritiPriorTarget = 36;
-
-  const pubs = newPublications();
-  const pubMeta = adrcPublicationsGrants.meta;
-
-  return {
-    id: "meeting-template",
-    title: "Meeting template · changes since prior RPPR",
-    periodLabel: `${BLACK_YTD_LABEL} vs ${PRIOR_RPPR_LABEL}`,
-    rows: [],
-    deltas: [
-      {
-        metric: "GeneScreen · registry total (Complete?)",
-        current: String(gsTotal),
-        prior: String(gsPrior),
-        change: formatDelta(gsTotal, gsPrior),
-      },
-      {
-        metric: "GeneScreen · new members (membership date in YTD window)",
-        current: String(gsNew),
-        prior: String(gsNewPrior),
-        change: formatDelta(gsNew, gsNewPrior),
-        note: "Windows differ: black calendar YTD vs RPPR Jul–Dec 2025.",
-      },
-      {
-        metric: "Active ADRC participants (Table 1 harmonized)",
-        current: String(active),
-        prior: String(activePrior),
-        change: formatDelta(active, activePrior),
-      },
-      {
-        metric: "BRS current enrollment",
-        current: String(brsEnrolled),
-        prior: String(brsPrior),
-        change: formatDelta(brsEnrolled, brsPrior),
-      },
-      {
-        metric: "Deaths with autopsy (YTD window)",
-        current: String(diedAutopsy),
-        prior: String(autopsyPrior),
-        change: formatDelta(diedAutopsy, autopsyPrior),
-        note: "Prior RPPR is autopsies performed in Jul–Dec 2025 extract.",
-      },
-      {
-        metric: "Deaths without autopsy (YTD window)",
-        current: String(diedNo),
-        prior: String(rpprMetrics.neuropath.cohortDeaths - autopsyPrior),
-        change: "—",
-        note: "Prior column approximate from RPPR narrative.",
-      },
-      {
-        metric: "USC SCAN · RPPR admin YTD participants",
-        current: String(scanAdmin),
-        prior: String(scanPriorTarget),
-        change: formatDelta(scanAdmin, scanPriorTarget),
-        note: "Prior uses former grant target (24) before Dec 2026 crosscheck.",
-      },
-      {
-        metric: "CLARiTI · RPPR admin YTD participants",
-        current: String(claritiAdmin),
-        prior: String(claritiPriorTarget),
-        change: formatDelta(claritiAdmin, claritiPriorTarget),
-        note: "Prior uses former grant target (36) before Dec 2026 crosscheck.",
-      },
-      {
-        metric: `New publications (${pubMeta.reportingMonthLabel} sync window)`,
-        current: String(pubs.length),
-        prior: "—",
-        change: "—",
-        note: `window ${pubMeta.windowStart} – ${pubMeta.windowEnd}`,
-      },
-    ],
-    publications: pubs.slice(0, 40).map((p) => ({
-      title: p.title,
-      journal: p.journal,
-      pubDate: p.pubDate,
-      authors: p.authors.slice(0, 6).join(", ") + (p.authors.length > 6 ? ", et al." : ""),
-    })),
-    footnote:
-      "Current column = same JSON as live dashboard (black YTD lock). Prior column = rpprMetrics.json unless noted. Publication list uses isNewThisMonth from the daily sync feed.",
-  };
+  return execSummaryToMeetingReportBlock();
 }
 
 function genescreenRows(timeline: ReportBuildOptions["timeline"]): ReportRow[] {
@@ -403,6 +305,7 @@ export function buildReportBlocks(options: ReportBuildOptions): {
           buildMonthlySnapshotReportBlock(
             monthlySnapshot.current,
             monthlySnapshot.prior,
+            options.monthlySnapshotParts,
           ),
         );
       }
@@ -482,6 +385,15 @@ export function meetingTemplateSpotCheck(): { ok: boolean; errors: string[] } {
 
   const clariti = find("CLARiTI");
   if (clariti?.current !== "14") errors.push(`CLARiTI admin expected 14 got ${clariti?.current}`);
+
+  const buffy = find("Buffy coat");
+  if (buffy?.current !== "203") errors.push(`Buffy YTD expected 203 got ${buffy?.current}`);
+
+  const uds = find("New initial evaluations");
+  if (uds?.current !== "40") errors.push(`UDS new evals expected 40 got ${uds?.current}`);
+
+  const gsNew = block.deltas?.find((d) => d.metric.includes("GeneScreen") && d.metric.includes("new"));
+  if (gsNew?.current !== "92") errors.push(`GeneScreen new expected 92 got ${gsNew?.current}`);
 
   return { ok: errors.length === 0, errors };
 }

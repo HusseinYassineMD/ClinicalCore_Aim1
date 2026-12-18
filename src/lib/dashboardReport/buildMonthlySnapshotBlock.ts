@@ -1,5 +1,9 @@
 import type { ReportBlock, ReportDeltaRow, ReportRow } from "./types";
 import type { MonthlySnapshot, MonthlySnapshotMetrics } from "@/lib/monthlySnapshot/types";
+import {
+  defaultMonthlySnapshotParts,
+  type MonthlySnapshotPartsSelection,
+} from "./monthlySnapshotParts";
 
 const METRIC_LABELS: { key: keyof MonthlySnapshotMetrics; label: string }[] = [
   { key: "newInitialEvaluations", label: "New initial evaluations (UDS YTD)" },
@@ -29,13 +33,16 @@ function delta(current: number | null, prior: number | null): string {
 export function buildMonthlySnapshotReportBlock(
   current: MonthlySnapshot,
   prior: MonthlySnapshot | null,
+  parts: MonthlySnapshotPartsSelection = defaultMonthlySnapshotParts(),
 ): ReportBlock {
-  const deltas: ReportDeltaRow[] = METRIC_LABELS.map(({ key, label }) => ({
-    metric: label,
-    current: fmt(current.metrics[key]),
-    prior: prior ? fmt(prior.metrics[key]) : "—",
-    change: prior ? delta(current.metrics[key], prior.metrics[key]) : "—",
-  }));
+  const deltas: ReportDeltaRow[] = parts["mom-metrics"]
+    ? METRIC_LABELS.map(({ key, label }) => ({
+        metric: label,
+        current: fmt(current.metrics[key]),
+        prior: prior ? fmt(prior.metrics[key]) : "—",
+        change: prior ? delta(current.metrics[key], prior.metrics[key]) : "—",
+      }))
+    : [];
 
   const rows: ReportRow[] = [
     {
@@ -52,7 +59,9 @@ export function buildMonthlySnapshotReportBlock(
     },
   ];
 
-  const budgetRows: ReportRow[] = current.budget.lines.map((line) => ({
+  const budgetRows: ReportRow[] = !parts.budget
+    ? []
+    : current.budget.lines.map((line) => ({
     label: line.label,
     value:
       line.amountUsd == null
@@ -64,13 +73,13 @@ export function buildMonthlySnapshotReportBlock(
           }),
   }));
 
-  if (current.budget.notes.trim()) {
+  if (parts.budget && current.budget.notes.trim()) {
     budgetRows.push({ label: "Budget notes", value: current.budget.notes.trim() });
   }
 
   const listTables: ReportBlock["listTables"] = [];
 
-  if (current.upcomingRec.length > 0) {
+  if (parts["rec-upcoming"] && current.upcomingRec.length > 0) {
     listTables.push({
       heading: "Upcoming REC seminars",
       headers: ["Date", "Speaker", "Title", "Status"],
@@ -79,7 +88,7 @@ export function buildMonthlySnapshotReportBlock(
       })),
     });
   }
-  if (current.upcomingOre.length > 0) {
+  if (parts["ore-upcoming"] && current.upcomingOre.length > 0) {
     listTables.push({
       heading: "Upcoming ORE community events (manual)",
       headers: ["Date", "Title", "Location", "Notes"],
@@ -88,7 +97,7 @@ export function buildMonthlySnapshotReportBlock(
       })),
     });
   }
-  if (current.fundingOpportunities.length > 0) {
+  if (parts["funding-upcoming"] && current.fundingOpportunities.length > 0) {
     listTables.push({
       heading: "Upcoming funding opportunities (manual)",
       headers: ["Title", "Agency", "Due", "Amount", "Notes"],
