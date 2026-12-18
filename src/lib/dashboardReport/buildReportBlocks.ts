@@ -17,6 +17,7 @@ import {
   PRIOR_RPPR_LABEL,
   REPORT_SECTIONS,
 } from "./reportCatalog";
+import { buildMonthlySnapshotReportBlock } from "./buildMonthlySnapshotBlock";
 import type {
   ReportBlock,
   ReportBuildOptions,
@@ -372,7 +373,10 @@ function periodLabel(timeline: ReportBuildOptions["timeline"]): string {
 }
 
 const builders: Record<
-  Exclude<ReportSectionId, "meeting-template" | "publications">,
+  Exclude<
+    ReportSectionId,
+    "meeting-template" | "publications" | "monthly-snapshot"
+  >,
   (timeline: ReportBuildOptions["timeline"]) => ReportRow[]
 > = {
   "recruitment-genescreen": genescreenRows,
@@ -389,10 +393,21 @@ export function buildReportBlocks(options: ReportBuildOptions): {
   blocks: ReportBlock[];
   meta: { stamp: string; published: string; generatedAt: string };
 } {
-  const { timeline, sectionIds } = options;
+  const { timeline, sectionIds, monthlySnapshot } = options;
   const blocks: ReportBlock[] = [];
 
   for (const id of sectionIds) {
+    if (id === "monthly-snapshot") {
+      if (monthlySnapshot?.current) {
+        blocks.push(
+          buildMonthlySnapshotReportBlock(
+            monthlySnapshot.current,
+            monthlySnapshot.prior,
+          ),
+        );
+      }
+      continue;
+    }
     if (id === "meeting-template") {
       blocks.push(buildMeetingTemplate());
       continue;

@@ -13,7 +13,11 @@ import {
   REPORT_SECTIONS,
 } from "@/lib/dashboardReport/reportCatalog";
 import { downloadDashboardReportPdf } from "@/lib/dashboardReport/generateReportPdf";
-import type { ReportSectionId, ReportTimeline } from "@/lib/dashboardReport/types";
+import type {
+  ReportSectionId,
+  ReportTimeline,
+} from "@/lib/dashboardReport/types";
+import type { MonthlySnapshot } from "@/lib/monthlySnapshot/types";
 
 const TIMELINE_OPTIONS: { id: ReportTimeline; label: string; hint: string }[] = [
   {
@@ -33,7 +37,16 @@ const TIMELINE_OPTIONS: { id: ReportTimeline; label: string; hint: string }[] = 
   },
 ];
 
-export default function DashboardReportBuilder() {
+interface DashboardReportBuilderProps {
+  monthlySnapshot?: {
+    current: MonthlySnapshot;
+    prior: MonthlySnapshot | null;
+  };
+}
+
+export default function DashboardReportBuilder({
+  monthlySnapshot,
+}: DashboardReportBuilderProps) {
   const [timeline, setTimeline] = useState<ReportTimeline>("blackYtd");
   const [selected, setSelected] = useState<Set<ReportSectionId>>(
     () => new Set(defaultSectionIds()),
@@ -64,7 +77,20 @@ export default function DashboardReportBuilder() {
     setBusy(true);
     try {
       const sectionIds = Array.from(selected);
-      const { blocks, meta } = buildReportBlocks({ timeline, sectionIds });
+      if (
+        sectionIds.includes("monthly-snapshot") &&
+        !monthlySnapshot?.current
+      ) {
+        setError("Monthly snapshot: set month and fields above, then try again.");
+        setBusy(false);
+        return;
+      }
+
+      const { blocks, meta } = buildReportBlocks({
+        timeline,
+        sectionIds,
+        monthlySnapshot,
+      });
       const timelineLabel =
         TIMELINE_OPTIONS.find((t) => t.id === timeline)?.hint ?? timeline;
       const slug = timeline === "priorRppr" ? "prior-rppr" : "black-ytd";

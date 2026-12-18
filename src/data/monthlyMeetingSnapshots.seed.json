@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "snapshots": [
+    {
+      "monthKey": "2026-11",
+      "monthLabel": "November 2026",
+      "capturedAt": "2026-11-30T12:00:00.000Z",
+      "metrics": {
+        "newInitialEvaluations": 40,
+        "participantsWithUdsVisit": 310,
+        "geneScreenRegistryTotal": 757,
+        "geneScreenNewMembersYtd": 92,
+        "uscScanAdminYtd": 26,
+        "claritiAdminYtd": 14,
+        "autopsiesDiedWith": 7,
+        "autopsiesDiedWithout": 1,
+        "brsNewConsents": 5,
+        "brsCurrentEnrollment": 225
+      },
+      "upcomingRec": [],
+      "upcomingOre": [],
+      "fundingOpportunities": [],
+      "budget": {
+        "notes": "Seed baseline — replace when you save November with your $ inputs.",
+        "lines": []
+      }
+    }
+  ]
+}

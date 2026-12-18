@@ -6,6 +6,13 @@ export const REPORT_SECTIONS: ReportSectionDef[] = [
     label: "Meeting template · changes since prior RPPR",
     description:
       "GeneScreen, active ADRC, autopsies, SCAN / CLARiTI, and new publications — current black YTD vs last RPPR period.",
+    defaultSelected: false,
+  },
+  {
+    id: "monthly-snapshot",
+    label: "Monthly meeting snapshot",
+    description:
+      "Month-over-month metrics, upcoming REC / ORE / funding, and your budget $ lines (save on this page first).",
     defaultSelected: true,
   },
   {

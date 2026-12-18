@@ -1,6 +1,6 @@
 import DashboardNav from "@/components/DashboardNav";
 import SitePeriodStrip from "@/components/SitePeriodStrip";
-import DashboardReportBuilder from "@/components/DashboardReportBuilder";
+import ReportsPageClient from "@/components/ReportsPageClient";
 
 export default function ReportsPage() {
   return (
@@ -23,7 +23,7 @@ export default function ReportsPage() {
       <SitePeriodStrip />
 
       <main className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
-        <DashboardReportBuilder />
+        <ReportsPageClient />
       </main>
     </div>
   );

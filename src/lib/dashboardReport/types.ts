@@ -3,6 +3,7 @@ export type ReportTimeline = "blackYtd" | "priorRppr" | "both";
 
 export type ReportSectionId =
   | "meeting-template"
+  | "monthly-snapshot"
   | "recruitment-genescreen"
   | "recruitment-adrc"
   | "demographics-active"
@@ -41,6 +42,10 @@ export interface PublicationReportRow {
   authors: string;
 }
 
+export interface MonthlySnapshotListRow {
+  cols: string[];
+}
+
 export interface ReportBlock {
   id: ReportSectionId;
   title: string;
@@ -49,9 +54,14 @@ export interface ReportBlock {
   deltas?: ReportDeltaRow[];
   publications?: PublicationReportRow[];
   footnote?: string;
+  listTables?: { heading: string; headers: string[]; rows: MonthlySnapshotListRow[] }[];
 }
 
 export interface ReportBuildOptions {
   timeline: ReportTimeline;
   sectionIds: ReportSectionId[];
+  monthlySnapshot?: {
+    current: import("@/lib/monthlySnapshot/types").MonthlySnapshot;
+    prior: import("@/lib/monthlySnapshot/types").MonthlySnapshot | null;
+  };
 }

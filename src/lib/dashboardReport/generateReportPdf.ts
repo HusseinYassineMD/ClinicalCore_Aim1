@@ -80,10 +80,19 @@ export async function downloadDashboardReportPdf(bundle: PdfBundle): Promise<voi
     y += 6;
 
     if (block.deltas && block.deltas.length > 0) {
+      const deltaHead =
+        block.id === "monthly-snapshot"
+          ? ["Metric", "This month", "Prior saved month", "Change"]
+          : [
+              "Metric",
+              "Current (black YTD)",
+              "Prior RPPR / baseline",
+              "Change",
+            ];
       autoTable(doc, {
         startY: y,
         margin: { left: margin, right: margin },
-        head: [["Metric", "Current (black YTD)", "Prior RPPR / baseline", "Change"]],
+        head: [deltaHead],
         body: block.deltas.map((d) => [
           d.metric,
           d.current,
@@ -131,6 +140,26 @@ export async function downloadDashboardReportPdf(bundle: PdfBundle): Promise<voi
       });
       y = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable
         .finalY + 12;
+    }
+
+    if (block.listTables && block.listTables.length > 0) {
+      for (const table of block.listTables) {
+        ensureSpace(24);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10);
+        doc.text(table.heading, margin, y);
+        y += 14;
+        autoTable(doc, {
+          startY: y,
+          margin: { left: margin, right: margin },
+          head: [table.headers],
+          body: table.rows.map((r) => r.cols),
+          styles: { fontSize: 7, cellPadding: 3, overflow: "linebreak" },
+          headStyles: { fillColor: [46, 125, 110] },
+        });
+        y = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable
+          .finalY + 12;
+      }
     }
 
     if (block.publications && block.publications.length > 0) {
