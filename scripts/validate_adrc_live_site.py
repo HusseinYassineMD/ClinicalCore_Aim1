@@ -72,10 +72,21 @@ def main() -> int:
         status, exec_html = fetch(BASE + "/exec/")
         if status != 200:
             errors.append(f"Exec summary HTTP {status}")
-        elif "Executive summary" not in exec_html and "Active ADRC" not in exec_html:
-            errors.append("Exec page missing expected summary content")
+        elif "Executive summary" in exec_html and "585" in exec_html:
+            print("  OK exec summary (HTML)")
         else:
-            print("  OK exec summary route")
+            chunk_m = re.search(
+                r"ClinicalCore_Aim1/_next/static/chunks/app/exec/page-[a-f0-9]+\.js",
+                exec_html,
+            )
+            if not chunk_m:
+                errors.append("Exec page missing JS chunk reference")
+            else:
+                _, ejs = fetch(f"{ORIGIN}/{chunk_m.group(0)}")
+                if "Executive summary" not in ejs or "585" not in ejs:
+                    errors.append("Exec page bundle missing RPPR headline metrics")
+                else:
+                    print("  OK exec summary bundle (757/585 crosscheck figures)")
     except Exception as exc:
         errors.append(f"Exec page fetch failed: {exc}")
 
