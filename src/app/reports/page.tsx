@@ -1,12 +1,12 @@
 import DashboardNav from "@/components/DashboardNav";
 import SitePeriodStrip from "@/components/SitePeriodStrip";
 import ReportsPageClient from "@/components/ReportsPageClient";
-import CpbhPageBanner from "@/components/CpbhPageBanner";
+import AdrcPageBanner from "@/components/AdrcPageBanner";
 
 export default function ReportsPage() {
   return (
     <div className="min-h-screen flex flex-col bg-cpbh-mist/15">
-      <CpbhPageBanner
+      <AdrcPageBanner
         title="Download reports"
         subtitle="Build a meeting-ready PDF from dashboard data — black YTD or last RPPR period. Choose presets, monthly doc parts, or mix sections in one file."
       />

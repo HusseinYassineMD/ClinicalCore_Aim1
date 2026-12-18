@@ -1,6 +1,6 @@
 import type { ReportBlock } from "./types";
-import { CPBH_BRAND } from "@/lib/cpbhBrand";
-import { drawCpbhPdfBanner, drawCpbhPdfFooter } from "./cpbhPdfBanner";
+import { ADRC_BRAND } from "@/lib/adrcBrand";
+import { drawAdrcPdfBanner, drawAdrcPdfFooter } from "./adrcPdfBanner";
 
 export interface PdfBundle {
   blocks: ReportBlock[];
@@ -34,12 +34,12 @@ export async function downloadDashboardReportPdf(bundle: PdfBundle): Promise<voi
   const margin = 48;
   const footerReserve = 40;
 
-  let y = drawCpbhPdfBanner(
+  let y = await drawAdrcPdfBanner(
     doc,
     {
       title: "Dashboard metrics report",
       subtitle:
-        "Meeting-ready export from USC ADRC Clinical Core Aim 1 · same JSON as the live dashboard (not UI screenshots).",
+        `Meeting-ready ${ADRC_BRAND.clinicalCore} export · same JSON as the live dashboard (not UI screenshots).`,
       timelineLabel: bundle.timelineLabel,
       generatedAt: bundle.meta.generatedAt,
       published: bundle.meta.published,
@@ -53,7 +53,7 @@ export async function downloadDashboardReportPdf(bundle: PdfBundle): Promise<voi
     if (y + needed > pageHeight - margin - footerReserve) {
       doc.addPage();
       y = margin;
-      doc.setDrawColor(61, 139, 139);
+      doc.setDrawColor(255, 204, 0);
       doc.setLineWidth(2);
       doc.line(0, 0, doc.internal.pageSize.getWidth(), 0);
       y += 8;
@@ -63,7 +63,7 @@ export async function downloadDashboardReportPdf(bundle: PdfBundle): Promise<voi
   doc.setFont("helvetica", "italic");
   doc.setFontSize(8);
   doc.setTextColor(90, 90, 100);
-  const note = `${CPBH_BRAND.clinicalCore}`;
+  const note = ADRC_BRAND.name;
   ensureSpace(12);
   doc.text(note, margin, y);
   doc.setTextColor(0, 0, 0);
@@ -107,7 +107,7 @@ export async function downloadDashboardReportPdf(bundle: PdfBundle): Promise<voi
           d.change,
         ]),
         styles: { fontSize: 8, cellPadding: 4 },
-        headStyles: { fillColor: [26, 39, 68] },
+        headStyles: { fillColor: [153, 0, 0] },
         columnStyles: {
           0: { cellWidth: 200 },
           1: { cellWidth: 70 },
@@ -142,7 +142,7 @@ export async function downloadDashboardReportPdf(bundle: PdfBundle): Promise<voi
         head: [["Metric", "Value"]],
         body: block.rows.map((r) => [r.label, r.value]),
         styles: { fontSize: 9, cellPadding: 4 },
-        headStyles: { fillColor: [26, 39, 68] },
+        headStyles: { fillColor: [153, 0, 0] },
         columnStyles: { 0: { cellWidth: 280 } },
       });
       y = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable
@@ -162,7 +162,7 @@ export async function downloadDashboardReportPdf(bundle: PdfBundle): Promise<voi
           head: [table.headers],
           body: table.rows.map((r) => r.cols),
           styles: { fontSize: 7, cellPadding: 3, overflow: "linebreak" },
-          headStyles: { fillColor: [61, 139, 139] },
+          headStyles: { fillColor: [110, 0, 0] },
         });
         y = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable
           .finalY + 12;
@@ -186,7 +186,7 @@ export async function downloadDashboardReportPdf(bundle: PdfBundle): Promise<voi
           p.authors,
         ]),
         styles: { fontSize: 7, cellPadding: 3, overflow: "linebreak" },
-        headStyles: { fillColor: [26, 39, 68] },
+        headStyles: { fillColor: [153, 0, 0] },
         columnStyles: {
           0: { cellWidth: 200 },
           1: { cellWidth: 90 },
@@ -214,7 +214,7 @@ export async function downloadDashboardReportPdf(bundle: PdfBundle): Promise<voi
   const pageCount = doc.getNumberOfPages();
   for (let i = 1; i <= pageCount; i++) {
     doc.setPage(i);
-    drawCpbhPdfFooter(doc, i, pageCount, margin);
+    drawAdrcPdfFooter(doc, i, pageCount, margin);
   }
 
   doc.save(bundle.filename);
