@@ -1,20 +1,20 @@
 {
   "meta": {
-    "lastSync": "2026-12-19T13:47:32Z",
+    "lastSync": "2026-12-20T14:01:01Z",
     "reportingMonth": "2026-11",
     "reportingMonthLabel": "November 2026",
     "windowStart": "2026-11-01",
-    "windowEnd": "2026-12-19",
+    "windowEnd": "2026-12-20",
     "rosterSource": "data/reference/adrc/adrcPayrollRoster.json",
     "keywordsSource": "data/reference/adrc/adrcPublicationKeywords.json",
     "rosterCount": 31,
     "apis": "PubMed E-utilities \u00b7 NIH RePORTER v2",
     "syncSchedule": "Daily GitHub Actions (08:00 UTC) \u00b7 manual workflow_dispatch",
     "liveFeedPath": "public/data/adrcPublicationsGrants.json",
-    "newPublicationsThisMonth": 23,
+    "newPublicationsThisMonth": 35,
     "newGrantsThisMonth": 0,
-    "totalPublicationsInFeed": 183,
-    "totalGrantsInFeed": 197,
+    "totalPublicationsInFeed": 195,
+    "totalGrantsInFeed": 198,
     "uniqueScholarsInPublicationFeed": 27
   },
   "publications": [
@@ -5265,6 +5265,454 @@
       ]
     },
     {
+      "pmid": "43215726",
+      "title": "Abstract Supplement: Public Health",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Li D",
+        "Ho PC",
+        "Han X",
+        "Cheng PL",
+        "Asian Cohort for Alzheimer\u2019s Disease Study",
+        "Chui H",
+        "Park VMT",
+        "Chow TW",
+        "Yu WH",
+        "Wang LS",
+        "Lee WP",
+        "Jun GR"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43215726/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": true,
+      "rosterMatches": [
+        {
+          "personId": "chui-helena",
+          "personName": "Helena Chui, MD",
+          "adrcCores": [
+            "Administration Core"
+          ]
+        }
+      ],
+      "personId": "chui-helena",
+      "personName": "Helena Chui, MD",
+      "adrcCores": [
+        "Administration Core"
+      ]
+    },
+    {
+      "pmid": "43215431",
+      "title": "Abstract Supplement: Public Health",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Ho PC",
+        "Tee BL",
+        "Li C",
+        "Gu Y",
+        "Yokoyama JS",
+        "Reyes-Dumeyer D",
+        "McManus ZD",
+        "Faber KM",
+        "Lee WP",
+        "Song YE",
+        "Tzuang M",
+        "Vardarajan BN"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43215431/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": true,
+      "rosterMatches": [
+        {
+          "personId": "chui-helena",
+          "personName": "Helena Chui, MD",
+          "adrcCores": [
+            "Administration Core"
+          ]
+        }
+      ],
+      "personId": "chui-helena",
+      "personName": "Helena Chui, MD",
+      "adrcCores": [
+        "Administration Core"
+      ]
+    },
+    {
+      "pmid": "43215584",
+      "title": "Abstract Supplement: Public Health",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Wang X",
+        "Samieri C",
+        "Allen NB",
+        "Stephen JJ",
+        "Peterson EA",
+        "Zmora R",
+        "Scholtens D",
+        "Sedaghat S",
+        "Giorgio K",
+        "Seshadri S",
+        "Satizabal CL",
+        "Himali JJ"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43215584/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": true,
+      "rosterMatches": [
+        {
+          "personId": "yassine-hussein",
+          "personName": "Hussein Yassine, MD",
+          "adrcCores": [
+            "REC Core"
+          ]
+        },
+        {
+          "personId": "wang-xinhui",
+          "personName": "Xinhui Wang, PhD",
+          "adrcCores": [
+            "Data Core"
+          ]
+        }
+      ],
+      "personId": "yassine-hussein",
+      "personName": "Hussein Yassine, MD",
+      "adrcCores": [
+        "REC Core"
+      ]
+    },
+    {
+      "pmid": "43215491",
+      "title": "Abstract Supplement: Public Health",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Espeland M",
+        "Neiberg R",
+        "Carmichael OT",
+        "Yasar S",
+        "Hayden K",
+        "Chen H",
+        "Rapp SR",
+        "Sachs B",
+        "Momoh C",
+        "Yassine HN",
+        "Bennett W",
+        "Mielke M"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43215491/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": true,
+      "rosterMatches": [
+        {
+          "personId": "yassine-hussein",
+          "personName": "Hussein Yassine, MD",
+          "adrcCores": [
+            "REC Core"
+          ]
+        }
+      ],
+      "personId": "yassine-hussein",
+      "personName": "Hussein Yassine, MD",
+      "adrcCores": [
+        "REC Core"
+      ]
+    },
+    {
+      "pmid": "43215932",
+      "title": "Abstract Supplement: Public Health",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Juramt N",
+        "Zahodne LB",
+        "Nichols E",
+        "Lynch KM",
+        "Liu Y",
+        "Lee J",
+        "Aksman LM",
+        "Kobayashi LC"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43215932/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": true,
+      "rosterMatches": [
+        {
+          "personId": "lynch-kirsten",
+          "personName": "Kirsten Lynch, PhD",
+          "adrcCores": [
+            "Imaging Core"
+          ]
+        },
+        {
+          "personId": "aksman-leon",
+          "personName": "Leon Aksman, PhD",
+          "adrcCores": [
+            "Data Core"
+          ]
+        }
+      ],
+      "personId": "lynch-kirsten",
+      "personName": "Kirsten Lynch, PhD",
+      "adrcCores": [
+        "Imaging Core"
+      ]
+    },
+    {
+      "pmid": "43215943",
+      "title": "Abstract Supplement: Public Health",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Strangmann I",
+        "Snider M",
+        "Lynch K",
+        "Liu Y",
+        "Khobragade P",
+        "Banerjee J",
+        "Nichols E",
+        "Meijer E",
+        "Lee J",
+        "Aksman L",
+        "Renter\u00eda MA"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43215943/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": true,
+      "rosterMatches": [
+        {
+          "personId": "lynch-kirsten",
+          "personName": "Kirsten Lynch, PhD",
+          "adrcCores": [
+            "Imaging Core"
+          ]
+        },
+        {
+          "personId": "aksman-leon",
+          "personName": "Leon Aksman, PhD",
+          "adrcCores": [
+            "Data Core"
+          ]
+        }
+      ],
+      "personId": "lynch-kirsten",
+      "personName": "Kirsten Lynch, PhD",
+      "adrcCores": [
+        "Imaging Core"
+      ]
+    },
+    {
+      "pmid": "43215289",
+      "title": "Abstract Supplement: Public Health",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Flanders MD",
+        "Sims KD",
+        "Murchland AR",
+        "Allen IE",
+        "Caunca MR",
+        "Valentin CM",
+        "Schneider L",
+        "Ackley SF"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43215289/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": true,
+      "rosterMatches": [
+        {
+          "personId": "schneider-lon",
+          "personName": "Lon Schneider, MD",
+          "adrcCores": [
+            "Clinical Core"
+          ]
+        }
+      ],
+      "personId": "schneider-lon",
+      "personName": "Lon Schneider, MD",
+      "adrcCores": [
+        "Clinical Core"
+      ]
+    },
+    {
+      "pmid": "43215717",
+      "title": "Abstract Supplement: Public Health",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Lee AR",
+        "Otte RC",
+        "Zuelsdorff ML",
+        "Soneye O",
+        "Salamat S",
+        "Ketchum FB",
+        "Rissman RA",
+        "Bendlin BB",
+        "Kind AJ",
+        "Powell R"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43215717/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": true,
+      "rosterMatches": [
+        {
+          "personId": "rissman-robert",
+          "personName": "Robert Rissman, PhD",
+          "adrcCores": [
+            "Biomarker Core"
+          ]
+        }
+      ],
+      "personId": "rissman-robert",
+      "personName": "Robert Rissman, PhD",
+      "adrcCores": [
+        "Biomarker Core"
+      ]
+    },
+    {
+      "pmid": "43215861",
+      "title": "Abstract Supplement: Public Health",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Renter\u00eda MA",
+        "Snider M",
+        "Strangmann I",
+        "Nichols E",
+        "Meijer E",
+        "Khobragade P",
+        "Aksman L",
+        "Lee J"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43215861/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": true,
+      "rosterMatches": [
+        {
+          "personId": "aksman-leon",
+          "personName": "Leon Aksman, PhD",
+          "adrcCores": [
+            "Data Core"
+          ]
+        }
+      ],
+      "personId": "aksman-leon",
+      "personName": "Leon Aksman, PhD",
+      "adrcCores": [
+        "Data Core"
+      ]
+    },
+    {
+      "pmid": "43215532",
+      "title": "Abstract Supplement: Public Health",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Magid HSA",
+        "Xu M",
+        "Wang WL",
+        "Haye S",
+        "Thunell J",
+        "Zissimopoulos J"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43215532/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": true,
+      "rosterMatches": [
+        {
+          "personId": "zissimopoulos-julie",
+          "personName": "Julie Zissimopoulos",
+          "adrcCores": [
+            "REC Core"
+          ]
+        }
+      ],
+      "personId": "zissimopoulos-julie",
+      "personName": "Julie Zissimopoulos",
+      "adrcCores": [
+        "REC Core"
+      ]
+    },
+    {
+      "pmid": "43215351",
+      "title": "Abstract Supplement: Public Health",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Cui M",
+        "Thunell J",
+        "Tysinger B",
+        "Heun-Johnson H",
+        "Leaf DE",
+        "Joyce G",
+        "Jacobson M",
+        "Haye S",
+        "Zissimopoulos J"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43215351/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": true,
+      "rosterMatches": [
+        {
+          "personId": "zissimopoulos-julie",
+          "personName": "Julie Zissimopoulos",
+          "adrcCores": [
+            "REC Core"
+          ]
+        }
+      ],
+      "personId": "zissimopoulos-julie",
+      "personName": "Julie Zissimopoulos",
+      "adrcCores": [
+        "REC Core"
+      ]
+    },
+    {
       "pmid": "43213070",
       "title": "Abstract Supplement: Drug Development",
       "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
@@ -5280,7 +5728,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43213070/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "yassine-hussein",
@@ -5310,7 +5758,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43213082/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "schneider-lon",
@@ -5343,7 +5791,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43213166/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "aranda-maria",
@@ -5381,7 +5829,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43213092/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "rissman-robert",
@@ -5419,7 +5867,79 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43210418/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
+      "rosterMatches": [
+        {
+          "personId": "zissimopoulos-julie",
+          "personName": "Julie Zissimopoulos",
+          "adrcCores": [
+            "REC Core"
+          ]
+        }
+      ],
+      "personId": "zissimopoulos-julie",
+      "personName": "Julie Zissimopoulos",
+      "adrcCores": [
+        "REC Core"
+      ]
+    },
+    {
+      "pmid": "43210417",
+      "title": "Abstract Supplement: Dementia Care and Psychosocial Factors",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Zissimopoulos J",
+        "Lu X",
+        "Joyce G",
+        "Tysinger B",
+        "Jacobson M",
+        "Montano-Campos F",
+        "Bennett D"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia",
+        "dementia care"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43210417/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": false,
+      "rosterMatches": [
+        {
+          "personId": "zissimopoulos-julie",
+          "personName": "Julie Zissimopoulos",
+          "adrcCores": [
+            "REC Core"
+          ]
+        }
+      ],
+      "personId": "zissimopoulos-julie",
+      "personName": "Julie Zissimopoulos",
+      "adrcCores": [
+        "REC Core"
+      ]
+    },
+    {
+      "pmid": "43212372",
+      "title": "Abstract Supplement: Dementia Care and Psychosocial Factors",
+      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+      "pubDate": "2026 Dec",
+      "authors": [
+        "Chen AC",
+        "Haye S",
+        "Joyce G",
+        "Thunell J",
+        "Zissimopoulos J"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "dementia",
+        "dementia care"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43212372/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "zissimopoulos-julie",
@@ -5457,7 +5977,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43212392/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "zissimopoulos-julie",
@@ -5474,52 +5994,14 @@
       ]
     },
     {
-      "pmid": "43210417",
+      "pmid": "43216178",
       "title": "Abstract Supplement: Dementia Care and Psychosocial Factors",
       "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
       "pubDate": "2026 Dec",
       "authors": [
-        "Zissimopoulos J",
-        "Lu X",
-        "Joyce G",
-        "Tysinger B",
-        "Jacobson M",
-        "Montano-Campos F",
-        "Bennett D"
-      ],
-      "matchedKeywords": [
-        "alzheimer",
-        "dementia",
-        "dementia care"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43210417/",
-      "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
-      "rosterMatches": [
-        {
-          "personId": "zissimopoulos-julie",
-          "personName": "Julie Zissimopoulos",
-          "adrcCores": [
-            "REC Core"
-          ]
-        }
-      ],
-      "personId": "zissimopoulos-julie",
-      "personName": "Julie Zissimopoulos",
-      "adrcCores": [
-        "REC Core"
-      ]
-    },
-    {
-      "pmid": "43212372",
-      "title": "Abstract Supplement: Dementia Care and Psychosocial Factors",
-      "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
-      "pubDate": "2026 Dec",
-      "authors": [
-        "Chen AC",
-        "Haye S",
-        "Joyce G",
         "Thunell J",
+        "Haye S",
+        "Jacobson M",
         "Zissimopoulos J"
       ],
       "matchedKeywords": [
@@ -5527,7 +6009,7 @@
         "dementia",
         "dementia care"
       ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43212372/",
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43216178/",
       "isNewThisMonth": true,
       "firstSeenOnDashboard": true,
       "rosterMatches": [
@@ -10041,17 +10523,17 @@
       "firstSeenOnDashboard": false
     },
     {
-      "applId": 10641166,
-      "projectNum": "3P30AG066530-03S2",
+      "applId": 10421447,
+      "projectNum": "5P30AG066530-03",
       "title": "Alzheimer Disease Research Center",
       "piName": "HELENA Chang CHUI",
       "activityCode": "P30",
       "organization": "UNIVERSITY OF SOUTHERN CALIFORNIA",
       "projectStartDate": "2020-09-01T00:00:00",
       "projectEndDate": "2025-02-28T00:00:00",
-      "awardAmount": 58549,
+      "awardAmount": 3231581,
       "agencyCode": "NIH",
-      "url": "https://reporter.nih.gov/project-details/10641166",
+      "url": "https://reporter.nih.gov/project-details/10421447",
       "personId": "chui-helena",
       "personName": "Helena Chui, MD",
       "adrcCores": [
@@ -10070,17 +10552,17 @@
       "firstSeenOnDashboard": false
     },
     {
-      "applId": 10421447,
-      "projectNum": "5P30AG066530-03",
+      "applId": 10641166,
+      "projectNum": "3P30AG066530-03S2",
       "title": "Alzheimer Disease Research Center",
       "piName": "HELENA Chang CHUI",
       "activityCode": "P30",
       "organization": "UNIVERSITY OF SOUTHERN CALIFORNIA",
       "projectStartDate": "2020-09-01T00:00:00",
       "projectEndDate": "2025-02-28T00:00:00",
-      "awardAmount": 3231581,
+      "awardAmount": 58549,
       "agencyCode": "NIH",
-      "url": "https://reporter.nih.gov/project-details/10421447",
+      "url": "https://reporter.nih.gov/project-details/10641166",
       "personId": "chui-helena",
       "personName": "Helena Chui, MD",
       "adrcCores": [
@@ -13236,6 +13718,35 @@
       "firstSeenOnDashboard": false
     },
     {
+      "applId": 10729645,
+      "projectNum": "2P30AG043073-11",
+      "title": "University of Southern California Alzheimer\u2019s Disease (AD) and Alzheimer\u2019s Disease-Related Dementias (ADRD) Resource Center for Minority Aging Research (USC AD/ADRD RCMAR)",
+      "piName": "JULIE M ZISSIMOPOULOS",
+      "activityCode": "P30",
+      "organization": "UNIVERSITY OF SOUTHERN CALIFORNIA",
+      "projectStartDate": "2012-09-01T00:00:00",
+      "projectEndDate": "2028-06-30T00:00:00",
+      "awardAmount": 266814,
+      "agencyCode": "NIH",
+      "url": "https://reporter.nih.gov/project-details/10729645",
+      "personId": "zissimopoulos-julie",
+      "personName": "Julie Zissimopoulos",
+      "adrcCores": [
+        "REC Core"
+      ],
+      "rosterMatches": [
+        {
+          "personId": "zissimopoulos-julie",
+          "personName": "Julie Zissimopoulos",
+          "adrcCores": [
+            "REC Core"
+          ]
+        }
+      ],
+      "isNewThisMonth": false,
+      "firstSeenOnDashboard": false
+    },
+    {
       "applId": 10232069,
       "projectNum": "5R01AG018440-20",
       "title": "a-Synuclein vulnerability mechanisms and therapeutics in Alzheimer's Disease",
@@ -13356,7 +13867,7 @@
     {
       "keyword": "alzheimer",
       "uniqueScholars": 24,
-      "publicationCount": 107,
+      "publicationCount": 119,
       "scholarPersonIds": [
         "aksman-leon",
         "aranda-maria",
@@ -13438,8 +13949,8 @@
     },
     {
       "keyword": "dementia",
-      "uniqueScholars": 15,
-      "publicationCount": 62,
+      "uniqueScholars": 16,
+      "publicationCount": 74,
       "scholarPersonIds": [
         "aksman-leon",
         "aranda-maria",
@@ -13454,6 +13965,7 @@
         "schneider-lon",
         "sheikh-bahaei-nasim",
         "toga-arthur",
+        "wang-xinhui",
         "yassine-hussein",
         "zissimopoulos-julie"
       ]
