@@ -1,10 +1,10 @@
 {
   "meta": {
-    "lastSync": "2026-12-22T15:30:22Z",
+    "lastSync": "2026-12-23T15:27:45Z",
     "reportingMonth": "2026-11",
     "reportingMonthLabel": "November 2026",
     "windowStart": "2026-11-01",
-    "windowEnd": "2026-12-22",
+    "windowEnd": "2026-12-23",
     "rosterSource": "data/reference/adrc/adrcPayrollRoster.json",
     "keywordsSource": "data/reference/adrc/adrcPublicationKeywords.json",
     "rosterCount": 31,
@@ -14,7 +14,7 @@
     "newPublicationsThisMonth": 15,
     "newGrantsThisMonth": 0,
     "totalPublicationsInFeed": 175,
-    "totalGrantsInFeed": 195,
+    "totalGrantsInFeed": 196,
     "uniqueScholarsInPublicationFeed": 27
   },
   "publications": [
@@ -6699,6 +6699,54 @@
       ]
     },
     {
+      "pmid": "43226341",
+      "title": "Advanced quantitative mapping of Alzheimer's disease neuropathology and microglial activation in post-mortem hippocampal tissue",
+      "journal": "Scientific reports",
+      "pubDate": "2026",
+      "authors": [
+        "Stephen TL",
+        "Korobkova L",
+        "Nguyen K",
+        "Mehta S",
+        "Pachicano M",
+        "Jones KT",
+        "Breningstall B",
+        "Hawes D",
+        "Cabeen RP",
+        "Bienkowski MS"
+      ],
+      "matchedKeywords": [
+        "alzheimer",
+        "alzheimer's disease",
+        "microglia",
+        "neuropathology"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43226341/",
+      "isNewThisMonth": false,
+      "firstSeenOnDashboard": true,
+      "rosterMatches": [
+        {
+          "personId": "hawes-debra",
+          "personName": "Debra Hawes, MD",
+          "adrcCores": [
+            "Neuropathology Core"
+          ]
+        },
+        {
+          "personId": "bienkowski-michael",
+          "personName": "Michael Bienkowski, PhD",
+          "adrcCores": [
+            "Neuropathology Core"
+          ]
+        }
+      ],
+      "personId": "hawes-debra",
+      "personName": "Debra Hawes, MD",
+      "adrcCores": [
+        "Neuropathology Core"
+      ]
+    },
+    {
       "pmid": "42564156",
       "title": "APOE \u03b54, physical activity, and the brain: a review of systematic reviews",
       "journal": "Frontiers in aging neuroscience",
@@ -7047,46 +7095,6 @@
       "personName": "Julie Zissimopoulos",
       "adrcCores": [
         "REC Core"
-      ]
-    },
-    {
-      "pmid": "41246204",
-      "title": "Comparing two deep learning algorithms for acute infarct segmentation on diffusion-weighted imaging in routine clinical practice",
-      "journal": "Digital health",
-      "pubDate": "2025 Jan-Dec",
-      "authors": [
-        "Kim H",
-        "Lee M",
-        "Lee H",
-        "Chung J",
-        "Jeong SW",
-        "Gwak DS",
-        "Kim BJ",
-        "Kim JT",
-        "Hong KS",
-        "Lee KB",
-        "Park TH",
-        "Park SS"
-      ],
-      "matchedKeywords": [
-        "aging"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/41246204/",
-      "isNewThisMonth": false,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "kim-hosung",
-          "personName": "Hosung (Ho Sung) Kim, PhD",
-          "adrcCores": [
-            "REC Core Development Project"
-          ]
-        }
-      ],
-      "personId": "kim-hosung",
-      "personName": "Hosung (Ho Sung) Kim, PhD",
-      "adrcCores": [
-        "REC Core Development Project"
       ]
     },
     {
@@ -12373,6 +12381,37 @@
       "firstSeenOnDashboard": false
     },
     {
+      "applId": 10621706,
+      "projectNum": "5P01AG052350-07",
+      "title": "Core C - Neuroimaging and Informatics",
+      "piName": "ARTHUR W TOGA",
+      "activityCode": "P01",
+      "organization": "UNIVERSITY OF SOUTHERN CALIFORNIA",
+      "projectStartDate": "2016-09-30T00:00:00",
+      "projectEndDate": "2028-03-31T00:00:00",
+      "awardAmount": 250226,
+      "agencyCode": "NIH",
+      "url": "https://reporter.nih.gov/project-details/10621706",
+      "personId": "toga-arthur",
+      "personName": "Arthur W. Toga, PhD",
+      "adrcCores": [
+        "Data Core",
+        "Imaging Core"
+      ],
+      "rosterMatches": [
+        {
+          "personId": "toga-arthur",
+          "personName": "Arthur W. Toga, PhD",
+          "adrcCores": [
+            "Data Core",
+            "Imaging Core"
+          ]
+        }
+      ],
+      "isNewThisMonth": false,
+      "firstSeenOnDashboard": false
+    },
+    {
       "applId": 11046633,
       "projectNum": "5R01EB022744-07",
       "title": "Surface-Based Fiber Tracking and Modeling Techniques for Mapping the Superficial White Matter Connectome with Diffusion MRI",
@@ -13015,7 +13054,7 @@
     {
       "keyword": "alzheimer",
       "uniqueScholars": 23,
-      "publicationCount": 99,
+      "publicationCount": 100,
       "scholarPersonIds": [
         "aksman-leon",
         "bienkowski-michael",
@@ -13045,7 +13084,7 @@
     {
       "keyword": "alzheimer's disease",
       "uniqueScholars": 21,
-      "publicationCount": 64,
+      "publicationCount": 65,
       "scholarPersonIds": [
         "aksman-leon",
         "bienkowski-michael",
@@ -13073,7 +13112,7 @@
     {
       "keyword": "aging",
       "uniqueScholars": 17,
-      "publicationCount": 39,
+      "publicationCount": 38,
       "scholarPersonIds": [
         "aksman-leon",
         "chui-helena",
@@ -13208,7 +13247,7 @@
     {
       "keyword": "neuropathology",
       "uniqueScholars": 6,
-      "publicationCount": 5,
+      "publicationCount": 6,
       "scholarPersonIds": [
         "aksman-leon",
         "bienkowski-michael",
