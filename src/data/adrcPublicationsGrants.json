@@ -1,10 +1,10 @@
 {
   "meta": {
-    "lastSync": "2026-12-23T15:27:45Z",
+    "lastSync": "2026-12-24T15:21:07Z",
     "reportingMonth": "2026-11",
     "reportingMonthLabel": "November 2026",
     "windowStart": "2026-11-01",
-    "windowEnd": "2026-12-23",
+    "windowEnd": "2026-12-24",
     "rosterSource": "data/reference/adrc/adrcPayrollRoster.json",
     "keywordsSource": "data/reference/adrc/adrcPublicationKeywords.json",
     "rosterCount": 31,
@@ -13,8 +13,8 @@
     "liveFeedPath": "public/data/adrcPublicationsGrants.json",
     "newPublicationsThisMonth": 15,
     "newGrantsThisMonth": 0,
-    "totalPublicationsInFeed": 175,
-    "totalGrantsInFeed": 196,
+    "totalPublicationsInFeed": 174,
+    "totalGrantsInFeed": 195,
     "uniqueScholarsInPublicationFeed": 27
   },
   "publications": [
@@ -4473,48 +4473,6 @@
       ]
     },
     {
-      "pmid": "41252266",
-      "title": "Cross-sectional associations between lifecourse dementia risk factors, plasma neurodegenerative biomarkers, and cognition in older adults in India",
-      "journal": "Journal of Alzheimer's disease : JAD",
-      "pubDate": "2026 Jan",
-      "authors": [
-        "Gao S",
-        "Gross AL",
-        "Aksman LM",
-        "Anwar M",
-        "Crimmins EM",
-        "Dey S",
-        "Gupta A",
-        "Thyagarajan B",
-        "Lee J",
-        "Nichols E"
-      ],
-      "matchedKeywords": [
-        "alzheimer's disease",
-        "alzheimer",
-        "dementia",
-        "biomarker",
-        "plasma"
-      ],
-      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/41252266/",
-      "isNewThisMonth": false,
-      "firstSeenOnDashboard": false,
-      "rosterMatches": [
-        {
-          "personId": "aksman-leon",
-          "personName": "Leon Aksman, PhD",
-          "adrcCores": [
-            "Data Core"
-          ]
-        }
-      ],
-      "personId": "aksman-leon",
-      "personName": "Leon Aksman, PhD",
-      "adrcCores": [
-        "Data Core"
-      ]
-    },
-    {
       "pmid": "41505234",
       "title": "Characterizing amyloid and tau positron emission tomography-based stages across the clinical continuum",
       "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
@@ -6723,7 +6681,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43226341/",
       "isNewThisMonth": false,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "hawes-debra",
@@ -12381,37 +12339,6 @@
       "firstSeenOnDashboard": false
     },
     {
-      "applId": 10621706,
-      "projectNum": "5P01AG052350-07",
-      "title": "Core C - Neuroimaging and Informatics",
-      "piName": "ARTHUR W TOGA",
-      "activityCode": "P01",
-      "organization": "UNIVERSITY OF SOUTHERN CALIFORNIA",
-      "projectStartDate": "2016-09-30T00:00:00",
-      "projectEndDate": "2028-03-31T00:00:00",
-      "awardAmount": 250226,
-      "agencyCode": "NIH",
-      "url": "https://reporter.nih.gov/project-details/10621706",
-      "personId": "toga-arthur",
-      "personName": "Arthur W. Toga, PhD",
-      "adrcCores": [
-        "Data Core",
-        "Imaging Core"
-      ],
-      "rosterMatches": [
-        {
-          "personId": "toga-arthur",
-          "personName": "Arthur W. Toga, PhD",
-          "adrcCores": [
-            "Data Core",
-            "Imaging Core"
-          ]
-        }
-      ],
-      "isNewThisMonth": false,
-      "firstSeenOnDashboard": false
-    },
-    {
       "applId": 11046633,
       "projectNum": "5R01EB022744-07",
       "title": "Surface-Based Fiber Tracking and Modeling Techniques for Mapping the Superficial White Matter Connectome with Diffusion MRI",
@@ -13054,7 +12981,7 @@
     {
       "keyword": "alzheimer",
       "uniqueScholars": 23,
-      "publicationCount": 100,
+      "publicationCount": 99,
       "scholarPersonIds": [
         "aksman-leon",
         "bienkowski-michael",
@@ -13083,10 +13010,9 @@
     },
     {
       "keyword": "alzheimer's disease",
-      "uniqueScholars": 21,
-      "publicationCount": 65,
+      "uniqueScholars": 20,
+      "publicationCount": 64,
       "scholarPersonIds": [
-        "aksman-leon",
         "bienkowski-michael",
         "chui-helena",
         "dorazio-lina",
@@ -13136,7 +13062,7 @@
     {
       "keyword": "dementia",
       "uniqueScholars": 15,
-      "publicationCount": 54,
+      "publicationCount": 53,
       "scholarPersonIds": [
         "aksman-leon",
         "aranda-maria",
@@ -13158,7 +13084,7 @@
     {
       "keyword": "biomarker",
       "uniqueScholars": 13,
-      "publicationCount": 25,
+      "publicationCount": 24,
       "scholarPersonIds": [
         "aksman-leon",
         "chui-helena",
@@ -13173,25 +13099,6 @@
         "shi-yonggang",
         "toga-arthur",
         "wang-xinhui"
-      ]
-    },
-    {
-      "keyword": "plasma",
-      "uniqueScholars": 12,
-      "publicationCount": 12,
-      "scholarPersonIds": [
-        "aksman-leon",
-        "chui-helena",
-        "harrington-michael",
-        "joe-elizabeth",
-        "kim-hosung",
-        "nation-daniel",
-        "ringman-john",
-        "rissman-robert",
-        "sagare-abhay",
-        "schneider-lon",
-        "toga-arthur",
-        "yassine-hussein"
       ]
     },
     {
@@ -13226,6 +13133,24 @@
         "sagare-abhay",
         "schneider-lon",
         "thorwald-max",
+        "toga-arthur",
+        "yassine-hussein"
+      ]
+    },
+    {
+      "keyword": "plasma",
+      "uniqueScholars": 11,
+      "publicationCount": 11,
+      "scholarPersonIds": [
+        "chui-helena",
+        "harrington-michael",
+        "joe-elizabeth",
+        "kim-hosung",
+        "nation-daniel",
+        "ringman-john",
+        "rissman-robert",
+        "sagare-abhay",
+        "schneider-lon",
         "toga-arthur",
         "yassine-hussein"
       ]
