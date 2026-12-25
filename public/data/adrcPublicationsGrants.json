@@ -1,20 +1,20 @@
 {
   "meta": {
-    "lastSync": "2026-12-24T15:21:07Z",
+    "lastSync": "2026-12-25T15:25:47Z",
     "reportingMonth": "2026-11",
     "reportingMonthLabel": "November 2026",
     "windowStart": "2026-11-01",
-    "windowEnd": "2026-12-24",
+    "windowEnd": "2026-12-25",
     "rosterSource": "data/reference/adrc/adrcPayrollRoster.json",
     "keywordsSource": "data/reference/adrc/adrcPublicationKeywords.json",
     "rosterCount": 31,
     "apis": "PubMed E-utilities \u00b7 NIH RePORTER v2",
     "syncSchedule": "Daily GitHub Actions (08:00 UTC) \u00b7 manual workflow_dispatch",
     "liveFeedPath": "public/data/adrcPublicationsGrants.json",
-    "newPublicationsThisMonth": 15,
+    "newPublicationsThisMonth": 16,
     "newGrantsThisMonth": 0,
-    "totalPublicationsInFeed": 174,
-    "totalGrantsInFeed": 195,
+    "totalPublicationsInFeed": 175,
+    "totalGrantsInFeed": 196,
     "uniqueScholarsInPublicationFeed": 27
   },
   "publications": [
@@ -5093,6 +5093,41 @@
       "personName": "Helena Chui, MD",
       "adrcCores": [
         "Administration Core"
+      ]
+    },
+    {
+      "pmid": "43238305",
+      "title": "A Graphical Framework for Knowledge Exchange Between Humans and Neural Networks",
+      "journal": "Journal of imaging",
+      "pubDate": "2026 Dec 5",
+      "authors": [
+        "Zheng W",
+        "Ge Y",
+        "Wang X",
+        "Wu D",
+        "Xu Z",
+        "Wu Z",
+        "Itti L"
+      ],
+      "matchedKeywords": [
+        "aging"
+      ],
+      "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43238305/",
+      "isNewThisMonth": true,
+      "firstSeenOnDashboard": true,
+      "rosterMatches": [
+        {
+          "personId": "wang-xinhui",
+          "personName": "Xinhui Wang, PhD",
+          "adrcCores": [
+            "Data Core"
+          ]
+        }
+      ],
+      "personId": "wang-xinhui",
+      "personName": "Xinhui Wang, PhD",
+      "adrcCores": [
+        "Data Core"
       ]
     },
     {
@@ -12339,6 +12374,37 @@
       "firstSeenOnDashboard": false
     },
     {
+      "applId": 10621706,
+      "projectNum": "5P01AG052350-07",
+      "title": "Core C - Neuroimaging and Informatics",
+      "piName": "ARTHUR W TOGA",
+      "activityCode": "P01",
+      "organization": "UNIVERSITY OF SOUTHERN CALIFORNIA",
+      "projectStartDate": "2016-09-30T00:00:00",
+      "projectEndDate": "2028-03-31T00:00:00",
+      "awardAmount": 250226,
+      "agencyCode": "NIH",
+      "url": "https://reporter.nih.gov/project-details/10621706",
+      "personId": "toga-arthur",
+      "personName": "Arthur W. Toga, PhD",
+      "adrcCores": [
+        "Data Core",
+        "Imaging Core"
+      ],
+      "rosterMatches": [
+        {
+          "personId": "toga-arthur",
+          "personName": "Arthur W. Toga, PhD",
+          "adrcCores": [
+            "Data Core",
+            "Imaging Core"
+          ]
+        }
+      ],
+      "isNewThisMonth": false,
+      "firstSeenOnDashboard": false
+    },
+    {
       "applId": 11046633,
       "projectNum": "5R01EB022744-07",
       "title": "Surface-Based Fiber Tracking and Modeling Techniques for Mapping the Superficial White Matter Connectome with Diffusion MRI",
@@ -13038,7 +13104,7 @@
     {
       "keyword": "aging",
       "uniqueScholars": 17,
-      "publicationCount": 38,
+      "publicationCount": 39,
       "scholarPersonIds": [
         "aksman-leon",
         "chui-helena",
