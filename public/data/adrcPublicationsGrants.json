@@ -1,10 +1,10 @@
 {
   "meta": {
-    "lastSync": "2026-12-25T15:25:47Z",
+    "lastSync": "2026-12-26T14:38:37Z",
     "reportingMonth": "2026-11",
     "reportingMonthLabel": "November 2026",
     "windowStart": "2026-11-01",
-    "windowEnd": "2026-12-25",
+    "windowEnd": "2026-12-26",
     "rosterSource": "data/reference/adrc/adrcPayrollRoster.json",
     "keywordsSource": "data/reference/adrc/adrcPublicationKeywords.json",
     "rosterCount": 31,
@@ -14,7 +14,7 @@
     "newPublicationsThisMonth": 16,
     "newGrantsThisMonth": 0,
     "totalPublicationsInFeed": 175,
-    "totalGrantsInFeed": 196,
+    "totalGrantsInFeed": 195,
     "uniqueScholarsInPublicationFeed": 27
   },
   "publications": [
@@ -5114,7 +5114,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43238305/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "wang-xinhui",
@@ -12354,37 +12354,6 @@
       "awardAmount": 225295,
       "agencyCode": "NIH",
       "url": "https://reporter.nih.gov/project-details/10827883",
-      "personId": "toga-arthur",
-      "personName": "Arthur W. Toga, PhD",
-      "adrcCores": [
-        "Data Core",
-        "Imaging Core"
-      ],
-      "rosterMatches": [
-        {
-          "personId": "toga-arthur",
-          "personName": "Arthur W. Toga, PhD",
-          "adrcCores": [
-            "Data Core",
-            "Imaging Core"
-          ]
-        }
-      ],
-      "isNewThisMonth": false,
-      "firstSeenOnDashboard": false
-    },
-    {
-      "applId": 10621706,
-      "projectNum": "5P01AG052350-07",
-      "title": "Core C - Neuroimaging and Informatics",
-      "piName": "ARTHUR W TOGA",
-      "activityCode": "P01",
-      "organization": "UNIVERSITY OF SOUTHERN CALIFORNIA",
-      "projectStartDate": "2016-09-30T00:00:00",
-      "projectEndDate": "2028-03-31T00:00:00",
-      "awardAmount": 250226,
-      "agencyCode": "NIH",
-      "url": "https://reporter.nih.gov/project-details/10621706",
       "personId": "toga-arthur",
       "personName": "Arthur W. Toga, PhD",
       "adrcCores": [
