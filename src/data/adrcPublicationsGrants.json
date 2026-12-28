@@ -1,10 +1,10 @@
 {
   "meta": {
-    "lastSync": "2026-12-27T15:00:39Z",
+    "lastSync": "2026-12-28T18:26:47Z",
     "reportingMonth": "2026-11",
     "reportingMonthLabel": "November 2026",
     "windowStart": "2026-11-01",
-    "windowEnd": "2026-12-27",
+    "windowEnd": "2026-12-28",
     "rosterSource": "data/reference/adrc/adrcPayrollRoster.json",
     "keywordsSource": "data/reference/adrc/adrcPublicationKeywords.json",
     "rosterCount": 31,
