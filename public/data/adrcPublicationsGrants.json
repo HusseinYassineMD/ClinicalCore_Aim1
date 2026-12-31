@@ -1,10 +1,10 @@
 {
   "meta": {
-    "lastSync": "2026-12-30T15:45:00Z",
+    "lastSync": "2026-12-31T15:56:48Z",
     "reportingMonth": "2026-11",
     "reportingMonthLabel": "November 2026",
     "windowStart": "2026-11-01",
-    "windowEnd": "2026-12-30",
+    "windowEnd": "2026-12-31",
     "rosterSource": "data/reference/adrc/adrcPayrollRoster.json",
     "keywordsSource": "data/reference/adrc/adrcPublicationKeywords.json",
     "rosterCount": 31,
@@ -14,7 +14,7 @@
     "newPublicationsThisMonth": 18,
     "newGrantsThisMonth": 0,
     "totalPublicationsInFeed": 178,
-    "totalGrantsInFeed": 195,
+    "totalGrantsInFeed": 196,
     "uniqueScholarsInPublicationFeed": 27
   },
   "publications": [
@@ -38,7 +38,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43255754/",
       "isNewThisMonth": false,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "zissimopoulos-julie",
@@ -5181,7 +5181,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43251348/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "zissimopoulos-julie",
@@ -5221,7 +5221,7 @@
       ],
       "pubmedUrl": "https://pubmed.ncbi.nlm.nih.gov/43251564/",
       "isNewThisMonth": true,
-      "firstSeenOnDashboard": true,
+      "firstSeenOnDashboard": false,
       "rosterMatches": [
         {
           "personId": "wang-xinhui",
@@ -10684,17 +10684,17 @@
       "firstSeenOnDashboard": false
     },
     {
-      "applId": 11012144,
-      "projectNum": "7R01AG064228-06",
+      "applId": 10617818,
+      "projectNum": "5R01AG064228-05",
       "title": "Endothelial progenitor cells and neurovascular injury in the aging brain",
       "piName": "Daniel A Nation",
       "activityCode": "R01",
-      "organization": "UNIVERSITY OF SOUTHERN CALIFORNIA",
+      "organization": "UNIVERSITY OF CALIFORNIA-IRVINE",
       "projectStartDate": "2019-09-01T00:00:00",
-      "projectEndDate": "2025-08-31T00:00:00",
-      "awardAmount": 633126,
+      "projectEndDate": "2023-08-01T00:00:00",
+      "awardAmount": 1,
       "agencyCode": "NIH",
-      "url": "https://reporter.nih.gov/project-details/11012144",
+      "url": "https://reporter.nih.gov/project-details/10617818",
       "personId": "nation-daniel",
       "personName": "Daniel Nation, PhD",
       "adrcCores": [
@@ -10713,17 +10713,17 @@
       "firstSeenOnDashboard": false
     },
     {
-      "applId": 10617818,
-      "projectNum": "5R01AG064228-05",
+      "applId": 11012144,
+      "projectNum": "7R01AG064228-06",
       "title": "Endothelial progenitor cells and neurovascular injury in the aging brain",
       "piName": "Daniel A Nation",
       "activityCode": "R01",
-      "organization": "UNIVERSITY OF CALIFORNIA-IRVINE",
+      "organization": "UNIVERSITY OF SOUTHERN CALIFORNIA",
       "projectStartDate": "2019-09-01T00:00:00",
-      "projectEndDate": "2023-08-01T00:00:00",
-      "awardAmount": 1,
+      "projectEndDate": "2025-08-31T00:00:00",
+      "awardAmount": 633126,
       "agencyCode": "NIH",
-      "url": "https://reporter.nih.gov/project-details/10617818",
+      "url": "https://reporter.nih.gov/project-details/11012144",
       "personId": "nation-daniel",
       "personName": "Daniel Nation, PhD",
       "adrcCores": [
@@ -12461,6 +12461,37 @@
       "awardAmount": 225295,
       "agencyCode": "NIH",
       "url": "https://reporter.nih.gov/project-details/10827883",
+      "personId": "toga-arthur",
+      "personName": "Arthur W. Toga, PhD",
+      "adrcCores": [
+        "Data Core",
+        "Imaging Core"
+      ],
+      "rosterMatches": [
+        {
+          "personId": "toga-arthur",
+          "personName": "Arthur W. Toga, PhD",
+          "adrcCores": [
+            "Data Core",
+            "Imaging Core"
+          ]
+        }
+      ],
+      "isNewThisMonth": false,
+      "firstSeenOnDashboard": false
+    },
+    {
+      "applId": 10621706,
+      "projectNum": "5P01AG052350-07",
+      "title": "Core C - Neuroimaging and Informatics",
+      "piName": "ARTHUR W TOGA",
+      "activityCode": "P01",
+      "organization": "UNIVERSITY OF SOUTHERN CALIFORNIA",
+      "projectStartDate": "2016-09-30T00:00:00",
+      "projectEndDate": "2028-03-31T00:00:00",
+      "awardAmount": 250226,
+      "agencyCode": "NIH",
+      "url": "https://reporter.nih.gov/project-details/10621706",
       "personId": "toga-arthur",
       "personName": "Arthur W. Toga, PhD",
       "adrcCores": [
